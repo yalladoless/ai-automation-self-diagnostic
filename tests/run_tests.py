@@ -182,6 +182,7 @@ def run_rules():
     check("loss slide present", "לאן הולכות השעות" in html)
     check("render has WhatsApp link", "wa.me/972542210906?text=" in html)
     check("render has contacts", "carmi@yalladoless.com" in html and "yalladoless.com" in html)
+    check("gift footer on every slide", html.count('class="gift" href="https://yalladoless.com"') == 10)
     check("no placeholders left", "לדוגמה" not in html and "{{" not in html)
 
 

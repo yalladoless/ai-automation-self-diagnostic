@@ -27,7 +27,10 @@ def money(n):
 
 
 def page(n, total=9):
-    return f'<div class="pg">{n:02d} / {total:02d}</div>'
+    site = BRAND["site"]
+    gift = (f'<a class="gift" href="https://{site}" target="_blank" rel="noopener">'
+            f'{BRAND.get("gift_text", "מתנה מאת ")}<b>{site}</b></a>')
+    return f'<div class="pg">{n:02d} / {total:02d}</div>{gift}'
 
 
 def head(kicker, title):
