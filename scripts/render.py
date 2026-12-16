@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Turn report.json into the 9-slide HTML report.
+
+Usage: python3 render.py report.json report.html
+Open the HTML in a browser. Arrow keys page through. Print to PDF gives one slide per page.
+"""
+import html
+import json
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from compute import fmt_week  # noqa: E402
+BRAND = json.loads((ROOT / "templates/brand.json").read_text(encoding="utf-8"))
+SHELL = (ROOT / "templates/report.html").read_text(encoding="utf-8")
+LOGO = (ROOT / "assets/logo.svg").read_text(encoding="utf-8")
+
+
+def e(s):
+    return html.escape(str(s))
+
+
+def money(n):
+    return f"₪{n:,}" if n >= 0 else f"-₪{abs(n):,}"
+
+
+def page(n, total=9):
+    return f'<div class="pg">{n:02d} / {total:02d}</div>'
+
+
+def head(kicker, title):
+    return f'<div><div class="kicker">{e(kicker)}</div><h2>{e(title)}</h2></div>'
+
+
+def wa_link():
+    return f"https://wa.me/{BRAND['whatsapp_number']}?text={quote(BRAND['whatsapp_text'])}"
+
+
+def s_cover(r):
+    c = r["cover"]
+    return f'''<section class="center">
+  <div class="logo-top">{LOGO}</div>
+  <h1>אבחון <span class="acc">AI ואוטומציה</span></h1>
+  <p class="sub">הדוח האישי שלך מהאבחון העצמי · הוכן עבור <strong>{e(c["client_name"])}</strong></p>
+  <div class="meta">
+    <div><div class="lbl">תאריך האבחון</div><div class="val">{e(c["date"])}</div></div>
+    <div><div class="lbl">סוג העסק</div><div class="val">{e(c["business_type"])}</div></div>
+    <div><div class="lbl">מיקוד עיקרי</div><div class="val">{e(c["focus"])}</div></div>
+  </div>{page(1)}
+</section>'''
+
+
+def s_summary(r):
+    s = r["summary"]
+    return f'''<section>
+  {head("היכן אנחנו · לאן אנחנו הולכים", "תקציר מנהלים")}
+  <div class="sum">
+    <div class="box"><div class="lbl acc">הכאב</div><div class="txt">{e(s["pain"])}</div></div>
+    <div class="hero"><div class="big">{e(s["hours_week"])}</div><div class="hl">שעות שתוכלו לחסוך בכל שבוע</div></div>
+    <div class="box"><div class="lbl acc">התוצאה</div><div class="txt">{e(s["outcome"])}</div></div>
+    <div class="box"><div class="lbl">מיקוד עיקרי</div><div class="mid">{e(s["focus"])}</div></div>
+  </div>{page(2)}
+</section>'''
+
+
+def s_matrix(r):
+    m = r["matrix"]
+    chips = "".join(f'<span class="chip">{n}</span>' for n in m["quick_wins"])
+
+    def lst(items):
+        if not items:
+            return '<div class="qitems none">אין משימות כאן</div>'
+        return '<div class="qitems">' + "".join(f"<div>· {e(x)}</div>" for x in items) + "</div>"
+    return f'''<section>
+  {head("היכן נמצא הערך", "מטריצת השפעה–מאמץ")}
+  <div class="mx">
+    <div class="yax"><span>השפעה גבוהה</span><span>השפעה נמוכה</span></div>
+    <div class="quads">
+      <div class="q on"><div class="qt">ניצחונות מהירים</div><div class="chips">{chips}</div><div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
+      <div class="q"><div class="qt">פרויקטים גדולים</div>{lst(m["big_project"])}<div class="qd">השפעה גבוהה, מאמץ גבוה. שלבו אותם אחרי הניצחונות.</div></div>
+      <div class="q"><div class="qt">משימות משלימות</div>{lst(m["fill_in"])}<div class="qd">השפעה נמוכה, מאמץ נמוך. בצעו כשמתאפשר.</div></div>
+      <div class="q"><div class="qt">התעלמו מאלה</div>{lst(m["ignore"])}<div class="qd">השפעה נמוכה, מאמץ גבוה. לא שווה את הזמן כרגע.</div></div>
+    </div>
+    <div class="xax"><span>מאמץ נמוך</span><span>מאמץ</span><span>מאמץ גבוה</span></div>
+  </div>{page(3)}
+</section>'''
+
+
+def s_quick(r):
+    rows = "".join(f'''<div class="qw"><span class="no">{x["no"]:02d}</span><span>{e(x["today"])}</span><span class="acc arr">←</span><span>{e(x["solution"])}</span><span class="sv">{e(fmt_week(x["saved_week"]))}</span></div>'''
+                   for x in r["quick_wins"])
+    return f'''<section>
+  {head("השפעה גבוהה, מאמץ נמוך", "ניצחונות מהירים")}
+  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div>{rows}</div>{page(4)}
+</section>'''
+
+
+def s_tools(r):
+    cards = "".join(f'''<div class="tc"><div class="tn"><span class="acc">{i:02d}</span><span>{e(t["name"])}</span></div>
+      <div class="td">{e(t["does"])}</div>
+      <div class="kv"><span>עלות</span><span>{e(t["cost"])}</span></div>
+      <div class="kv"><span>הקמה</span><span>{e(t["setup"])}</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">{e(t["saving"])}</span></div></div>'''
+                    for i, t in enumerate(r["tools"], 1))
+    rows = 1 if len(r["tools"]) <= 3 else 2
+    return f'''<section>
+  {head("מערך הכלים", "פתרונות מומלצים")}
+  <div class="tg" style="grid-template-rows:repeat({rows},1fr)">{cards}</div>{page(5)}
+</section>'''
+
+
+def s_plan(r):
+    days = "".join(f'''<div class="day"><div class="dn">{d["day"]}</div><div class="dl">יום {d["day"]}</div>
+      <div class="dt">{e(d["action"])}</div><div class="dtool">כלי · <span class="acc">{e(d["tool"])}</span></div></div>'''
+                   for d in r["plan"])
+    n = len(r["plan"])
+    return f'''<section class="alt">
+  {head(r.get("plan_kicker", "מתחילים השבוע"), {1: "הצעד הראשון", 2: "תוכנית היומיים הראשונים"}.get(n, f"תוכנית {n} הימים הראשונים"))}
+  <div class="days" style="grid-template-columns:repeat({max(n,1)},1fr)">{days}</div>{page(6)}
+</section>'''
+
+
+def s_next(r):
+    items = "".join(f'''<div class="np"><div class="npn">{i:02d}</div><div class="npt">{e(x["title"])}</div><div class="nptool">{e(x["tools"])}</div></div>'''
+                    for i, x in enumerate(r["next_phase"], 1))
+    if not items:
+        items = '<div class="np"><div class="npt">אין כרגע פרויקטים גדולים. קודם ממצים את הניצחונות המהירים.</div></div>'
+    return f'''<section>
+  {head("השלב הבא", "מה בא אחרי הניצחונות המהירים")}
+  <div class="nps">{items}</div>{page(7)}
+</section>'''
+
+
+def rates_line(m):
+    used = set(m.get("rates_used", []))
+    parts = []
+    if used & {"owner", "several"}:
+        parts.append(f"₪{m['hourly_owner']:g} לשעה שלך")
+    if used & {"employee", "several"}:
+        parts.append(f"₪{m['hourly_employee']:g} לשעת עובד")
+    return ("לפי " + " ו-".join(parts) + ".") if parts else ""
+
+
+def tool_note(m):
+    n, paid = m["tool_count"], m["paid_tool_count"]
+    if paid == n:
+        return f"על פני {n} כלים"
+    if paid == 0:
+        return f"{n} כלים, כולם בלי עלות נוספת"
+    return f"{paid} בתשלום מתוך {n} כלים"
+
+
+def s_impact(r):
+    m = r["impact"]
+    return f'''<section>
+  {head("השורה התחתונה", "השפעה כלכלית")}
+  <div class="imp">
+    <div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">{money(m["net_monthly"])}</div>
+      <div class="hl">שווי הזמן שנחסך ({money(m["value_monthly"])}) פחות עלות הכלים ({money(m["tool_cost_monthly"])}), לחודש.</div>
+      <div class="hl2">{e(rates_line(m))}</div></div>
+    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">{e(m["hours_week"])} ש׳</div><div class="note">על פני כל הצוות</div></div>
+    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">{money(m["tool_cost_monthly"])}</div><div class="note">{tool_note(m)}</div></div>
+  </div>{page(8)}
+</section>'''
+
+
+def s_steps(r):
+    steps = "".join(f'''<div class="st"><div class="stn">{i}</div><div><div class="stt">{e(s["title"])}</div><div class="std">{e(s["text"])}</div></div></div>'''
+                    for i, s in enumerate(r["next_steps"], 1))
+    b = BRAND
+    return f'''<section class="alt">
+  {head("יוצאים לדרך", "הצעדים הבאים שלכם")}
+  <div class="steps">{steps}
+    <a class="cta" href="{e(wa_link())}" target="_blank" rel="noopener">{e(b["cta"])} <span>←</span></a>
+  </div>
+  <div class="brand">
+    <div class="blogo">{LOGO}</div>
+    <div class="bname">{e(b["name"])}</div>
+    <div class="bc"><a href="https://{e(b["site"])}">{e(b["site"])}</a><a href="mailto:{e(b["email"])}">{e(b["email"])}</a><a href="{e(wa_link())}">{e(b["phone_display"])} · וואטסאפ</a></div>
+  </div>{page(9)}
+</section>'''
+
+
+def render(report):
+    slides = [s_cover, s_summary, s_matrix, s_quick, s_tools, s_plan, s_next, s_impact, s_steps]
+    body = "\n".join(f(report) for f in slides)
+    title = f'אבחון AI ואוטומציה · {report["cover"]["client_name"]}'
+    return SHELL.replace("{{TITLE}}", e(title)).replace("{{SLIDES}}", body)
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    Path(sys.argv[2]).write_text(render(report), encoding="utf-8")
+    print("wrote", sys.argv[2])
+
+
+if __name__ == "__main__":
+    main()

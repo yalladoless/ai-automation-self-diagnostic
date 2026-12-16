@@ -1,0 +1,263 @@
+{
+  "cover": {
+    "client_name": "פיזיו לוי - קליניקה לפיזיותרפיה",
+    "contact_name": "יוסי לוי",
+    "date": "דצמבר 2026",
+    "business_type": "קליניקה לפיזיותרפיה",
+    "focus": "שירות לקוחות"
+  },
+  "summary": {
+    "pain": "המזכירה כל היום בטלפון ובוואטסאפ על תורים, ועונה עשרים פעם ביום על מחיר וחניה.",
+    "outcome": "תורים ותזכורות זזים לבד. המזכירה מתפנה לגבייה ולביטוחים, ויש פחות ביטולים של הרגע האחרון.",
+    "hours_week": "7.5",
+    "focus": "שירות לקוחות"
+  },
+  "matrix": {
+    "quick_wins": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "big_project": [
+      "גבייה והגשת טפסים לקופות ולביטוחים מנייר"
+    ],
+    "fill_in": [],
+    "ignore": []
+  },
+  "quick_wins": [
+    {
+      "no": 1,
+      "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
+      "solution": "קישור אחד שבו המטופל בוחר ומזיז תור בעצמו",
+      "saved_week": 3.5,
+      "promoted": false
+    },
+    {
+      "no": 2,
+      "today": "מענה ידני על מחיר, חניה וביטוחים",
+      "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
+      "saved_week": 1.5,
+      "promoted": false
+    },
+    {
+      "no": 3,
+      "today": "כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול",
+      "solution": "תבנית קבועה ו-AI שמשלים תרגילים, בלי פרטים מזהים של המטופל",
+      "saved_week": 1.5,
+      "promoted": false
+    },
+    {
+      "no": 4,
+      "today": "תזכורת ידנית לכל מטופל לפני התור",
+      "solution": "תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה",
+      "saved_week": 1.0,
+      "promoted": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "Calendly",
+      "does": "קביעת פגישות ותורים בלי הלוך ושוב",
+      "cost": "43 ₪ לחודש",
+      "setup": "20 דק׳",
+      "saving": "4.5 ש׳ בשבוע"
+    },
+    {
+      "name": "WhatsApp Business",
+      "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ",
+      "cost": "כבר אצלכם",
+      "setup": "30 דק׳",
+      "saving": "שעה בשבוע"
+    },
+    {
+      "name": "ManyChat",
+      "does": "בוט שעונה ואוסף לידים באינסטגרם, פייסבוק ווואטסאפ",
+      "cost": "54 ₪ לחודש",
+      "setup": "שעתיים",
+      "saving": "שעה בשבוע"
+    },
+    {
+      "name": "ChatGPT",
+      "does": "ניסוח, סיכום ותבניות טקסט בקול שלכם",
+      "cost": "144 ₪ לחודש (2 משתמשים)",
+      "setup": "30 דק׳",
+      "saving": "1.5 ש׳ בשבוע"
+    }
+  ],
+  "plan": [
+    {
+      "day": 1,
+      "action": "פתחו Calendly, חברו את יומני המטפלים ושלחו קישור במקום לתאם",
+      "tool": "Calendly"
+    },
+    {
+      "day": 2,
+      "action": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ",
+      "tool": "WhatsApp Business"
+    },
+    {
+      "day": 3,
+      "action": "כתבו תבנית סיכום אחת עם הסעיפים ותרגילי הבית שחוזרים",
+      "tool": "ChatGPT"
+    },
+    {
+      "day": 4,
+      "action": "הפעילו תזכורות אוטומטיות במערכת הזימון שלכם",
+      "tool": "Calendly"
+    }
+  ],
+  "plan_kicker": "מתחילים החודש",
+  "next_phase": [
+    {
+      "title": "רשימת מעקב הגשות אחת ותזכורת לכל טופס שלא הוגש",
+      "tools": "Google Sheets (כבר אצלכם)",
+      "from_task": 5
+    },
+    {
+      "title": "טופס קליטה דיגיטלי למטופל חדש, אחרי בדיקת פרטיות",
+      "tools": "Tally",
+      "from_task": null
+    }
+  ],
+  "impact": {
+    "net_monthly": 2609,
+    "value_monthly": 2850,
+    "hours_week": "7.5",
+    "tool_cost_monthly": 241,
+    "tool_count": 4,
+    "paid_tool_count": 3,
+    "hourly_owner": 150,
+    "hourly_employee": 80,
+    "rates_used": [
+      "employee",
+      "several"
+    ]
+  },
+  "next_steps": [
+    {
+      "title": "עברו על הדוח הזה",
+      "text": "בחרו 2–3 ניצחונות מהירים להתחיל בהם."
+    },
+    {
+      "title": "קבעו שיחת המשך חינם",
+      "text": "נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה החודש."
+    }
+  ],
+  "notes": {
+    "dropped_for_budget": [],
+    "moved_to_next_phase": [],
+    "warnings": []
+  },
+  "tasks_debug": [
+    {
+      "ref": 1,
+      "name": "קביעת והזזת תורים בוואטסאפ ובטלפון",
+      "pattern": "scheduling",
+      "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
+      "solution": "קישור אחד שבו המטופל בוחר ומזיז תור בעצמו",
+      "first_step": "פתחו Calendly, חברו את יומני המטפלים ושלחו קישור במקום לתאם",
+      "tools": [
+        "calendly"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 4.0,
+      "saved_week": 3.4,
+      "hourly": 80,
+      "impact": 4,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 1,
+      "saved_round": 3.5
+    },
+    {
+      "ref": 2,
+      "name": "מענה לשאלות חוזרות (מחיר, חניה, ביטוחים)",
+      "pattern": "faq_answers",
+      "today": "מענה ידני על מחיר, חניה וביטוחים",
+      "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
+      "first_step": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ",
+      "tools": [
+        "whatsapp_business",
+        "manychat"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": true,
+      "hours_week": 2.67,
+      "saved_week": 1.6,
+      "hourly": 80,
+      "impact": 4,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 2,
+      "saved_round": 1.5
+    },
+    {
+      "ref": 3,
+      "name": "תזכורות לפני תור כדי שלא יבטלו",
+      "pattern": "appointment_reminders",
+      "today": "תזכורת ידנית לכל מטופל לפני התור",
+      "solution": "תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה",
+      "first_step": "הפעילו תזכורות אוטומטיות במערכת הזימון שלכם",
+      "tools": [
+        "calendly"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 0.83,
+      "saved_week": 0.75,
+      "hourly": 80,
+      "impact": 3,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 4,
+      "saved_round": 1.0
+    },
+    {
+      "ref": 4,
+      "name": "סיכום טיפול ותוכנית תרגילים למטופל",
+      "pattern": "service_summaries",
+      "today": "כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול",
+      "solution": "תבנית קבועה ו-AI שמשלים תרגילים, בלי פרטים מזהים של המטופל",
+      "first_step": "כתבו תבנית סיכום אחת עם הסעיפים ותרגילי הבית שחוזרים",
+      "tools": [
+        "chatgpt"
+      ],
+      "seats": 2,
+      "who": "several",
+      "priority": false,
+      "hours_week": 4.0,
+      "saved_week": 1.44,
+      "hourly": 115.0,
+      "impact": 3,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 3,
+      "saved_round": 1.5
+    },
+    {
+      "ref": 5,
+      "name": "גבייה והגשת טפסים לקופות חולים וביטוחים",
+      "pattern": "custom",
+      "today": "גבייה והגשת טפסים לקופות ולביטוחים מנייר",
+      "solution": "רשימת מעקב הגשות אחת ותזכורת לכל טופס שלא הוגש",
+      "first_step": "העבירו את כל ההגשות הפתוחות לגיליון אחד עם סטטוס",
+      "tools": [
+        "google_sheets"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 3.75,
+      "saved_week": 0.9,
+      "hourly": 80,
+      "impact": 3,
+      "effort": 4,
+      "quadrant": "big_project"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+# Method: how a diagnostic becomes a report
+
+The work is split in two on purpose.
+
+- **The model (inference)** reads the client's words and makes judgement calls: which known pattern each task matches, how to say the pain and the goal in one sentence, and what to add to the next phase.
+- **The scripts (deterministic)** do every number, every ranking and every placement. The same answers and the same analysis always give the same report.
+
+Never type a number into a report yourself. If a number looks wrong, fix the input (answers or analysis) and run the scripts again.
+
+## 1. What the model writes: `analysis.json`
+
+```json
+{
+  "client": {
+    "name": "נועה",
+    "business_name": "סטודיו נועה לעיצוב פנים",
+    "business_type_short": "סטודיו לעיצוב פנים",
+    "focus": "sales"
+  },
+  "pain": "one sentence, max 140 characters",
+  "outcome": "one sentence, max 140 characters",
+  "priority_refs": [2],
+  "tasks": [
+    {"ref": 1, "pattern": "lead_capture", "today": "max 60 characters"}
+  ],
+  "next_phase": [{"title": "max 70 characters", "tools": "HubSpot + Zapier"}]
+}
+```
+
+### Field rules
+
+| Field | Rule |
+|---|---|
+| `client.focus` | Copy the client's `focus_area` answer. Change it only if the tasks clearly point elsewhere, and then say why to the operator. |
+| `client.name`, `client.business_name` | Copy from `client_name` and `business_name`. The cover shows the business name. |
+| `client.business_type_short` | 2 to 4 words, max 40 characters. No marketing words. |
+| `pain` | Join `biggest_time_sink` and `stop_doing` into one plain sentence. Use the client's own words and numbers. Say what it costs (time, leads, money), not feelings. |
+| `outcome` | Turn `goal_90_days` into a result the quick wins can deliver. Say what changes, not which tool. |
+| `priority_refs` | Up to 2 `ref`s: the task that matches `stop_doing`, and the task that matches `biggest_time_sink`. Leave out what does not match. These tasks get +1 impact, and if their pattern is simple (base effort ≤ 2) their effort stays at 2 or less. |
+| `tasks[]` | One entry for **every** answered task, in any order. `ref` is the task's 1-based position in `answers.tasks`. |
+| `tasks[].pattern` | The id from `rules/task-patterns.json` that matches the task best. See section 2. |
+| `tasks[].today` | The task as the client does it today, short, in Hebrew, in third person or neutral. Max 60 characters. |
+| `tasks[].solution`, `first_step`, `tools` | Optional. Leave them out to use the pattern's text. Set them when the stock text or tool does not fit: the client already uses another tool (Make, not Zapier), the sector needs other words (a clinic says "מטופל", not "לקוח"), or privacy rules out a tool (see below). Tools must be ids from `rules/tools.json`. |
+| `next_phase` | 0 to 3 ideas for later. The script puts the client's own big projects first, and uses these only to fill empty places. Base them on `goal_90_days` and `ai_experience`. |
+
+### Writing rules (all Hebrew text)
+
+- Short, plain sentences. One idea per sentence.
+- Use the client's words. Do not add facts the client did not give.
+- No hype words ("מהפכני", "קסם", "חכם במיוחד"). No promises of exact results.
+- Do not use "לדוגמה:". Every field is real content.
+
+### Sensitive data
+
+Health, legal and financial client data needs care.
+- Do not suggest recording or transcribing sessions with patients or clients (`fireflies`) unless the client says they already do it with consent.
+- For notes about patients or clients, prefer templates (`service_summaries`) over sending the details to a public AI tool, and say "בלי פרטים מזהים" in the solution.
+- If a task can only be automated with sensitive data, put it in `next_phase` with a note to check privacy first.
+
+## 2. Choosing a pattern
+
+1. Read the task name and its answers (`repetitive`, `data_location`).
+2. Pick the pattern whose `label` describes the same work. The tool the client mentions does not matter; the work does.
+3. If two patterns fit, pick the one whose **solution** would really solve this task, then the one with the narrower label. Examples: chasing quotes → `lead_followup`; collecting receipts or forms from clients → `document_collection`; a summary or plan after a treatment → `service_summaries`; reminders before appointments → `appointment_reminders`.
+4. If nothing fits, use `custom`, and then you must write `solution` and `first_step` yourself. Leave `tools` empty or pick from the catalog.
+5. Never invent a pattern id or a tool id. `validate.py` rejects them.
+
+## 3. What the scripts compute (`compute.py`)
+
+Inputs per task: `times_per_week` (total for the business), `minutes_each`, `people` (people in each session, default 1), `who` (owner, employee or several), `repetitive`, `data_location`, `error_cost`. Inputs per client: `tech_comfort`, `ai_experience`, `role`, `team_size`, `hourly_value_ils`, `employee_hourly_ils`, `monthly_tool_budget_ils`, `tools_in_use`.
+
+| Step | Rule |
+|---|---|
+| Hours per week | `times_per_week × minutes_each × people ÷ 60` |
+| Fit | `repetitive`: yes = 1.0, partly = 0.6, no = 0.25 |
+| Hours saved | `hours × pattern.automation_rate × fit` |
+| Impact (1–5) | saved < 0.5 → 1; < 1 → 2; < 2 → 3; < 4 → 4; else 5. `error_cost` high adds 1. A priority task adds 1. Max 5. |
+| Effort (1–5) | `pattern.base_effort`; tech comfort 1–2 adds 1, 4–5 takes 1 off; data on paper or in someone's head adds 1; all the task's tools already owned takes 1 off; no AI experience and an AI tool adds 1. A priority task with a simple pattern is capped at 2. Kept in 1–5. |
+| Quadrant | Impact ≥ 3 and effort ≤ 2 → quick win. Impact ≥ 3 and effort ≥ 3 → big project. Impact ≤ 2 and effort ≤ 2 → fill-in. Else → ignore. |
+| At least 2 quick wins | If fewer than 2, the fill-ins with the most hours saved are promoted. |
+| Quick wins | Sorted by hours saved, max 6. |
+| Tools | The tools of the quick wins, in order, max 6. A tool the client already uses (or an equivalent, like Excel for Google Sheets) costs 0. A task's saving is split evenly across its tools. Per-seat tools cost per user when `who` is several (seats from `team_size`: 1 → 1, 2-5 → 2, bigger → 5). |
+| Budget | While tool cost > budget, drop the paid tool with the lowest saving per shekel. A quick win that loses **any** of its tools moves to the next phase. |
+| Hourly value | Owner tasks: `hourly_value_ils`, else by role (owner 150, manager 120, employee 80). Employee tasks: `employee_hourly_ils`, else 80. Several: the average of the two. The impact slide shows only the rates the quick wins used. |
+| Money | Each quick win's saving is rounded to 0.5 h. Monthly value = Σ saving × 4.33 × its hourly value, rounded to ₪50. Net = value − tool cost, exactly. |
+| 4-day plan | Quick wins by lowest effort, then most hours saved. First 4. Each day is the task's `first_step`. |
+| Next phase | Big projects by hours saved, then quick wins moved for budget, then `analysis.next_phase`. Max 3. |
+| Next steps | Step 1 is always "go over the report". Step 2 is a free follow-up call, or "share with the decision maker" when `decision_maker` is no. |
+
+## 4. After compute: read the warnings
+
+`compute.py` prints `WARNING:` lines and saves them in `report.json > notes.warnings`. For each one:
+
+- **Task ≥ 10 h/week.** Confirm the numbers with the operator. Check that `times_per_week` is the total and not per person.
+- **Tools dropped for budget.** Read `pain` and `outcome` again. If they promise something a dropped tool did, rewrite them and run compute again.
+- **Value is more than 30× the tool cost, or one task gives most of the saving.** Check that the task's pattern really solves it. If you are not sure, pick a pattern with a lower automation rate or `custom`. A modest, true number sells better than a huge one.
+- **A priority task is not a quick win.** Check its pattern. Make sure `pain` and `outcome` do not promise it; say it is in the next phase instead.
+- **Negative net.** The report still renders. Tell the operator.
+
+Even with no warnings, read `pain` and `outcome` once more next to `quick_wins`. The outcome must describe what the quick wins deliver.
+
+## 5. Missing or unclear answers
+
+- If the answer is clear from other answers (team size from "3 therapists and a secretary"), fill it and tell the operator what you assumed.
+- If a task's hours or frequency are missing, ask. Do not guess them.
+- Hourly rates may stay empty. The defaults apply, and the report shows them as an estimate.
+- `answers.date` (YYYY-MM-DD) is optional. It sets the cover date; without it, today is used.
+- If no tool in the catalog fits a task, use pattern `custom` with empty `tools`, and name the kind of tool in `solution` (for example "OCR בתוכנת הנהלת החשבונות שלכם"). Do not force a catalog tool that does other work.
+- Tools in use that are not in the catalog stay in `tools_in_use` as plain words. `validate.py` prints a NOTE for them.

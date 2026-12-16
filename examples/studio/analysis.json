@@ -1,0 +1,49 @@
+{
+  "client": {
+    "name": "נועה",
+    "business_name": "סטודיו נועה לעיצוב פנים",
+    "business_type_short": "סטודיו לעיצוב פנים",
+    "focus": "sales"
+  },
+  "pain": "לידים מאינסטגרם ומהאתר מועתקים ידנית, וחצי מהם לא מקבלים מענה חוזר.",
+  "outcome": "כל ליד נכנס לבד ומקבל מעקב בזמן, כך שנסגרים יותר פרויקטים בלי ערבי עבודה.",
+  "tasks": [
+    {
+      "ref": 1,
+      "pattern": "lead_capture",
+      "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל"
+    },
+    {
+      "ref": 2,
+      "pattern": "lead_followup",
+      "today": "מעקב ידני אחרי הצעות שלא נענו"
+    },
+    {
+      "ref": 3,
+      "pattern": "scheduling",
+      "today": "תיאום פגישות ייעוץ בוואטסאפ"
+    },
+    {
+      "ref": 4,
+      "pattern": "quotes",
+      "today": "הכנת הצעת מחיר בוורד מאפס"
+    },
+    {
+      "ref": 5,
+      "pattern": "meeting_notes",
+      "today": "סיכום ידני אחרי כל פגישת לקוח"
+    },
+    {
+      "ref": 6,
+      "pattern": "social_posting",
+      "today": "העלאה ידנית של פוסטים לאינסטגרם"
+    }
+  ],
+  "next_phase": [
+    {
+      "title": "תיק לקוח דיגיטלי עם כל ההחלטות והקבצים",
+      "tools": "HubSpot + Google Drive"
+    }
+  ],
+  "priority_ref": 2
+}

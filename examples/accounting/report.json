@@ -1,0 +1,212 @@
+{
+  "cover": {
+    "client_name": "מיכל חשבונות",
+    "contact_name": "מיכל",
+    "date": "דצמבר 2026",
+    "business_type": "משרד הנהלת חשבונות",
+    "focus": "כספים"
+  },
+  "summary": {
+    "pain": "כל סוף חודש רודפים אחרי לקוחות לקבלות, ומקלידים כ-200 קבלות בשבוע מתמונות בוואטסאפ.",
+    "outcome": "דוח רווח והפסד נבנה מתבנית קבועה, וקליטת קבלות מתמונה נבדקת כשלב הבא.",
+    "hours_week": "2.5",
+    "focus": "כספים"
+  },
+  "matrix": {
+    "quick_wins": [
+      1,
+      2
+    ],
+    "big_project": [
+      "הקלדת קבלות של לקוחות מתמונות בוואטסאפ"
+    ],
+    "fill_in": [
+      "מעקב אחרי שינויים בחוקי מס"
+    ],
+    "ignore": []
+  },
+  "quick_wins": [
+    {
+      "no": 1,
+      "today": "דוח רווח והפסד חודשי לכל לקוח באקסל",
+      "solution": "דוח רווח והפסד מתבנית קבועה שמתמלאת מהנתונים",
+      "saved_week": 2.0,
+      "promoted": false
+    },
+    {
+      "no": 2,
+      "today": "מעקב אחרי שינויים בחוקי מס",
+      "solution": "AI שקורא, מסכם ומוציא את הנקודות החשובות",
+      "saved_week": 0.5,
+      "promoted": true
+    }
+  ],
+  "tools": [
+    {
+      "name": "Google Sheets",
+      "does": "גיליון משותף שמתעדכן מאוטומציות",
+      "cost": "יש לכם excel",
+      "setup": "30 דק׳",
+      "saving": "שעתיים בשבוע"
+    },
+    {
+      "name": "Claude",
+      "does": "כתיבה, ניתוח מסמכים ועבודה עם קבצים ארוכים",
+      "cost": "72 ₪ לחודש",
+      "setup": "30 דק׳",
+      "saving": "0.5 ש׳ בשבוע"
+    }
+  ],
+  "plan": [
+    {
+      "day": 1,
+      "action": "בנו תבנית דוח אחת באקסל שמושכת נתונים מגיליון הקלט",
+      "tool": "Google Sheets"
+    },
+    {
+      "day": 2,
+      "action": "העלו מסמך ארוך אחד ל-Claude ובקשו סיכום בעמוד",
+      "tool": "Claude"
+    }
+  ],
+  "plan_kicker": "מתחילים ברבעון הקרוב",
+  "next_phase": [
+    {
+      "title": "קליטת קבלות מתמונה (OCR) בתוכנת הנהלת החשבונות שלכם",
+      "tools": "פתרון מותאם",
+      "from_task": 1
+    },
+    {
+      "title": "קישור קבוע להעלאת מסמכים, ותזכורת שיוצאת לבד למי שלא העלה",
+      "tools": "Tally + Zapier",
+      "from_task": 2
+    },
+    {
+      "title": "תהליך סגירת חודש קבוע עם רשימת בדיקה לכל לקוח",
+      "tools": "Google Sheets",
+      "from_task": null
+    }
+  ],
+  "impact": {
+    "net_monthly": 2078,
+    "value_monthly": 2150,
+    "hours_week": "2.5",
+    "tool_cost_monthly": 72,
+    "tool_count": 2,
+    "paid_tool_count": 1,
+    "hourly_owner": 200,
+    "hourly_employee": 80,
+    "rates_used": [
+      "owner"
+    ]
+  },
+  "next_steps": [
+    {
+      "title": "עברו על הדוח הזה",
+      "text": "התחילו מהניצחון המהיר הראשון, ועברו לניצחון הבא כשהוא עובד."
+    },
+    {
+      "title": "שתפו את מי שמחליט",
+      "text": "העבירו את הדוח למי שמאשר כלים ותקציב, והציגו את ההחזר החודשי. אפשר להתחיל ברבעון הקרוב."
+    }
+  ],
+  "notes": {
+    "dropped_for_budget": [
+      "Zapier"
+    ],
+    "moved_to_next_phase": [
+      "תזכורות ידניות ללקוחות להעביר מסמכים"
+    ],
+    "warnings": [
+      "tools dropped for budget: Zapier; check the pain/outcome text still holds",
+      "task 3 gives most of the value; make sure its pattern and tool really fit",
+      "task 1 is the client's own priority but is not a quick win (big_project); check the pattern, and make sure pain/outcome do not promise it",
+      "task 2 is the client's own priority but is not a quick win (moved to the next phase for budget); check the pattern, and make sure pain/outcome do not promise it"
+    ]
+  },
+  "tasks_debug": [
+    {
+      "ref": 1,
+      "name": "מקלידות קבלות שלקוחות שולחים כתמונות בוואטסאפ",
+      "pattern": "custom",
+      "today": "הקלדת קבלות של לקוחות מתמונות בוואטסאפ",
+      "solution": "קליטת קבלות מתמונה (OCR) בתוכנת הנהלת החשבונות שלכם",
+      "first_step": "בדקו אם לתוכנה שלכם יש קליטה מתמונה, ונסו על לקוח אחד",
+      "tools": [],
+      "seats": 2,
+      "who": "several",
+      "priority": true,
+      "hours_week": 5.0,
+      "saved_week": 2.0,
+      "hourly": 140.0,
+      "impact": 5,
+      "effort": 3,
+      "quadrant": "big_project"
+    },
+    {
+      "ref": 2,
+      "name": "שולחת תזכורות ללקוחות להעביר מסמכים",
+      "pattern": "document_collection",
+      "today": "תזכורות ידניות ללקוחות להעביר מסמכים",
+      "solution": "קישור קבוע להעלאת מסמכים, ותזכורת שיוצאת לבד למי שלא העלה",
+      "first_step": "פתחו טופס העלאה אחד ב-Tally ושלחו אותו ללקוחות במקום לבקש בוואטסאפ",
+      "tools": [
+        "tally",
+        "zapier"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": true,
+      "hours_week": 1.5,
+      "saved_week": 0.9,
+      "hourly": 200,
+      "impact": 3,
+      "effort": 1,
+      "quadrant": "quick_win"
+    },
+    {
+      "ref": 3,
+      "name": "מכינה דוח רווח והפסד חודשי לכל לקוח",
+      "pattern": "reporting",
+      "today": "דוח רווח והפסד חודשי לכל לקוח באקסל",
+      "solution": "דוח רווח והפסד מתבנית קבועה שמתמלאת מהנתונים",
+      "first_step": "בנו תבנית דוח אחת באקסל שמושכת נתונים מגיליון הקלט",
+      "tools": [
+        "google_sheets"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 4.5,
+      "saved_week": 2.16,
+      "hourly": 200,
+      "impact": 5,
+      "effort": 1,
+      "quadrant": "quick_win",
+      "qw_no": 1,
+      "saved_round": 2.0
+    },
+    {
+      "ref": 4,
+      "name": "מתעדכנת בשינויים בחוקי מס",
+      "pattern": "document_review",
+      "today": "מעקב אחרי שינויים בחוקי מס",
+      "solution": "AI שקורא, מסכם ומוציא את הנקודות החשובות",
+      "first_step": "העלו מסמך ארוך אחד ל-Claude ובקשו סיכום בעמוד",
+      "tools": [
+        "claude"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 2.0,
+      "saved_week": 0.28,
+      "hourly": 200,
+      "impact": 2,
+      "effort": 2,
+      "quadrant": "fill_in",
+      "qw_no": 2,
+      "saved_round": 0.5
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "profile": {
+    "client_name": "נועה",
+    "business_name": "סטודיו נועה לעיצוב פנים",
+    "business_type": "סטודיו לעיצוב פנים לדירות ומשרדים",
+    "team_size": "2-5",
+    "role": "owner",
+    "hourly_value_ils": 250,
+    "monthly_tool_budget_ils": 400,
+    "tools_in_use": [
+      "google_sheets",
+      "whatsapp_business"
+    ],
+    "tech_comfort": 3,
+    "ai_experience": "some",
+    "employee_hourly_ils": 70
+  },
+  "pain": {
+    "biggest_time_sink": "כל הלידים מגיעים מאינסטגרם ומהאתר ואני מעתיקה אותם לאקסל ושוכחת לחזור לחצי מהם",
+    "stop_doing": "לרדוף אחרי לקוחות שלא ענו על הצעת מחיר",
+    "goal_90_days": "לסגור יותר פרויקטים בלי לעבוד בערבים",
+    "focus_area": "sales"
+  },
+  "tasks": [
+    {
+      "name": "מעתיקה לידים מאינסטגרם ומהאתר לאקסל",
+      "times_per_week": 10,
+      "minutes_each": 8,
+      "people": 1,
+      "repetitive": "yes",
+      "data_location": "email_whatsapp",
+      "error_cost": "high",
+      "who": "owner"
+    },
+    {
+      "name": "שולחת הודעות מעקב ללקוחות שלא ענו להצעה",
+      "times_per_week": 8,
+      "minutes_each": 10,
+      "people": 1,
+      "repetitive": "partly",
+      "data_location": "spreadsheet",
+      "error_cost": "high",
+      "who": "owner"
+    },
+    {
+      "name": "מתאמת פגישות ייעוץ בוואטסאפ",
+      "times_per_week": 6,
+      "minutes_each": 15,
+      "people": 1,
+      "repetitive": "yes",
+      "data_location": "email_whatsapp",
+      "error_cost": "medium",
+      "who": "owner"
+    },
+    {
+      "name": "מכינה הצעות מחיר בוורד",
+      "times_per_week": 3,
+      "minutes_each": 60,
+      "people": 1,
+      "repetitive": "partly",
+      "data_location": "paper_or_head",
+      "error_cost": "high",
+      "who": "owner"
+    },
+    {
+      "name": "כותבת סיכום אחרי כל פגישה עם לקוח",
+      "times_per_week": 5,
+      "minutes_each": 20,
+      "people": 1,
+      "repetitive": "partly",
+      "data_location": "paper_or_head",
+      "error_cost": "medium",
+      "who": "several"
+    },
+    {
+      "name": "מעלה פוסטים לאינסטגרם",
+      "times_per_week": 3,
+      "minutes_each": 25,
+      "people": 1,
+      "repetitive": "partly",
+      "data_location": "system",
+      "error_cost": "low",
+      "who": "employee"
+    }
+  ],
+  "readiness": {
+    "decision_maker": "yes",
+    "start_when": "now"
+  }
+}

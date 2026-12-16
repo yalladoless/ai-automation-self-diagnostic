@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אבחון AI ואוטומציה · פיזיו לוי - קליניקה לפיזיותרפיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg-2:#1A1A1A;--panel:#1A1A1A;--panel-2:#242424;--accent:#F06000;--ink:#F0E0D0;--ink-strong:#FFF;--label:#8090A0;--muted:rgba(240,224,208,.55);--line:rgba(240,224,208,.10);--on-accent:#000;--on-accent-soft:rgba(0,0,0,.72);--on-accent-chip:rgba(0,0,0,.18);--H:'Heebo',system-ui,sans-serif;--B:'Assistant',system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+section{position:absolute;inset:0;display:none;flex-direction:column;box-sizing:border-box;padding:92px 120px 96px;background:var(--bg);color:var(--ink);font-family:var(--B);overflow:hidden;-webkit-font-smoothing:antialiased}
+section.on{display:flex}
+section.alt{background:var(--bg-2)}
+section.center{justify-content:center}
+a{color:inherit;text-decoration:none}
+.acc{color:var(--accent)}
+.pg{position:absolute;left:120px;bottom:46px;direction:ltr;font-family:var(--H);font-size:24px;color:var(--label);letter-spacing:.08em}
+.kicker{font-family:var(--H);font-weight:800;font-size:24px;letter-spacing:.22em;color:var(--accent)}
+h2{font-family:var(--H);font-weight:800;font-size:70px;line-height:1;color:var(--ink-strong);margin:18px 0 0}
+h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:var(--ink-strong);margin:0}
+.logo-top{position:absolute;top:84px;right:120px;width:84px}.logo-top svg,.blogo svg{width:100%;height:auto;display:block}
+.sub{font-size:34px;margin-top:30px}.sub strong{color:var(--ink-strong);font-weight:700}
+.meta{position:absolute;left:120px;right:120px;bottom:96px;display:flex;gap:84px;border-top:1px solid var(--line);padding-top:30px}
+.lbl{font-family:var(--H);font-size:24px;letter-spacing:.14em;color:var(--label);margin-bottom:10px}
+.lbl.acc{color:var(--accent)}
+.val{font-size:30px;color:var(--ink-strong)}
+.sum{display:grid;grid-template-columns:1fr 1.5fr;grid-template-rows:1fr 1fr;gap:24px;flex:1;margin-top:40px}
+.sum .hero{grid-row:1;grid-column:2}
+.box{background:var(--panel);border:1px solid var(--line);padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+.txt{font-size:32px;line-height:1.4;color:var(--ink-strong)}
+.mid{font-family:var(--H);font-weight:800;font-size:44px;color:var(--ink-strong)}
+.hero{background:var(--accent);color:var(--on-accent);padding:40px 48px;display:flex;flex-direction:column;justify-content:center}
+.hero .lbl{color:var(--on-accent-soft)}
+.big{font-family:var(--H);font-weight:800;font-size:200px;line-height:.85}
+.huge{font-family:var(--H);font-weight:800;font-size:180px;line-height:.9;direction:ltr;text-align:right}
+.hl{font-size:30px;font-weight:600;margin-top:18px;line-height:1.35}
+.hl2{font-size:24px;margin-top:10px;color:var(--on-accent-soft)}
+.mx{display:grid;grid-template-columns:56px 1fr;grid-template-rows:1fr 52px;gap:18px;flex:1;margin-top:40px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.yax span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--H);font-size:24px;letter-spacing:.16em;color:var(--label)}
+.quads{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.q{background:var(--panel);border:1px solid var(--line);padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.q.on{background:var(--accent);color:var(--on-accent)}
+.qt{font-family:var(--H);font-weight:800;font-size:34px;color:var(--label)}.q.on .qt{font-size:40px;color:var(--on-accent)}
+.qd{font-size:22px;color:var(--label);line-height:1.4}.q.on .qd{color:var(--on-accent);font-weight:600}
+.qitems{font-size:24px;color:var(--ink);line-height:1.45}.qitems.none{color:var(--label)}
+.chips{display:flex;gap:10px}.chip{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--on-accent-chip);font-family:var(--H);font-weight:800;font-size:24px}
+.xax{grid-column:2;display:flex;justify-content:space-between;font-family:var(--H);font-size:24px;letter-spacing:.16em;color:var(--label)}
+.qwl{margin-top:40px;flex:1;display:flex;flex-direction:column}
+.qw,.qwh{display:grid;grid-template-columns:64px 1fr 40px 1.1fr 170px;align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--line);font-size:28px;color:var(--ink-strong)}
+.qwh{font-family:var(--H);font-size:22px;letter-spacing:.14em;color:var(--label);border-top:0;padding:0 0 10px}
+.qw .no{font-family:var(--H);font-weight:800;font-size:34px;color:var(--accent)}.qw .arr{font-size:32px}.qw .sv{font-family:var(--H);font-size:24px;color:var(--accent);text-align:left}
+.qw:last-child{border-bottom:1px solid var(--line)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:40px}
+.tc{background:var(--panel);border:1px solid var(--line);padding:28px 32px;display:flex;flex-direction:column}
+.tn{display:flex;gap:14px;align-items:baseline;font-family:var(--H);font-weight:800;font-size:30px;color:var(--ink-strong)}
+.td{font-size:24px;line-height:1.4;color:var(--ink);margin:12px 0 auto}
+.kv{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:24px}.kv span:first-child{font-family:var(--H);letter-spacing:.12em;color:var(--label)}
+.days{display:grid;gap:24px;flex:1;margin-top:40px}
+.day{background:var(--panel-2);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column}
+.dn{font-family:var(--H);font-weight:800;font-size:110px;line-height:.85;color:var(--accent)}
+.dl{font-family:var(--H);font-weight:800;font-size:28px;color:var(--ink-strong);margin-top:10px}
+.dt{font-size:28px;line-height:1.4;margin:18px 0 auto;color:var(--ink)}
+.dtool{font-family:var(--H);font-size:22px;letter-spacing:.12em;color:var(--label);border-top:1px solid var(--line);padding-top:14px}
+.nps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:auto;margin-bottom:auto}
+.np{border-top:2px solid var(--line);padding-top:28px}.npn{font-family:var(--H);font-weight:800;font-size:96px;color:var(--accent);line-height:.9}
+.npt{font-size:34px;line-height:1.35;color:var(--ink-strong);margin-top:22px}.nptool{font-family:var(--H);font-size:22px;letter-spacing:.12em;color:var(--label);margin-top:16px}
+.imp{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:24px;flex:1;margin-top:40px}
+.imp .hero{grid-row:1/3}
+.big2{font-family:var(--H);font-weight:800;font-size:96px;line-height:.9;color:var(--ink-strong);direction:ltr;text-align:right}
+.note{font-size:24px;color:var(--label);margin-top:12px}
+.steps{display:flex;flex-direction:column;gap:34px;margin-top:48px;max-width:1200px}
+.st{display:grid;grid-template-columns:90px 1fr;gap:30px}.stn{font-family:var(--H);font-weight:800;font-size:80px;line-height:.85;color:var(--accent)}
+.stt{font-family:var(--H);font-weight:800;font-size:42px;color:var(--ink-strong)}.std{font-size:28px;color:var(--ink);margin-top:10px;line-height:1.45}
+.cta{align-self:flex-start;margin-right:120px;background:var(--accent);color:var(--on-accent);padding:24px 40px;font-family:var(--H);font-weight:800;font-size:30px;display:inline-flex;gap:16px}
+.brand{position:absolute;left:120px;right:120px;bottom:100px;display:flex;align-items:center;gap:28px;border-top:1px solid var(--line);padding-top:28px}
+.blogo{width:64px}.bname{font-family:var(--H);font-weight:800;font-size:30px;letter-spacing:.12em;color:var(--ink-strong)}
+.bc{display:flex;gap:40px;margin-right:auto;direction:ltr;font-family:var(--H);font-size:26px;color:var(--ink)}
+#nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font:14px Heebo,sans-serif;color:#8090A0;direction:ltr;user-select:none}
+#nav button{background:#1A1A1A;color:#F0E0D0;border:1px solid #333;padding:4px 12px;margin:0 6px;cursor:pointer}
+@media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;height:auto}#stage{position:static;display:block}#deck{transform:none!important;height:auto}section{position:relative;display:flex!important;width:1920px;height:1080px;break-after:page}#nav{display:none}}
+</style></head><body>
+<div id="stage"><div id="deck">
+<section class="center">
+  <div class="logo-top"><svg width="141" height="157" viewBox="0 0 141 157" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M59.6797 2.60547C65.6109 -0.869259 75.2279 -0.869241 81.1592 2.60547L136.391 34.9629C139.356 36.7002 140.839 38.9769 140.839 41.2539V115.661C140.839 117.938 139.356 120.215 136.391 121.952L81.1592 154.31C75.2279 157.784 65.6109 157.784 59.6797 154.31L4.44824 121.952C1.48277 120.215 3.47311e-05 117.938 0 115.661V41.2539C5.92374e-05 38.9769 1.48278 36.7002 4.44824 34.9629L59.6797 2.60547Z" fill="white"/>
+<path d="M8.40625 54.9781C8.40625 51.1121 11.1365 49.5175 14.5039 51.4166L59.2578 76.6539C62.6252 78.5529 65.3554 83.2264 65.3555 87.0924V141.913C65.3555 145.779 62.6252 147.373 59.2578 145.474L14.5039 120.236C11.1366 118.337 8.40647 113.663 8.40625 109.797V96.2691C8.40625 92.4031 11.1365 90.8086 14.5039 92.7076L34.9551 104.24C38.2656 106.107 40.9492 104.54 40.9492 100.739C40.9492 96.9382 38.2656 92.3432 34.9551 90.4762L14.5039 78.9439C11.1366 77.045 8.40647 72.3714 8.40625 68.5055V54.9781Z" fill="black"/>
+<path d="M93.0264 70.7017C96.388 68.7927 99.1237 70.3789 99.1357 74.2447L99.21 100.499C99.2219 104.365 101.958 105.951 105.319 104.042L126.328 92.2467C129.69 90.3379 132.425 91.9248 132.437 95.7906L132.481 110.48C132.493 114.346 129.778 119.027 126.416 120.936L82.0195 146.012C78.6578 147.921 75.9231 146.335 75.9111 142.469L75.748 87.526C75.7363 83.66 78.4518 78.9789 81.8135 77.0699L93.0264 70.7017Z" fill="black"/>
+<path d="M64.5869 7.24764C67.935 5.31465 73.3629 5.31465 76.7109 7.24764L90.5674 15.2476C93.9153 17.1806 93.9154 20.3147 90.5674 22.2476L77.6631 29.6978C76.4104 30.4211 75.7164 31.4055 75.7383 32.4283C75.8103 35.7869 82.8462 37.44 86.96 35.065L99.3643 27.9039C102.712 25.9709 108.141 25.9709 111.489 27.9039L126.196 36.3951C129.544 38.3281 129.544 41.4621 126.196 43.3951L77.248 71.6549C73.9 73.5878 68.4721 73.5878 65.124 71.6549L14.6396 42.5084C11.2917 40.5754 11.2918 37.4414 14.6396 35.5084L28.6895 27.3961C32.0375 25.4631 37.4664 25.4631 40.8145 27.3961L54.3799 35.2281C58.6029 37.6663 65.8208 35.9102 65.7471 32.4625C65.7254 31.4595 65.0254 30.5009 63.7969 29.7916L50.7305 22.2476C47.3824 20.3147 47.3825 17.1806 50.7305 15.2476L64.5869 7.24764Z" fill="black"/>
+<metadata></metadata></svg>
+</div>
+  <h1>אבחון <span class="acc">AI ואוטומציה</span></h1>
+  <p class="sub">הדוח האישי שלך מהאבחון העצמי · הוכן עבור <strong>פיזיו לוי - קליניקה לפיזיותרפיה</strong></p>
+  <div class="meta">
+    <div><div class="lbl">תאריך האבחון</div><div class="val">דצמבר 2026</div></div>
+    <div><div class="lbl">סוג העסק</div><div class="val">קליניקה לפיזיותרפיה</div></div>
+    <div><div class="lbl">מיקוד עיקרי</div><div class="val">שירות לקוחות</div></div>
+  </div><div class="pg">01 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">היכן אנחנו · לאן אנחנו הולכים</div><h2>תקציר מנהלים</h2></div>
+  <div class="sum">
+    <div class="box"><div class="lbl acc">הכאב</div><div class="txt">המזכירה כל היום בטלפון ובוואטסאפ על תורים, ועונה עשרים פעם ביום על מחיר וחניה.</div></div>
+    <div class="hero"><div class="big">7.5</div><div class="hl">שעות שתוכלו לחסוך בכל שבוע</div></div>
+    <div class="box"><div class="lbl acc">התוצאה</div><div class="txt">תורים ותזכורות זזים לבד. המזכירה מתפנה לגבייה ולביטוחים, ויש פחות ביטולים של הרגע האחרון.</div></div>
+    <div class="box"><div class="lbl">מיקוד עיקרי</div><div class="mid">שירות לקוחות</div></div>
+  </div><div class="pg">02 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">היכן נמצא הערך</div><h2>מטריצת השפעה–מאמץ</h2></div>
+  <div class="mx">
+    <div class="yax"><span>השפעה גבוהה</span><span>השפעה נמוכה</span></div>
+    <div class="quads">
+      <div class="q on"><div class="qt">ניצחונות מהירים</div><div class="chips"><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span></div><div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
+      <div class="q"><div class="qt">פרויקטים גדולים</div><div class="qitems"><div>· גבייה והגשת טפסים לקופות ולביטוחים מנייר</div></div><div class="qd">השפעה גבוהה, מאמץ גבוה. שלבו אותם אחרי הניצחונות.</div></div>
+      <div class="q"><div class="qt">משימות משלימות</div><div class="qitems none">אין משימות כאן</div><div class="qd">השפעה נמוכה, מאמץ נמוך. בצעו כשמתאפשר.</div></div>
+      <div class="q"><div class="qt">התעלמו מאלה</div><div class="qitems none">אין משימות כאן</div><div class="qd">השפעה נמוכה, מאמץ גבוה. לא שווה את הזמן כרגע.</div></div>
+    </div>
+    <div class="xax"><span>מאמץ נמוך</span><span>מאמץ</span><span>מאמץ גבוה</span></div>
+  </div><div class="pg">03 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">השפעה גבוהה, מאמץ נמוך</div><h2>ניצחונות מהירים</h2></div>
+  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div><div class="qw"><span class="no">01</span><span>קביעה והזזה של תורים בטלפון ובוואטסאפ</span><span class="acc arr">←</span><span>קישור אחד שבו המטופל בוחר ומזיז תור בעצמו</span><span class="sv">3.5 ש׳ בשבוע</span></div><div class="qw"><span class="no">02</span><span>מענה ידני על מחיר, חניה וביטוחים</span><span class="acc arr">←</span><span>מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים</span><span class="sv">1.5 ש׳ בשבוע</span></div><div class="qw"><span class="no">03</span><span>כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול</span><span class="acc arr">←</span><span>תבנית קבועה ו-AI שמשלים תרגילים, בלי פרטים מזהים של המטופל</span><span class="sv">1.5 ש׳ בשבוע</span></div><div class="qw"><span class="no">04</span><span>תזכורת ידנית לכל מטופל לפני התור</span><span class="acc arr">←</span><span>תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה</span><span class="sv">שעה בשבוע</span></div></div><div class="pg">04 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">מערך הכלים</div><h2>פתרונות מומלצים</h2></div>
+  <div class="tg" style="grid-template-rows:repeat(2,1fr)"><div class="tc"><div class="tn"><span class="acc">01</span><span>Calendly</span></div>
+      <div class="td">קביעת פגישות ותורים בלי הלוך ושוב</div>
+      <div class="kv"><span>עלות</span><span>43 ₪ לחודש</span></div>
+      <div class="kv"><span>הקמה</span><span>20 דק׳</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">4.5 ש׳ בשבוע</span></div></div><div class="tc"><div class="tn"><span class="acc">02</span><span>WhatsApp Business</span></div>
+      <div class="td">הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ</div>
+      <div class="kv"><span>עלות</span><span>כבר אצלכם</span></div>
+      <div class="kv"><span>הקמה</span><span>30 דק׳</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">שעה בשבוע</span></div></div><div class="tc"><div class="tn"><span class="acc">03</span><span>ManyChat</span></div>
+      <div class="td">בוט שעונה ואוסף לידים באינסטגרם, פייסבוק ווואטסאפ</div>
+      <div class="kv"><span>עלות</span><span>54 ₪ לחודש</span></div>
+      <div class="kv"><span>הקמה</span><span>שעתיים</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">שעה בשבוע</span></div></div><div class="tc"><div class="tn"><span class="acc">04</span><span>ChatGPT</span></div>
+      <div class="td">ניסוח, סיכום ותבניות טקסט בקול שלכם</div>
+      <div class="kv"><span>עלות</span><span>144 ₪ לחודש (2 משתמשים)</span></div>
+      <div class="kv"><span>הקמה</span><span>30 דק׳</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">1.5 ש׳ בשבוע</span></div></div></div><div class="pg">05 / 09</div>
+</section>
+<section class="alt">
+  <div><div class="kicker">מתחילים החודש</div><h2>תוכנית 4 הימים הראשונים</h2></div>
+  <div class="days" style="grid-template-columns:repeat(4,1fr)"><div class="day"><div class="dn">1</div><div class="dl">יום 1</div>
+      <div class="dt">פתחו Calendly, חברו את יומני המטפלים ושלחו קישור במקום לתאם</div><div class="dtool">כלי · <span class="acc">Calendly</span></div></div><div class="day"><div class="dn">2</div><div class="dl">יום 2</div>
+      <div class="dt">רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ</div><div class="dtool">כלי · <span class="acc">WhatsApp Business</span></div></div><div class="day"><div class="dn">3</div><div class="dl">יום 3</div>
+      <div class="dt">כתבו תבנית סיכום אחת עם הסעיפים ותרגילי הבית שחוזרים</div><div class="dtool">כלי · <span class="acc">ChatGPT</span></div></div><div class="day"><div class="dn">4</div><div class="dl">יום 4</div>
+      <div class="dt">הפעילו תזכורות אוטומטיות במערכת הזימון שלכם</div><div class="dtool">כלי · <span class="acc">Calendly</span></div></div></div><div class="pg">06 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">השלב הבא</div><h2>מה בא אחרי הניצחונות המהירים</h2></div>
+  <div class="nps"><div class="np"><div class="npn">01</div><div class="npt">רשימת מעקב הגשות אחת ותזכורת לכל טופס שלא הוגש</div><div class="nptool">Google Sheets (כבר אצלכם)</div></div><div class="np"><div class="npn">02</div><div class="npt">טופס קליטה דיגיטלי למטופל חדש, אחרי בדיקת פרטיות</div><div class="nptool">Tally</div></div></div><div class="pg">07 / 09</div>
+</section>
+<section>
+  <div><div class="kicker">השורה התחתונה</div><h2>השפעה כלכלית</h2></div>
+  <div class="imp">
+    <div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">₪2,609</div>
+      <div class="hl">שווי הזמן שנחסך (₪2,850) פחות עלות הכלים (₪241), לחודש.</div>
+      <div class="hl2">לפי ₪150 לשעה שלך ו-₪80 לשעת עובד.</div></div>
+    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">7.5 ש׳</div><div class="note">על פני כל הצוות</div></div>
+    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">₪241</div><div class="note">3 בתשלום מתוך 4 כלים</div></div>
+  </div><div class="pg">08 / 09</div>
+</section>
+<section class="alt">
+  <div><div class="kicker">יוצאים לדרך</div><h2>הצעדים הבאים שלכם</h2></div>
+  <div class="steps"><div class="st"><div class="stn">1</div><div><div class="stt">עברו על הדוח הזה</div><div class="std">בחרו 2–3 ניצחונות מהירים להתחיל בהם.</div></div></div><div class="st"><div class="stn">2</div><div><div class="stt">קבעו שיחת המשך חינם</div><div class="std">נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה החודש.</div></div></div>
+    <a class="cta" href="https://wa.me/972542210906?text=%D7%94%D7%99%D7%99%20%D7%9B%D7%A8%D7%9E%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%9E%D7%94%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%A9%D7%9C%D7%9A" target="_blank" rel="noopener">לתיאום שיחה עם כרמי בוואטסאפ <span>←</span></a>
+  </div>
+  <div class="brand">
+    <div class="blogo"><svg width="141" height="157" viewBox="0 0 141 157" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M59.6797 2.60547C65.6109 -0.869259 75.2279 -0.869241 81.1592 2.60547L136.391 34.9629C139.356 36.7002 140.839 38.9769 140.839 41.2539V115.661C140.839 117.938 139.356 120.215 136.391 121.952L81.1592 154.31C75.2279 157.784 65.6109 157.784 59.6797 154.31L4.44824 121.952C1.48277 120.215 3.47311e-05 117.938 0 115.661V41.2539C5.92374e-05 38.9769 1.48278 36.7002 4.44824 34.9629L59.6797 2.60547Z" fill="white"/>
+<path d="M8.40625 54.9781C8.40625 51.1121 11.1365 49.5175 14.5039 51.4166L59.2578 76.6539C62.6252 78.5529 65.3554 83.2264 65.3555 87.0924V141.913C65.3555 145.779 62.6252 147.373 59.2578 145.474L14.5039 120.236C11.1366 118.337 8.40647 113.663 8.40625 109.797V96.2691C8.40625 92.4031 11.1365 90.8086 14.5039 92.7076L34.9551 104.24C38.2656 106.107 40.9492 104.54 40.9492 100.739C40.9492 96.9382 38.2656 92.3432 34.9551 90.4762L14.5039 78.9439C11.1366 77.045 8.40647 72.3714 8.40625 68.5055V54.9781Z" fill="black"/>
+<path d="M93.0264 70.7017C96.388 68.7927 99.1237 70.3789 99.1357 74.2447L99.21 100.499C99.2219 104.365 101.958 105.951 105.319 104.042L126.328 92.2467C129.69 90.3379 132.425 91.9248 132.437 95.7906L132.481 110.48C132.493 114.346 129.778 119.027 126.416 120.936L82.0195 146.012C78.6578 147.921 75.9231 146.335 75.9111 142.469L75.748 87.526C75.7363 83.66 78.4518 78.9789 81.8135 77.0699L93.0264 70.7017Z" fill="black"/>
+<path d="M64.5869 7.24764C67.935 5.31465 73.3629 5.31465 76.7109 7.24764L90.5674 15.2476C93.9153 17.1806 93.9154 20.3147 90.5674 22.2476L77.6631 29.6978C76.4104 30.4211 75.7164 31.4055 75.7383 32.4283C75.8103 35.7869 82.8462 37.44 86.96 35.065L99.3643 27.9039C102.712 25.9709 108.141 25.9709 111.489 27.9039L126.196 36.3951C129.544 38.3281 129.544 41.4621 126.196 43.3951L77.248 71.6549C73.9 73.5878 68.4721 73.5878 65.124 71.6549L14.6396 42.5084C11.2917 40.5754 11.2918 37.4414 14.6396 35.5084L28.6895 27.3961C32.0375 25.4631 37.4664 25.4631 40.8145 27.3961L54.3799 35.2281C58.6029 37.6663 65.8208 35.9102 65.7471 32.4625C65.7254 31.4595 65.0254 30.5009 63.7969 29.7916L50.7305 22.2476C47.3824 20.3147 47.3825 17.1806 50.7305 15.2476L64.5869 7.24764Z" fill="black"/>
+<metadata></metadata></svg>
+</div>
+    <div class="bname">YALLADOLESS</div>
+    <div class="bc"><a href="https://yalladoless.com">yalladoless.com</a><a href="mailto:carmi@yalladoless.com">carmi@yalladoless.com</a><a href="https://wa.me/972542210906?text=%D7%94%D7%99%D7%99%20%D7%9B%D7%A8%D7%9E%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%9E%D7%94%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%A9%D7%9C%D7%9A">054-221-0906 · וואטסאפ</a></div>
+  </div><div class="pg">09 / 09</div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">→</button><span id="cnt"></span><button id="next">←</button></div>
+<script>
+const s=[...document.querySelectorAll('#deck>section')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('deck').style.transform='scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j===i));document.getElementById('cnt').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowRight','ArrowUp','PageUp'].includes(e.key))go(i-1);});
+prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);addEventListener('resize',fit);addEventListener('hashchange',()=>go(+(location.hash.slice(1)||1)-1));
+fit();go(+(location.hash.slice(1)||1)-1);
+</script></body></html>

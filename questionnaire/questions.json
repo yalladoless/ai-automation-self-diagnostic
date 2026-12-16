@@ -1,0 +1,379 @@
+{
+  "version": "1.0",
+  "language": "he",
+  "intro": "האבחון לוקח 10–12 דקות. ענו על מה שאתם יודעים. מספרים בערך זה מספיק.",
+  "sections": [
+    {
+      "id": "profile",
+      "title": "העסק שלכם",
+      "questions": [
+        {
+          "id": "client_name",
+          "type": "text",
+          "required": true,
+          "label": "איך קוראים לך?",
+          "feeds": [
+            "cover.client_name"
+          ]
+        },
+        {
+          "id": "business_name",
+          "type": "text",
+          "required": true,
+          "label": "מה שם העסק?",
+          "feeds": [
+            "cover.client_name"
+          ]
+        },
+        {
+          "id": "business_type",
+          "type": "text",
+          "required": true,
+          "label": "במה העסק עוסק? (משפט אחד)",
+          "example": "סטודיו לעיצוב, קליניקה, חנות אונליין",
+          "feeds": [
+            "cover.business_type"
+          ]
+        },
+        {
+          "id": "team_size",
+          "type": "select",
+          "required": true,
+          "label": "כמה אנשים עובדים בעסק?",
+          "options": [
+            "1",
+            "2-5",
+            "6-15",
+            "16-50",
+            "50+"
+          ],
+          "feeds": [
+            "context"
+          ]
+        },
+        {
+          "id": "role",
+          "type": "select",
+          "required": true,
+          "label": "מה התפקיד שלך?",
+          "options": [
+            "owner",
+            "manager",
+            "employee"
+          ],
+          "option_labels": [
+            "בעלים",
+            "מנהל/ת",
+            "עובד/ת"
+          ],
+          "feeds": [
+            "hourly_value (ברירת מחדל)"
+          ]
+        },
+        {
+          "id": "hourly_value_ils",
+          "type": "number",
+          "required": false,
+          "label": "כמה שווה לך שעת עבודה שלך, בערך, בשקלים?",
+          "help": "לא יודעים? השאירו ריק. נשתמש בהערכה לפי התפקיד.",
+          "feeds": [
+            "impact.monthly_net"
+          ]
+        },
+        {
+          "id": "employee_hourly_ils",
+          "type": "number",
+          "required": false,
+          "label": "כמה עולה לכם שעת עבודה של עובד/ת, בערך, בשקלים?",
+          "help": "לא יודעים או אין עובדים? השאירו ריק.",
+          "feeds": [
+            "impact.value"
+          ]
+        },
+        {
+          "id": "monthly_tool_budget_ils",
+          "type": "number",
+          "required": true,
+          "label": "כמה אתם מוכנים להוציא בחודש על כלים, בשקלים?",
+          "feeds": [
+            "tools (סינון לפי תקציב)",
+            "impact.tool_cost"
+          ]
+        },
+        {
+          "id": "tools_in_use",
+          "type": "multiselect",
+          "required": true,
+          "label": "באילו כלים אתם כבר משתמשים?",
+          "options_from": "rules/tools.json",
+          "allow_other": true,
+          "feeds": [
+            "tools.cost (כלי קיים = 0 ₪)"
+          ]
+        },
+        {
+          "id": "tech_comfort",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "required": true,
+          "label": "כמה נוח לך עם טכנולוגיה? (1 = בכלל לא, 5 = מאוד)",
+          "feeds": [
+            "effort"
+          ]
+        },
+        {
+          "id": "ai_experience",
+          "type": "select",
+          "required": true,
+          "label": "כמה אתם משתמשים היום ב-AI (כמו ChatGPT)?",
+          "options": [
+            "none",
+            "some",
+            "daily"
+          ],
+          "option_labels": [
+            "בכלל לא",
+            "לפעמים",
+            "כל יום"
+          ],
+          "feeds": [
+            "effort (כלי AI)",
+            "next_phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "title": "מה כואב",
+      "questions": [
+        {
+          "id": "biggest_time_sink",
+          "type": "text",
+          "required": true,
+          "label": "מה הדבר שגוזל לכם הכי הרבה זמן בשבוע?",
+          "feeds": [
+            "summary.pain"
+          ]
+        },
+        {
+          "id": "stop_doing",
+          "type": "text",
+          "required": true,
+          "label": "אם הייתם יכולים להפסיק לעשות דבר אחד מחר, מה הוא היה?",
+          "feeds": [
+            "summary.pain",
+            "priority_ref (+1 השפעה)"
+          ]
+        },
+        {
+          "id": "goal_90_days",
+          "type": "text",
+          "required": true,
+          "label": "מה הייתם רוצים שיקרה בעסק ב-90 הימים הקרובים?",
+          "feeds": [
+            "summary.outcome",
+            "next_phase"
+          ]
+        },
+        {
+          "id": "focus_area",
+          "type": "select",
+          "required": true,
+          "label": "איפה הכי חשוב לכם לשפר?",
+          "options": [
+            "marketing",
+            "sales",
+            "service",
+            "operations",
+            "finance",
+            "admin"
+          ],
+          "option_labels": [
+            "שיווק",
+            "מכירות",
+            "שירות לקוחות",
+            "תפעול",
+            "כספים",
+            "אדמיניסטרציה"
+          ],
+          "feeds": [
+            "cover.focus",
+            "summary.focus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "המשימות החוזרות שלכם",
+      "intro": "רשמו 3 עד 8 משימות שאתם עושים שוב ושוב. לכל משימה ענו על אותן שאלות.",
+      "repeat": {
+        "min": 3,
+        "max": 8
+      },
+      "questions": [
+        {
+          "id": "name",
+          "type": "text",
+          "required": true,
+          "label": "מה המשימה?",
+          "example": "מעתיקה לידים מפייסבוק לאקסל",
+          "feeds": [
+            "quick_wins.today",
+            "matrix"
+          ]
+        },
+        {
+          "id": "times_per_week",
+          "type": "number",
+          "required": true,
+          "label": "כמה פעמים בשבוע היא קורית, בסך הכל בעסק?",
+          "feeds": [
+            "hours"
+          ]
+        },
+        {
+          "id": "minutes_each",
+          "type": "number",
+          "required": true,
+          "label": "כמה דקות לוקחת כל פעם?",
+          "feeds": [
+            "hours"
+          ]
+        },
+        {
+          "id": "people",
+          "type": "number",
+          "required": false,
+          "label": "כמה אנשים משתתפים באותה פעם?",
+          "help": "בדרך כלל 1. רק אם שניים עושים אותה יחד, למשל פגישה של שניים = 2. לא מספר העובדים שעושים אותה.",
+          "feeds": [
+            "hours"
+          ]
+        },
+        {
+          "id": "who",
+          "type": "select",
+          "required": true,
+          "label": "מי עושה אותה בדרך כלל?",
+          "options": [
+            "owner",
+            "employee",
+            "several"
+          ],
+          "option_labels": [
+            "אני / בעלים",
+            "עובד/ת",
+            "כמה אנשים בצוות"
+          ],
+          "feeds": [
+            "impact.value (שווי השעה)"
+          ]
+        },
+        {
+          "id": "repetitive",
+          "type": "select",
+          "required": true,
+          "label": "האם היא נעשית כל פעם באותה דרך?",
+          "options": [
+            "yes",
+            "partly",
+            "no"
+          ],
+          "option_labels": [
+            "כן, כמעט תמיד אותו דבר",
+            "חלקית",
+            "לא, כל פעם שונה"
+          ],
+          "feeds": [
+            "hours_saved"
+          ]
+        },
+        {
+          "id": "data_location",
+          "type": "select",
+          "required": true,
+          "label": "איפה נמצא המידע שהמשימה צריכה?",
+          "options": [
+            "system",
+            "spreadsheet",
+            "email_whatsapp",
+            "paper_or_head"
+          ],
+          "option_labels": [
+            "במערכת (CRM, תוכנה)",
+            "בגיליון אקסל / Sheets",
+            "במייל או בוואטסאפ",
+            "על נייר או בראש"
+          ],
+          "feeds": [
+            "effort"
+          ]
+        },
+        {
+          "id": "error_cost",
+          "type": "select",
+          "required": true,
+          "label": "מה קורה כשיש בה טעות?",
+          "options": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "option_labels": [
+            "לא נורא",
+            "מציק, לוקח זמן לתקן",
+            "עולה כסף או לקוח"
+          ],
+          "feeds": [
+            "impact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "readiness",
+      "title": "מוכנות",
+      "questions": [
+        {
+          "id": "decision_maker",
+          "type": "select",
+          "required": true,
+          "label": "האם את/ה מחליט/ה על כלים ותקציב?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "option_labels": [
+            "כן",
+            "לא"
+          ],
+          "feeds": [
+            "next_steps"
+          ]
+        },
+        {
+          "id": "start_when",
+          "type": "select",
+          "required": true,
+          "label": "מתי תרצו להתחיל?",
+          "options": [
+            "now",
+            "month",
+            "quarter"
+          ],
+          "option_labels": [
+            "השבוע",
+            "החודש",
+            "ברבעון הקרוב"
+          ],
+          "feeds": [
+            "next_steps"
+          ]
+        }
+      ]
+    }
+  ]
+}

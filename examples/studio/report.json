@@ -1,0 +1,273 @@
+{
+  "cover": {
+    "client_name": "סטודיו נועה לעיצוב פנים",
+    "contact_name": "נועה",
+    "date": "דצמבר 2026",
+    "business_type": "סטודיו לעיצוב פנים",
+    "focus": "מכירות"
+  },
+  "summary": {
+    "pain": "לידים מאינסטגרם ומהאתר מועתקים ידנית, וחצי מהם לא מקבלים מענה חוזר.",
+    "outcome": "כל ליד נכנס לבד ומקבל מעקב בזמן, כך שנסגרים יותר פרויקטים בלי ערבי עבודה.",
+    "hours_week": "3",
+    "focus": "מכירות"
+  },
+  "matrix": {
+    "quick_wins": [
+      1,
+      2,
+      3
+    ],
+    "big_project": [
+      "הכנת הצעת מחיר בוורד מאפס"
+    ],
+    "fill_in": [
+      "סיכום ידני אחרי כל פגישת לקוח",
+      "העלאה ידנית של פוסטים לאינסטגרם"
+    ],
+    "ignore": []
+  },
+  "quick_wins": [
+    {
+      "no": 1,
+      "today": "תיאום פגישות ייעוץ בוואטסאפ",
+      "solution": "קישור אחד שבו הלקוח בוחר שעה פנויה",
+      "saved_week": 1.5,
+      "promoted": false
+    },
+    {
+      "no": 2,
+      "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל",
+      "solution": "כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה",
+      "saved_week": 1.0,
+      "promoted": false
+    },
+    {
+      "no": 3,
+      "today": "מעקב ידני אחרי הצעות שלא נענו",
+      "solution": "תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים",
+      "saved_week": 0.5,
+      "promoted": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "Calendly",
+      "does": "קביעת פגישות ותורים בלי הלוך ושוב",
+      "cost": "43 ₪ לחודש",
+      "setup": "20 דק׳",
+      "saving": "1.5 ש׳ בשבוע"
+    },
+    {
+      "name": "Zapier",
+      "does": "מחבר בין מערכות ומעביר מידע אוטומטית",
+      "cost": "108 ₪ לחודש",
+      "setup": "שעתיים",
+      "saving": "שעה בשבוע"
+    },
+    {
+      "name": "Google Sheets",
+      "does": "גיליון משותף שמתעדכן מאוטומציות",
+      "cost": "כבר אצלכם",
+      "setup": "30 דק׳",
+      "saving": "0.5 ש׳ בשבוע"
+    },
+    {
+      "name": "WhatsApp Business",
+      "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ",
+      "cost": "כבר אצלכם",
+      "setup": "30 דק׳",
+      "saving": "0.5 ש׳ בשבוע"
+    }
+  ],
+  "plan": [
+    {
+      "day": 1,
+      "action": "פתחו Calendly, חברו את היומן ושלחו את הקישור במקום לתאם",
+      "tool": "Calendly"
+    },
+    {
+      "day": 2,
+      "action": "חברו את טופס הלידים לגיליון אחד עם Zapier",
+      "tool": "Zapier"
+    },
+    {
+      "day": 3,
+      "action": "כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית",
+      "tool": "Zapier"
+    }
+  ],
+  "plan_kicker": "מתחילים השבוע",
+  "next_phase": [
+    {
+      "title": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "tools": "Google Sheets (כבר אצלכם) + ChatGPT",
+      "from_task": 4
+    },
+    {
+      "title": "תיק לקוח דיגיטלי עם כל ההחלטות והקבצים",
+      "tools": "HubSpot + Google Drive",
+      "from_task": null
+    }
+  ],
+  "impact": {
+    "net_monthly": 3099,
+    "value_monthly": 3250,
+    "hours_week": "3",
+    "tool_cost_monthly": 151,
+    "tool_count": 4,
+    "paid_tool_count": 2,
+    "hourly_owner": 250,
+    "hourly_employee": 70,
+    "rates_used": [
+      "owner"
+    ]
+  },
+  "next_steps": [
+    {
+      "title": "עברו על הדוח הזה",
+      "text": "התחילו מהניצחון המהיר הראשון, ועברו לניצחון הבא כשהוא עובד."
+    },
+    {
+      "title": "קבעו שיחת המשך חינם",
+      "text": "נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה השבוע."
+    }
+  ],
+  "notes": {
+    "dropped_for_budget": [],
+    "moved_to_next_phase": [],
+    "warnings": []
+  },
+  "tasks_debug": [
+    {
+      "ref": 1,
+      "name": "מעתיקה לידים מאינסטגרם ומהאתר לאקסל",
+      "pattern": "lead_capture",
+      "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל",
+      "solution": "כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה",
+      "first_step": "חברו את טופס הלידים לגיליון אחד עם Zapier",
+      "tools": [
+        "zapier",
+        "google_sheets"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 1.33,
+      "saved_week": 1.2,
+      "hourly": 250,
+      "impact": 4,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 2,
+      "saved_round": 1.0
+    },
+    {
+      "ref": 2,
+      "name": "שולחת הודעות מעקב ללקוחות שלא ענו להצעה",
+      "pattern": "lead_followup",
+      "today": "מעקב ידני אחרי הצעות שלא נענו",
+      "solution": "תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים",
+      "first_step": "כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית",
+      "tools": [
+        "zapier",
+        "whatsapp_business"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": true,
+      "hours_week": 1.33,
+      "saved_week": 0.56,
+      "hourly": 250,
+      "impact": 4,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 3,
+      "saved_round": 0.5
+    },
+    {
+      "ref": 3,
+      "name": "מתאמת פגישות ייעוץ בוואטסאפ",
+      "pattern": "scheduling",
+      "today": "תיאום פגישות ייעוץ בוואטסאפ",
+      "solution": "קישור אחד שבו הלקוח בוחר שעה פנויה",
+      "first_step": "פתחו Calendly, חברו את היומן ושלחו את הקישור במקום לתאם",
+      "tools": [
+        "calendly"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 1.5,
+      "saved_week": 1.27,
+      "hourly": 250,
+      "impact": 3,
+      "effort": 1,
+      "quadrant": "quick_win",
+      "qw_no": 1,
+      "saved_round": 1.5
+    },
+    {
+      "ref": 4,
+      "name": "מכינה הצעות מחיר בוורד",
+      "pattern": "quotes",
+      "today": "הכנת הצעת מחיר בוורד מאפס",
+      "solution": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "first_step": "בנו תבנית הצעת מחיר אחת עם מחירון קבוע",
+      "tools": [
+        "google_sheets",
+        "chatgpt"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 3.0,
+      "saved_week": 1.08,
+      "hourly": 250,
+      "impact": 4,
+      "effort": 4,
+      "quadrant": "big_project"
+    },
+    {
+      "ref": 5,
+      "name": "כותבת סיכום אחרי כל פגישה עם לקוח",
+      "pattern": "meeting_notes",
+      "today": "סיכום ידני אחרי כל פגישת לקוח",
+      "solution": "תמלול וסיכום אוטומטי של כל פגישה, עם משימות",
+      "first_step": "חברו את Fireflies ליומן והקליטו את הפגישה הבאה",
+      "tools": [
+        "fireflies"
+      ],
+      "seats": 2,
+      "who": "several",
+      "priority": false,
+      "hours_week": 1.67,
+      "saved_week": 0.8,
+      "hourly": 160.0,
+      "impact": 2,
+      "effort": 2,
+      "quadrant": "fill_in"
+    },
+    {
+      "ref": 6,
+      "name": "מעלה פוסטים לאינסטגרם",
+      "pattern": "social_posting",
+      "today": "העלאה ידנית של פוסטים לאינסטגרם",
+      "solution": "תזמון מרוכז של חודש תוכן, עם כיתובים מ-AI",
+      "first_step": "תזמנו שבועיים של פוסטים ב-Buffer בישיבה אחת",
+      "tools": [
+        "buffer",
+        "chatgpt"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 1.25,
+      "saved_week": 0.45,
+      "hourly": 70,
+      "impact": 1,
+      "effort": 1,
+      "quadrant": "fill_in"
+    }
+  ]
+}

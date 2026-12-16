@@ -1,0 +1,253 @@
+{
+  "note": "automation_rate: share of the task's time a good setup removes. base_effort: 1 (one evening) to 5 (a real project). The model picks one pattern per task; the script does all the math.",
+  "patterns": [
+    {
+      "id": "lead_capture",
+      "area": "sales",
+      "label": "הזנת לידים ידנית מטפסים, פייסבוק או אתר",
+      "automation_rate": 0.9,
+      "base_effort": 2,
+      "tools": [
+        "zapier",
+        "google_sheets"
+      ],
+      "solution": "כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה",
+      "first_step": "חברו את טופס הלידים לגיליון אחד עם Zapier"
+    },
+    {
+      "id": "lead_followup",
+      "area": "sales",
+      "label": "מעקב ידני אחרי לידים והצעות שלא חזרו",
+      "automation_rate": 0.7,
+      "base_effort": 2,
+      "tools": [
+        "zapier",
+        "whatsapp_business"
+      ],
+      "solution": "תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים",
+      "first_step": "כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית"
+    },
+    {
+      "id": "email_replies",
+      "area": "service",
+      "label": "כתיבת אותם מיילים והודעות מאפס",
+      "automation_rate": 0.6,
+      "base_effort": 1,
+      "tools": [
+        "chatgpt"
+      ],
+      "solution": "ספריית תבניות ו-AI שמנסח בקול שלכם",
+      "first_step": "אספו 5 הודעות שאתם כותבים הכי הרבה והפכו אותן לתבניות"
+    },
+    {
+      "id": "faq_answers",
+      "area": "service",
+      "label": "מענה על אותן שאלות של לקוחות",
+      "automation_rate": 0.6,
+      "base_effort": 2,
+      "tools": [
+        "whatsapp_business",
+        "manychat"
+      ],
+      "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
+      "first_step": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ"
+    },
+    {
+      "id": "scheduling",
+      "area": "admin",
+      "label": "תיאום פגישות בהלוך ושוב",
+      "automation_rate": 0.85,
+      "base_effort": 1,
+      "tools": [
+        "calendly"
+      ],
+      "solution": "קישור אחד שבו הלקוח בוחר שעה פנויה",
+      "first_step": "פתחו Calendly, חברו את היומן ושלחו את הקישור במקום לתאם"
+    },
+    {
+      "id": "meeting_notes",
+      "area": "operations",
+      "label": "כתיבת סיכומי שיחות ופגישות",
+      "automation_rate": 0.8,
+      "base_effort": 1,
+      "tools": [
+        "fireflies"
+      ],
+      "solution": "תמלול וסיכום אוטומטי של כל פגישה, עם משימות",
+      "first_step": "חברו את Fireflies ליומן והקליטו את הפגישה הבאה"
+    },
+    {
+      "id": "social_posting",
+      "area": "marketing",
+      "label": "העלאה ידנית של פוסטים לרשתות",
+      "automation_rate": 0.6,
+      "base_effort": 1,
+      "tools": [
+        "buffer",
+        "chatgpt"
+      ],
+      "solution": "תזמון מרוכז של חודש תוכן, עם כיתובים מ-AI",
+      "first_step": "תזמנו שבועיים של פוסטים ב-Buffer בישיבה אחת"
+    },
+    {
+      "id": "content_creation",
+      "area": "marketing",
+      "label": "כתיבה ועיצוב של תוכן שיווקי",
+      "automation_rate": 0.45,
+      "base_effort": 2,
+      "tools": [
+        "chatgpt",
+        "canva"
+      ],
+      "solution": "טיוטות מ-AI ותבניות עיצוב קבועות במקום דף ריק",
+      "first_step": "הכינו 3 תבניות עיצוב ופרומפט אחד שכותב בקול שלכם"
+    },
+    {
+      "id": "invoicing",
+      "area": "finance",
+      "label": "הפקת חשבוניות ומעקב תשלומים",
+      "automation_rate": 0.75,
+      "base_effort": 2,
+      "tools": [
+        "morning"
+      ],
+      "solution": "חשבוניות ותזכורות תשלום יוצאות לבד",
+      "first_step": "הגדירו ב-Morning תבנית חשבונית ותזכורת תשלום אוטומטית"
+    },
+    {
+      "id": "expense_entry",
+      "area": "finance",
+      "label": "הקלדת קבלות והוצאות של העסק עצמו",
+      "automation_rate": 0.7,
+      "base_effort": 2,
+      "tools": [
+        "morning"
+      ],
+      "solution": "מצלמים קבלה, והפרטים נקלטים לבד בהנהלת החשבונות",
+      "first_step": "העבירו את כל הקבלות של החודש לסריקה אחת"
+    },
+    {
+      "id": "quotes",
+      "area": "sales",
+      "label": "הכנת הצעות מחיר",
+      "automation_rate": 0.6,
+      "base_effort": 3,
+      "tools": [
+        "google_sheets",
+        "chatgpt"
+      ],
+      "solution": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "first_step": "בנו תבנית הצעת מחיר אחת עם מחירון קבוע"
+    },
+    {
+      "id": "data_transfer",
+      "area": "operations",
+      "label": "העתקת מידע בין מערכות",
+      "automation_rate": 0.9,
+      "base_effort": 3,
+      "tools": [
+        "make"
+      ],
+      "solution": "המידע עובר לבד בין המערכות, בלי העתק-הדבק",
+      "first_step": "מפו מאיפה לאן המידע עובר ובנו את החיבור הראשון"
+    },
+    {
+      "id": "reporting",
+      "area": "operations",
+      "label": "הכנת דוחות וסיכומים ידניים",
+      "automation_rate": 0.8,
+      "base_effort": 3,
+      "tools": [
+        "looker_studio",
+        "google_sheets"
+      ],
+      "solution": "דשבורד שמתעדכן לבד, בלי לאסוף נתונים",
+      "first_step": "בחרו 3 מספרים שחשוב לכם לראות כל שבוע"
+    },
+    {
+      "id": "client_onboarding",
+      "area": "operations",
+      "label": "קליטת לקוח חדש (טפסים, מסמכים, הודעות)",
+      "automation_rate": 0.65,
+      "base_effort": 3,
+      "tools": [
+        "tally",
+        "zapier"
+      ],
+      "solution": "טופס אחד שמפעיל את כל רצף הקליטה",
+      "first_step": "רשמו את כל השלבים בקליטת לקוח, מהתשלום ועד ההודעה הראשונה"
+    },
+    {
+      "id": "document_review",
+      "area": "admin",
+      "label": "קריאה וסיכום של מסמכים ארוכים",
+      "automation_rate": 0.55,
+      "base_effort": 1,
+      "tools": [
+        "claude"
+      ],
+      "solution": "AI שקורא, מסכם ומוציא את הנקודות החשובות",
+      "first_step": "העלו מסמך ארוך אחד ל-Claude ובקשו סיכום בעמוד"
+    },
+    {
+      "id": "crm_tracking",
+      "area": "sales",
+      "label": "ניהול לקוחות בטבלאות, פתקים או בראש",
+      "automation_rate": 0.5,
+      "base_effort": 4,
+      "tools": [
+        "hubspot",
+        "zapier"
+      ],
+      "solution": "CRM אחד שבו כל לקוח, שיחה ומשימה במקום אחד",
+      "first_step": "ייבאו את רשימת הלקוחות הקיימת ל-HubSpot"
+    },
+    {
+      "id": "appointment_reminders",
+      "area": "service",
+      "label": "תזכורות לפני תורים ופגישות, ומניעת אי-הגעה",
+      "automation_rate": 0.9,
+      "base_effort": 1,
+      "tools": [
+        "calendly"
+      ],
+      "solution": "תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה",
+      "first_step": "הפעילו תזכורות אוטומטיות במערכת הזימון שלכם"
+    },
+    {
+      "id": "document_collection",
+      "area": "operations",
+      "label": "איסוף מסמכים, טפסים או קבלות מלקוחות",
+      "automation_rate": 0.6,
+      "base_effort": 2,
+      "tools": [
+        "tally",
+        "zapier"
+      ],
+      "solution": "קישור קבוע להעלאת מסמכים, ותזכורת שיוצאת לבד למי שלא העלה",
+      "first_step": "פתחו טופס העלאה אחד ב-Tally ושלחו אותו ללקוחות במקום לבקש בוואטסאפ"
+    },
+    {
+      "id": "service_summaries",
+      "area": "service",
+      "label": "כתיבת סיכום, המלצות או הוראות ללקוח אחרי שירות",
+      "automation_rate": 0.6,
+      "base_effort": 1,
+      "tools": [
+        "chatgpt"
+      ],
+      "solution": "תבניות קבועות ו-AI שמשלים לפי כמה נקודות",
+      "first_step": "כתבו תבנית סיכום אחת עם הסעיפים שחוזרים בכל פעם"
+    },
+    {
+      "id": "custom",
+      "area": "any",
+      "label": "משימה שלא מתאימה לאף דפוס",
+      "automation_rate": 0.4,
+      "base_effort": 4,
+      "tools": [],
+      "solution": "",
+      "first_step": ""
+    }
+  ]
+}

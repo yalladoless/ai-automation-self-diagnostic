@@ -1,0 +1,132 @@
+{
+  "currency": "ILS",
+  "usd_to_ils": 3.6,
+  "prices_checked": "2026-12-16",
+  "price_note": "Monthly-billing list prices for one user, rounded. Zapier was checked on 2026-12-16; the rest are approximate. Check before you send a report. per_seat tools are priced per person doing the tasks they serve, up to 5. A client tool listed in equivalents counts as owned.",
+  "tools": [
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "usd_month": 29.99,
+      "setup_minutes": 120,
+      "does": "מחבר בין מערכות ומעביר מידע אוטומטית"
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "usd_month": 10.59,
+      "setup_minutes": 180,
+      "does": "אוטומציות מורכבות בין מערכות, זול יותר בנפח גבוה"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "usd_month": 20,
+      "setup_minutes": 30,
+      "does": "ניסוח, סיכום ותבניות טקסט בקול שלכם",
+      "per_seat": true
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "usd_month": 20,
+      "setup_minutes": 30,
+      "does": "כתיבה, ניתוח מסמכים ועבודה עם קבצים ארוכים",
+      "per_seat": true
+    },
+    {
+      "id": "fireflies",
+      "name": "Fireflies.ai",
+      "usd_month": 18,
+      "setup_minutes": 15,
+      "does": "מקליט, מתמלל ומסכם שיחות ופגישות",
+      "per_seat": true
+    },
+    {
+      "id": "calendly",
+      "name": "Calendly",
+      "usd_month": 12,
+      "setup_minutes": 20,
+      "does": "קביעת פגישות ותורים בלי הלוך ושוב",
+      "per_seat": true,
+      "equivalents": [
+        "booking_system",
+        "מערכת זימון תורים"
+      ]
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "usd_month": 18,
+      "setup_minutes": 60,
+      "does": "תזמון פוסטים מראש לכל הרשתות"
+    },
+    {
+      "id": "canva",
+      "name": "Canva Pro",
+      "usd_month": 15,
+      "setup_minutes": 45,
+      "does": "עיצוב פוסטים ומסמכים מתבניות, עם AI"
+    },
+    {
+      "id": "manychat",
+      "name": "ManyChat",
+      "usd_month": 15,
+      "setup_minutes": 120,
+      "does": "בוט שעונה ואוסף לידים באינסטגרם, פייסבוק ווואטסאפ"
+    },
+    {
+      "id": "morning",
+      "name": "Morning (חשבונית ירוקה)",
+      "ils_month": 80,
+      "setup_minutes": 60,
+      "does": "חשבוניות, קבלות ותזכורות תשלום אוטומטיות",
+      "equivalents": [
+        "green_invoice",
+        "חשבונית ירוקה",
+        "icount",
+        "rivhit"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot CRM",
+      "usd_month": 0,
+      "setup_minutes": 180,
+      "does": "CRM חינמי: לידים, לקוחות ומעקב במקום אחד"
+    },
+    {
+      "id": "google_sheets",
+      "name": "Google Sheets",
+      "usd_month": 0,
+      "setup_minutes": 30,
+      "does": "גיליון משותף שמתעדכן מאוטומציות",
+      "equivalents": [
+        "excel",
+        "microsoft_excel",
+        "אקסל"
+      ]
+    },
+    {
+      "id": "whatsapp_business",
+      "name": "WhatsApp Business",
+      "usd_month": 0,
+      "setup_minutes": 30,
+      "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ"
+    },
+    {
+      "id": "tally",
+      "name": "Tally",
+      "usd_month": 0,
+      "setup_minutes": 30,
+      "does": "טפסים חכמים שמזינים מידע ישר למערכות"
+    },
+    {
+      "id": "looker_studio",
+      "name": "Looker Studio",
+      "usd_month": 0,
+      "setup_minutes": 120,
+      "does": "דשבורד שמתעדכן לבד מהנתונים שלכם"
+    }
+  ]
+}
