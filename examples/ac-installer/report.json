@@ -1,0 +1,285 @@
+{
+  "cover": {
+    "client_name": "אבי מיזוג",
+    "contact_name": "אבי כהן",
+    "date": "דצמבר 2026",
+    "business_type": "התקנה ותיקון מזגנים",
+    "focus": "שירות לקוחות"
+  },
+  "loss": {
+    "hours_week": "16",
+    "money_month": 8750,
+    "tasks": [
+      {
+        "today": "רונית עונה ידנית על מחיר וזמינות בטלפון ובוואטסאפ",
+        "hours_week": "6",
+        "share": 1.0,
+        "quick_win": true
+      },
+      {
+        "today": "שיבוץ ידני ביומן והודעה לכל לקוח מתי מגיעים",
+        "hours_week": "4",
+        "share": 0.667,
+        "quick_win": true
+      },
+      {
+        "today": "אבי מכין כל הצעת מחיר להתקנה מהראש",
+        "hours_week": "4",
+        "share": 0.667,
+        "quick_win": false
+      },
+      {
+        "today": "חשבונית ידנית בחשבונית ירוקה אחרי כל עבודה",
+        "hours_week": "2",
+        "share": 0.292,
+        "quick_win": true
+      }
+    ],
+    "missed": {
+      "leads_month": 22,
+      "deals_month": 9.0,
+      "value_month": 18000,
+      "close_of_10": 4.0,
+      "recoverable_month": 5400
+    }
+  },
+  "summary": {
+    "pain": "רונית עונה כל היום לטלפונים ולוואטסאפים, בקיץ חצי מהפניות נופלות, והשיבוץ של הטכנאים ידני.",
+    "outcome": "פחות פניות נופלות ופחות טלפונים לרונית, חשבוניות יוצאות לבד, והלקוח יודע מתי הטכנאי מגיע.",
+    "hours_week": "5",
+    "focus": "שירות לקוחות"
+  },
+  "matrix": {
+    "quick_wins": [
+      1,
+      2,
+      3
+    ],
+    "big_project": [
+      "אבי מכין כל הצעת מחיר להתקנה מהראש"
+    ],
+    "fill_in": [],
+    "ignore": []
+  },
+  "quick_wins": [
+    {
+      "no": 1,
+      "today": "רונית עונה ידנית על מחיר וזמינות בטלפון ובוואטסאפ",
+      "solution": "הודעת וואטסאפ מוכנה לכל שיחה שלא נענתה, עם התשובות הנפוצות. נשלחת בלחיצה אחת",
+      "saved_week": 2.5,
+      "promoted": false
+    },
+    {
+      "no": 2,
+      "today": "חשבונית ידנית בחשבונית ירוקה אחרי כל עבודה",
+      "solution": "חשבוניות ותזכורות תשלום יוצאות לבד",
+      "saved_week": 1.5,
+      "promoted": false
+    },
+    {
+      "no": 3,
+      "today": "שיבוץ ידני ביומן והודעה לכל לקוח מתי מגיעים",
+      "solution": "לוח שיבוץ אחד, והודעת ״בדרך אליך״ יוצאת ללקוח לבד",
+      "saved_week": 1.0,
+      "promoted": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "WhatsApp Business",
+      "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ",
+      "cost": "כבר אצלכם",
+      "setup": "30 דק׳",
+      "saving": "2.5 ש׳ בשבוע"
+    },
+    {
+      "name": "Morning (חשבונית ירוקה)",
+      "does": "חשבוניות, קבלות ותזכורות תשלום אוטומטיות",
+      "cost": "כבר אצלכם",
+      "setup": "שעה",
+      "saving": "1.5 ש׳ בשבוע"
+    },
+    {
+      "name": "Google Sheets",
+      "does": "גיליון משותף שמתעדכן מאוטומציות",
+      "cost": "חינם",
+      "setup": "30 דק׳",
+      "saving": "עד שעה בשבוע"
+    },
+    {
+      "name": "Zapier",
+      "does": "מחבר בין מערכות ומעביר מידע אוטומטית",
+      "cost": "108 ₪ לחודש",
+      "setup": "שעתיים",
+      "saving": "עד שעה בשבוע"
+    }
+  ],
+  "plan": [
+    {
+      "day": 1,
+      "action": "הגדירו ב-Morning תבנית חשבונית ותזכורת תשלום אוטומטית",
+      "tool": "Morning (חשבונית ירוקה)"
+    },
+    {
+      "day": 2,
+      "action": "נסחו הודעה אחת לשיחה שלא נענתה ושמרו אותה כתשובה מהירה בוואטסאפ ביזנס",
+      "tool": "WhatsApp Business"
+    },
+    {
+      "day": 3,
+      "action": "העבירו את השיבוץ ללוח אחד שכל הטכנאים רואים",
+      "tool": "Google Sheets"
+    }
+  ],
+  "plan_kicker": "מתחילים השבוע",
+  "next_phase": [
+    {
+      "title": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "tools": "Google Sheets + ChatGPT",
+      "from_task": 3
+    },
+    {
+      "title": "הודעה קבועה עם קישור לכתיבת ביקורת בגוגל יוצאת אחרי כל עבודה",
+      "tools": "WhatsApp Business (כבר אצלכם)",
+      "from_task": 5
+    }
+  ],
+  "impact": {
+    "net_monthly": 1392,
+    "value_monthly": 1500,
+    "hours_week": "5",
+    "tool_cost_monthly": 108,
+    "tool_count": 4,
+    "paid_tool_count": 1,
+    "hourly_owner": 300,
+    "hourly_employee": 70,
+    "rates_used": [
+      "employee"
+    ]
+  },
+  "next_steps": [
+    {
+      "title": "עברו על הדוח הזה",
+      "text": "התחילו מהניצחון המהיר הראשון, ועברו לניצחון הבא כשהוא עובד."
+    },
+    {
+      "title": "קבעו שיחת המשך חינם",
+      "text": "נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה השבוע."
+    }
+  ],
+  "notes": {
+    "dropped_for_budget": [],
+    "moved_to_next_phase": [],
+    "warnings": []
+  },
+  "tasks_debug": [
+    {
+      "ref": 1,
+      "name": "מענה לשיחות ווואטסאפים \"כמה עולה, מתי אפשר\"",
+      "pattern": "missed_calls",
+      "today": "רונית עונה ידנית על מחיר וזמינות בטלפון ובוואטסאפ",
+      "solution": "הודעת וואטסאפ מוכנה לכל שיחה שלא נענתה, עם התשובות הנפוצות. נשלחת בלחיצה אחת",
+      "first_step": "נסחו הודעה אחת לשיחה שלא נענתה ושמרו אותה כתשובה מהירה בוואטסאפ ביזנס",
+      "tools": [
+        "whatsapp_business"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": true,
+      "hours_week": 6.0,
+      "saved_week": 2.4,
+      "hourly": 70,
+      "impact": 5,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 1,
+      "saved_round": 2.5
+    },
+    {
+      "ref": 2,
+      "name": "שיבוץ טכנאים ועדכון לקוח מתי מגיעים",
+      "pattern": "field_dispatch",
+      "today": "שיבוץ ידני ביומן והודעה לכל לקוח מתי מגיעים",
+      "solution": "לוח שיבוץ אחד, והודעת ״בדרך אליך״ יוצאת ללקוח לבד",
+      "first_step": "העבירו את השיבוץ ללוח אחד שכל הטכנאים רואים",
+      "tools": [
+        "google_sheets",
+        "zapier"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": true,
+      "hours_week": 4.0,
+      "saved_week": 1.2,
+      "hourly": 70,
+      "impact": 5,
+      "effort": 2,
+      "quadrant": "quick_win",
+      "qw_no": 3,
+      "saved_round": 1.0
+    },
+    {
+      "ref": 3,
+      "name": "הצעות מחיר להתקנות",
+      "pattern": "quotes",
+      "today": "אבי מכין כל הצעת מחיר להתקנה מהראש",
+      "solution": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "first_step": "בנו תבנית הצעת מחיר אחת עם מחירון קבוע",
+      "tools": [
+        "google_sheets",
+        "chatgpt"
+      ],
+      "seats": 1,
+      "who": "owner",
+      "priority": false,
+      "hours_week": 4.0,
+      "saved_week": 1.44,
+      "hourly": 300,
+      "impact": 4,
+      "effort": 4,
+      "quadrant": "big_project"
+    },
+    {
+      "ref": 4,
+      "name": "חשבוניות אחרי עבודה",
+      "pattern": "invoicing",
+      "today": "חשבונית ידנית בחשבונית ירוקה אחרי כל עבודה",
+      "solution": "חשבוניות ותזכורות תשלום יוצאות לבד",
+      "first_step": "הגדירו ב-Morning תבנית חשבונית ותזכורת תשלום אוטומטית",
+      "tools": [
+        "morning"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 1.75,
+      "saved_week": 1.31,
+      "hourly": 70,
+      "impact": 3,
+      "effort": 1,
+      "quadrant": "quick_win",
+      "qw_no": 2,
+      "saved_round": 1.5
+    },
+    {
+      "ref": 5,
+      "name": "בקשת ביקורות בגוגל",
+      "pattern": "review_requests",
+      "today": "לא מבקשים ביקורות בגוגל",
+      "solution": "הודעה קבועה עם קישור לכתיבת ביקורת בגוגל יוצאת אחרי כל עבודה",
+      "first_step": "צרו קישור ביקורת בגוגל ושמרו הודעה מוכנה בוואטסאפ ביזנס",
+      "tools": [
+        "whatsapp_business"
+      ],
+      "seats": 1,
+      "who": "employee",
+      "priority": false,
+      "hours_week": 0.0,
+      "saved_week": 0.0,
+      "hourly": 70,
+      "impact": 1,
+      "effort": 1,
+      "quadrant": "new"
+    }
+  ]
+}

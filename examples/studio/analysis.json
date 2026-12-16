@@ -45,5 +45,7 @@
       "tools": "HubSpot + Google Drive"
     }
   ],
-  "priority_ref": 2
+  "priority_refs": [
+    2
+  ]
 }

@@ -6,7 +6,11 @@
     "team_size": "2-5",
     "role": "owner",
     "monthly_tool_budget_ils": 300,
-    "tools_in_use": ["whatsapp_business", "google_sheets", "חשבונית ירוקה"],
+    "tools_in_use": [
+      "whatsapp_business",
+      "google_sheets",
+      "חשבונית ירוקה"
+    ],
     "tech_comfort": 2,
     "ai_experience": "some"
   },
@@ -17,16 +21,65 @@
     "focus_area": "service"
   },
   "tasks": [
-    {"name": "קביעת והזזת תורים בוואטסאפ ובטלפון", "times_per_week": 60, "minutes_each": 4, "people": 1,
-     "who": "employee", "repetitive": "yes", "data_location": "email_whatsapp", "error_cost": "medium"},
-    {"name": "מענה לשאלות חוזרות (מחיר, חניה, ביטוחים)", "times_per_week": 80, "minutes_each": 2, "people": 1,
-     "who": "employee", "repetitive": "yes", "data_location": "paper_or_head", "error_cost": "low"},
-    {"name": "תזכורות לפני תור כדי שלא יבטלו", "times_per_week": 50, "minutes_each": 1, "people": 1,
-     "who": "employee", "repetitive": "yes", "data_location": "spreadsheet", "error_cost": "high"},
-    {"name": "סיכום טיפול ותוכנית תרגילים למטופל", "times_per_week": 40, "minutes_each": 6, "people": 1,
-     "who": "several", "repetitive": "partly", "data_location": "system", "error_cost": "medium"},
-    {"name": "גבייה והגשת טפסים לקופות חולים וביטוחים", "times_per_week": 15, "minutes_each": 15, "people": 1,
-     "who": "employee", "repetitive": "partly", "data_location": "paper_or_head", "error_cost": "high"}
+    {
+      "name": "קביעת והזזת תורים בוואטסאפ ובטלפון",
+      "times_per_week": 60,
+      "minutes_each": 4,
+      "people": 1,
+      "who": "employee",
+      "repetitive": "yes",
+      "data_location": "email_whatsapp",
+      "error_cost": "medium"
+    },
+    {
+      "name": "מענה לשאלות חוזרות (מחיר, חניה, ביטוחים)",
+      "times_per_week": 80,
+      "minutes_each": 2,
+      "people": 1,
+      "who": "employee",
+      "repetitive": "yes",
+      "data_location": "paper_or_head",
+      "error_cost": "low"
+    },
+    {
+      "name": "תזכורות לפני תור כדי שלא יבטלו",
+      "times_per_week": 50,
+      "minutes_each": 1,
+      "people": 1,
+      "who": "employee",
+      "repetitive": "yes",
+      "data_location": "spreadsheet",
+      "error_cost": "high"
+    },
+    {
+      "name": "סיכום טיפול ותוכנית תרגילים למטופל",
+      "times_per_week": 40,
+      "minutes_each": 6,
+      "people": 1,
+      "who": "several",
+      "repetitive": "partly",
+      "data_location": "system",
+      "error_cost": "medium"
+    },
+    {
+      "name": "גבייה והגשת טפסים לקופות חולים וביטוחים",
+      "times_per_week": 15,
+      "minutes_each": 15,
+      "people": 1,
+      "who": "employee",
+      "repetitive": "partly",
+      "data_location": "paper_or_head",
+      "error_cost": "high"
+    }
   ],
-  "readiness": {"decision_maker": "yes", "start_when": "month"}
+  "readiness": {
+    "decision_maker": "yes",
+    "start_when": "month"
+  },
+  "opportunity": {
+    "monthly_inquiries": 120,
+    "missed_share": "10_25",
+    "avg_deal_ils": 1200,
+    "close_of_10": 6
+  }
 }

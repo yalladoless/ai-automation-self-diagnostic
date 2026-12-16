@@ -1,0 +1,35 @@
+{
+  "profile": {
+    "client_name": "אבי כהן",
+    "business_name": "אבי מיזוג",
+    "business_type": "התקנה ותיקון מזגנים באזור השרון, 4 טכנאים ומשרד",
+    "team_size": "6-15",
+    "role": "owner",
+    "hourly_value_ils": 300,
+    "employee_hourly_ils": 70,
+    "monthly_tool_budget_ils": 400,
+    "tools_in_use": ["whatsapp_business", "יומן גוגל", "חשבונית ירוקה"],
+    "tech_comfort": 3,
+    "ai_experience": "some"
+  },
+  "pain": {
+    "biggest_time_sink": "רונית עונה כל היום לטלפונים ולוואטסאפים, ובקיץ חצי מהפניות נופלות כי אין מי שיענה",
+    "stop_doing": "לשבץ טכנאים ידנית ולהודיע ללקוחות מתי מגיעים",
+    "goal_90_days": "לעבור את הקיץ בלי לאבד לקוחות, ושרונית תסיים ב-5",
+    "focus_area": "service"
+  },
+  "opportunity": {
+    "monthly_inquiries": 120,
+    "missed_share": "25_50",
+    "avg_deal_ils": 2000,
+    "close_of_10": 4
+  },
+  "tasks": [
+    {"name": "מענה לשיחות ווואטסאפים \"כמה עולה, מתי אפשר\"", "times_per_week": 120, "minutes_each": 3, "people": 1, "who": "employee", "repetitive": "yes", "data_location": "paper_or_head", "error_cost": "high"},
+    {"name": "שיבוץ טכנאים ועדכון לקוח מתי מגיעים", "times_per_week": 40, "minutes_each": 6, "people": 1, "who": "employee", "repetitive": "partly", "data_location": "email_whatsapp", "error_cost": "high"},
+    {"name": "הצעות מחיר להתקנות", "times_per_week": 12, "minutes_each": 20, "people": 1, "who": "owner", "repetitive": "partly", "data_location": "paper_or_head", "error_cost": "high"},
+    {"name": "חשבוניות אחרי עבודה", "times_per_week": 35, "minutes_each": 3, "people": 1, "who": "employee", "repetitive": "yes", "data_location": "system", "error_cost": "medium"},
+    {"name": "בקשת ביקורות בגוגל", "times_per_week": 0, "minutes_each": 0, "people": 1, "who": "employee", "repetitive": "yes", "data_location": "email_whatsapp", "error_cost": "low"}
+  ],
+  "readiness": {"decision_maker": "yes", "start_when": "now"}
+}

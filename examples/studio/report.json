@@ -6,6 +6,55 @@
     "business_type": "סטודיו לעיצוב פנים",
     "focus": "מכירות"
   },
+  "loss": {
+    "hours_week": "10",
+    "money_month": 9300,
+    "tasks": [
+      {
+        "today": "הכנת הצעת מחיר בוורד מאפס",
+        "hours_week": "3",
+        "share": 1.0,
+        "quick_win": false
+      },
+      {
+        "today": "סיכום ידני אחרי כל פגישת לקוח",
+        "hours_week": "1.5",
+        "share": 0.557,
+        "quick_win": false
+      },
+      {
+        "today": "תיאום פגישות ייעוץ בוואטסאפ",
+        "hours_week": "1.5",
+        "share": 0.5,
+        "quick_win": true
+      },
+      {
+        "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל",
+        "hours_week": "1.5",
+        "share": 0.443,
+        "quick_win": true
+      },
+      {
+        "today": "מעקב ידני אחרי הצעות שלא נענו",
+        "hours_week": "1.5",
+        "share": 0.443,
+        "quick_win": true
+      },
+      {
+        "today": "העלאה ידנית של פוסטים לאינסטגרם",
+        "hours_week": "1.5",
+        "share": 0.417,
+        "quick_win": false
+      }
+    ],
+    "missed": {
+      "leads_month": 8,
+      "deals_month": 1.5,
+      "value_month": 22500,
+      "close_of_10": 2.0,
+      "recoverable_month": 6750
+    }
+  },
   "summary": {
     "pain": "לידים מאינסטגרם ומהאתר מועתקים ידנית, וחצי מהם לא מקבלים מענה חוזר.",
     "outcome": "כל ליד נכנס לבד ומקבל מעקב בזמן, כך שנסגרים יותר פרויקטים בלי ערבי עבודה.",
@@ -70,14 +119,14 @@
       "does": "גיליון משותף שמתעדכן מאוטומציות",
       "cost": "כבר אצלכם",
       "setup": "30 דק׳",
-      "saving": "0.5 ש׳ בשבוע"
+      "saving": "עד שעה בשבוע"
     },
     {
       "name": "WhatsApp Business",
       "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ",
       "cost": "כבר אצלכם",
       "setup": "30 דק׳",
-      "saving": "0.5 ש׳ בשבוע"
+      "saving": "עד שעה בשבוע"
     }
   ],
   "plan": [

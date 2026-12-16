@@ -206,6 +206,64 @@
       ]
     },
     {
+      "id": "opportunity",
+      "title": "פניות והזדמנויות",
+      "intro": "מספרים בערך. אם אין לכם פניות מלקוחות חדשים, דלגו.",
+      "questions": [
+        {
+          "id": "monthly_inquiries",
+          "type": "number",
+          "required": false,
+          "label": "כמה פניות מלקוחות חדשים מגיעות אליכם בחודש רגיל?",
+          "feeds": [
+            "loss.opportunity"
+          ],
+          "help": "חודש רגיל, לא עונת שיא."
+        },
+        {
+          "id": "missed_share",
+          "type": "select",
+          "required": false,
+          "label": "כמה מהן לא מקבלות מענה או מעקב בזמן?",
+          "options": [
+            "under_10",
+            "10_25",
+            "25_50",
+            "over_50"
+          ],
+          "option_labels": [
+            "פחות מ-10%",
+            "10%–25%",
+            "25%–50%",
+            "יותר מחצי"
+          ],
+          "feeds": [
+            "loss.opportunity"
+          ]
+        },
+        {
+          "id": "avg_deal_ils",
+          "type": "number",
+          "required": false,
+          "label": "כמה שווה עבודה ממוצעת מלקוח חדש, בשקלים?",
+          "help": "ממוצע של כל סוגי העבודות, לא רק הגדולות.",
+          "feeds": [
+            "loss.opportunity"
+          ]
+        },
+        {
+          "id": "close_of_10",
+          "type": "number",
+          "required": false,
+          "label": "מתוך 10 פניות שמקבלות מענה טוב, כמה בערך הופכות ללקוחות?",
+          "help": "לא יודעים? השאירו ריק. נשתמש ב-2 מתוך 10.",
+          "feeds": [
+            "loss.opportunity"
+          ]
+        }
+      ]
+    },
+    {
       "id": "tasks",
       "title": "המשימות החוזרות שלכם",
       "intro": "רשמו 3 עד 8 משימות שאתם עושים שוב ושוב. לכל משימה ענו על אותן שאלות.",
@@ -223,7 +281,8 @@
           "feeds": [
             "quick_wins.today",
             "matrix"
-          ]
+          ],
+          "help": "גם משימה שאתם רוצים לעשות ולא מספיקים, כמו לבקש ביקורות. אז רשמו 0 בזמן."
         },
         {
           "id": "times_per_week",
@@ -310,7 +369,8 @@
           ],
           "feeds": [
             "effort"
-          ]
+          ],
+          "help": "אם יותר ממקום אחד, בחרו את העיקרי."
         },
         {
           "id": "error_cost",

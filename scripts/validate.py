@@ -42,8 +42,8 @@ def check(answers, analysis):
                 errs.append(f"answers.tasks[{i}].{k} must be one of {sorted(ok)}")
         for k in ("times_per_week", "minutes_each"):
             v = t.get(k)
-            if not isinstance(v, (int, float)) or v <= 0:
-                errs.append(f"answers.tasks[{i}].{k} must be a positive number")
+            if not isinstance(v, (int, float)) or v < 0:
+                errs.append(f"answers.tasks[{i}].{k} must be a number, 0 or more")
             elif k == "minutes_each" and v > 600:
                 errs.append(f"answers.tasks[{i}].minutes_each looks wrong ({v}); confirm with the client")
 
@@ -83,6 +83,11 @@ def check(answers, analysis):
     for pr in prs:
         if not isinstance(pr, int) or not 1 <= pr <= len(tasks):
             errs.append(f"analysis.priority_refs {pr} does not point to a task in answers")
+    op = answers.get("opportunity") or {}
+    if op.get("missed_share") is not None and op["missed_share"] not in {"under_10", "10_25", "25_50", "over_50"}:
+        errs.append("answers.opportunity.missed_share must be under_10, 10_25, 25_50 or over_50")
+    if op.get("close_of_10") is not None and not 0 <= op["close_of_10"] <= 10:
+        errs.append("answers.opportunity.close_of_10 must be 0-10")
     for k, ok in (("team_size", {"1", "2-5", "6-15", "16-50", "50+"}), ("ai_experience", {"none", "some", "daily"})):
         if p.get(k) is not None and str(p.get(k)) not in ok:
             errs.append(f"answers.profile.{k} must be one of {sorted(ok)}")

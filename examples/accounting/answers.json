@@ -7,7 +7,10 @@
     "role": "owner",
     "hourly_value_ils": 200,
     "monthly_tool_budget_ils": 100,
-    "tools_in_use": ["excel", "gmail"],
+    "tools_in_use": [
+      "excel",
+      "gmail"
+    ],
     "tech_comfort": 4,
     "ai_experience": "none"
   },
@@ -18,10 +21,50 @@
     "focus_area": "finance"
   },
   "tasks": [
-    {"name": "מקלידות קבלות שלקוחות שולחים כתמונות בוואטסאפ", "times_per_week": 200, "minutes_each": 1.5, "people": 1, "who": "several", "repetitive": "yes", "data_location": "email_whatsapp", "error_cost": "high"},
-    {"name": "שולחת תזכורות ללקוחות להעביר מסמכים", "times_per_week": 30, "minutes_each": 3, "people": 1, "who": "owner", "repetitive": "yes", "data_location": "spreadsheet", "error_cost": "medium"},
-    {"name": "מכינה דוח רווח והפסד חודשי לכל לקוח", "times_per_week": 6, "minutes_each": 45, "people": 1, "who": "owner", "repetitive": "partly", "data_location": "spreadsheet", "error_cost": "high"},
-    {"name": "מתעדכנת בשינויים בחוקי מס", "times_per_week": 2, "minutes_each": 60, "people": 1, "who": "owner", "repetitive": "no", "data_location": "paper_or_head", "error_cost": "high"}
+    {
+      "name": "מקלידות קבלות שלקוחות שולחים כתמונות בוואטסאפ",
+      "times_per_week": 200,
+      "minutes_each": 1.5,
+      "people": 1,
+      "who": "several",
+      "repetitive": "yes",
+      "data_location": "email_whatsapp",
+      "error_cost": "high"
+    },
+    {
+      "name": "שולחת תזכורות ללקוחות להעביר מסמכים",
+      "times_per_week": 30,
+      "minutes_each": 3,
+      "people": 1,
+      "who": "owner",
+      "repetitive": "yes",
+      "data_location": "spreadsheet",
+      "error_cost": "medium"
+    },
+    {
+      "name": "מכינה דוח רווח והפסד חודשי לכל לקוח",
+      "times_per_week": 6,
+      "minutes_each": 45,
+      "people": 1,
+      "who": "owner",
+      "repetitive": "partly",
+      "data_location": "spreadsheet",
+      "error_cost": "high"
+    },
+    {
+      "name": "מתעדכנת בשינויים בחוקי מס",
+      "times_per_week": 2,
+      "minutes_each": 60,
+      "people": 1,
+      "who": "owner",
+      "repetitive": "no",
+      "data_location": "paper_or_head",
+      "error_cost": "high"
+    }
   ],
-  "readiness": {"decision_maker": "no", "start_when": "quarter"}
+  "readiness": {
+    "decision_maker": "no",
+    "start_when": "quarter"
+  },
+  "opportunity": {}
 }

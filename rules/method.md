@@ -36,7 +36,7 @@ Never type a number into a report yourself. If a number looks wrong, fix the inp
 | `client.business_type_short` | 2 to 4 words, max 40 characters. No marketing words. |
 | `pain` | Join `biggest_time_sink` and `stop_doing` into one plain sentence. Use the client's own words and numbers. Say what it costs (time, leads, money), not feelings. |
 | `outcome` | Turn `goal_90_days` into a result the quick wins can deliver. Say what changes, not which tool. |
-| `priority_refs` | Up to 2 `ref`s: the task that matches `stop_doing`, and the task that matches `biggest_time_sink`. Leave out what does not match. These tasks get +1 impact, and if their pattern is simple (base effort ≤ 2) their effort stays at 2 or less. |
+| `priority_refs` | Up to 2 `ref`s: the task that matches `stop_doing`, and the task that matches `biggest_time_sink`. Leave out what does not match. These tasks get +1 impact, and if their pattern has base effort ≤ 3 their effort stays at 2 or less. |
 | `tasks[]` | One entry for **every** answered task, in any order. `ref` is the task's 1-based position in `answers.tasks`. |
 | `tasks[].pattern` | The id from `rules/task-patterns.json` that matches the task best. See section 2. |
 | `tasks[].today` | The task as the client does it today, short, in Hebrew, in third person or neutral. Max 60 characters. |
@@ -75,7 +75,7 @@ Inputs per task: `times_per_week` (total for the business), `minutes_each`, `peo
 | Fit | `repetitive`: yes = 1.0, partly = 0.6, no = 0.25 |
 | Hours saved | `hours × pattern.automation_rate × fit` |
 | Impact (1–5) | saved < 0.5 → 1; < 1 → 2; < 2 → 3; < 4 → 4; else 5. `error_cost` high adds 1. A priority task adds 1. Max 5. |
-| Effort (1–5) | `pattern.base_effort`; tech comfort 1–2 adds 1, 4–5 takes 1 off; data on paper or in someone's head adds 1; all the task's tools already owned takes 1 off; no AI experience and an AI tool adds 1. A priority task with a simple pattern is capped at 2. Kept in 1–5. |
+| Effort (1–5) | `pattern.base_effort`; tech comfort 1–2 adds 1, 4–5 takes 1 off; data on paper or in someone's head adds 1; all the task's tools already owned takes 1 off; no AI experience and an AI tool adds 1. A priority task whose pattern has base effort ≤ 3 is capped at 2 (the client's motivation makes it easier). Kept in 1–5. |
 | Quadrant | Impact ≥ 3 and effort ≤ 2 → quick win. Impact ≥ 3 and effort ≥ 3 → big project. Impact ≤ 2 and effort ≤ 2 → fill-in. Else → ignore. |
 | At least 2 quick wins | If fewer than 2, the fill-ins with the most hours saved are promoted. |
 | Quick wins | Sorted by hours saved, max 6. |
@@ -83,8 +83,11 @@ Inputs per task: `times_per_week` (total for the business), `minutes_each`, `peo
 | Budget | While tool cost > budget, drop the paid tool with the lowest saving per shekel. A quick win that loses **any** of its tools moves to the next phase. |
 | Hourly value | Owner tasks: `hourly_value_ils`, else by role (owner 150, manager 120, employee 80). Employee tasks: `employee_hourly_ils`, else 80. Several: the average of the two. The impact slide shows only the rates the quick wins used. |
 | Money | Each quick win's saving is rounded to 0.5 h. Monthly value = Σ saving × 4.33 × its hourly value, rounded to ₪50. Net = value − tool cost, exactly. |
-| 4-day plan | Quick wins by lowest effort, then most hours saved. First 4. Each day is the task's `first_step`. |
+| First-days plan | Quick wins by lowest effort, then most hours saved. First 4. Each day is the task's `first_step`. |
 | Next phase | Big projects by hours saved, then quick wins moved for budget, then `analysis.next_phase`. Max 3. |
+| Loss today | Hours on all the tasks the client listed, and their cost per month (hours × 4.33 × hourly value). Bars show the 6 biggest tasks. |
+| Missed opportunity | Only if `opportunity` has inquiries, missed share and deal value. Missed leads = inquiries × share (5%, 17.5%, 37.5%, 60%) × 0.5 (a late answer does not always lose the lead). Value = missed leads × close rate (`close_of_10`, default 2 of 10) × deal value. If a quick win touches leads (capture, follow-up, FAQ, scheduling, quotes, missed calls), 30% of it is shown as recoverable on the impact slide. |
+| Tasks with 0 time | Something the client wants to do but does not do yet (like asking for reviews). Keep it in `answers.tasks` with `minutes_each: 0`. It skips the matrix and goes to the next phase. Fill its other fields with your best guess; they do not change any number. |
 | Next steps | Step 1 is always "go over the report". Step 2 is a free follow-up call, or "share with the decision maker" when `decision_maker` is no. |
 
 ## 4. After compute: read the warnings
@@ -93,13 +96,17 @@ Inputs per task: `times_per_week` (total for the business), `minutes_each`, `peo
 
 - **Task ≥ 10 h/week.** Confirm the numbers with the operator. Check that `times_per_week` is the total and not per person.
 - **Tools dropped for budget.** Read `pain` and `outcome` again. If they promise something a dropped tool did, rewrite them and run compute again.
-- **Value is more than 30× the tool cost, or one task gives most of the saving.** Check that the task's pattern really solves it. If you are not sure, pick a pattern with a lower automation rate or `custom`. A modest, true number sells better than a huge one.
-- **A priority task is not a quick win.** Check its pattern. Make sure `pain` and `outcome` do not promise it; say it is in the next phase instead.
+- **Value is more than 30× the tool cost, or one task gives most of the value (3+ quick wins).** Check once that the task's pattern really solves it. If you are not sure, pick a pattern with a lower automation rate or `custom`. After that check, the warning is handled even if it still prints. A modest, true number sells better than a huge one.
+- **A priority task is not a quick win.** Check its pattern. Make sure `outcome` does not promise it. It already shows on the next-phase slide, so you do not need to mention it anywhere else.
+- **Missed opportunity over 10× the time cost.** Confirm inquiries per month and deal value. Deal value is often given per year; make sure that is what the client meant.
 - **Negative net.** The report still renders. Tell the operator.
 
 Even with no warnings, read `pain` and `outcome` once more next to `quick_wins`. The outcome must describe what the quick wins deliver.
 
 ## 5. Missing or unclear answers
+
+- If the client has a peak season, say so in `pain` (for example "בקיץ חצי מהפניות נופלות"). The numbers still use a normal month.
+- Inquiries and deal value must be for a normal month and an average job. If the client gives a peak-season number or only the biggest job type, ask for the normal number.
 
 - If the answer is clear from other answers (team size from "3 therapists and a secretary"), fill it and tell the operator what you assumed.
 - If a task's hours or frequency are missing, ask. Do not guess them.

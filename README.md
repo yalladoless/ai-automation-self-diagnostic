@@ -1,6 +1,6 @@
 # אבחון AI ואוטומציה · AI & Automation Self Diagnostic
 
-A Claude skill by **YALLADOLESS**. A small business answers about 25 questions. Claude matches their repeating tasks to known automation patterns, and Python scripts turn that into a personal 9-slide Hebrew report: quick wins, an impact–effort matrix, recommended tools with prices in ₪, a first-days plan and the monthly return.
+A Claude skill by **YALLADOLESS**. A small business answers about 29 questions. Claude matches their repeating tasks to known automation patterns, and Python scripts turn that into a personal 10-slide Hebrew report: where their hours and money go today, the leads they miss, quick wins, an impact–effort matrix, recommended tools with prices in ₪, a first-days plan and the monthly return.
 
 ## How it works
 

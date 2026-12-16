@@ -43,12 +43,12 @@ def s_cover(r):
     return f'''<section class="center">
   <div class="logo-top">{LOGO}</div>
   <h1>אבחון <span class="acc">AI ואוטומציה</span></h1>
-  <p class="sub">הדוח האישי שלך מהאבחון העצמי · הוכן עבור <strong>{e(c["client_name"])}</strong></p>
+  <p class="sub">הדוח האישי שלכם · הוכן עבור <strong>{e(c["client_name"])}</strong></p>
   <div class="meta">
     <div><div class="lbl">תאריך האבחון</div><div class="val">{e(c["date"])}</div></div>
     <div><div class="lbl">סוג העסק</div><div class="val">{e(c["business_type"])}</div></div>
     <div><div class="lbl">מיקוד עיקרי</div><div class="val">{e(c["focus"])}</div></div>
-  </div>{page(1)}
+  </div>{{PG}}
 </section>'''
 
 
@@ -61,13 +61,38 @@ def s_summary(r):
     <div class="hero"><div class="big">{e(s["hours_week"])}</div><div class="hl">שעות שתוכלו לחסוך בכל שבוע</div></div>
     <div class="box"><div class="lbl acc">התוצאה</div><div class="txt">{e(s["outcome"])}</div></div>
     <div class="box"><div class="lbl">מיקוד עיקרי</div><div class="mid">{e(s["focus"])}</div></div>
-  </div>{page(2)}
+  </div>{{PG}}
+</section>'''
+
+
+def s_loss(r):
+    L = r["loss"]
+    bars = "".join(f'''<div class="bar"><div class="bt">{e(t["today"])}{' <span class="tag">ניצחון מהיר</span>' if t["quick_win"] else ''}</div>
+      <div class="btrack"><div class="bfill{' on' if t["quick_win"] else ''}" style="width:{max(2, round(t["share"] * 100))}%"></div></div>
+      <div class="bh">{e(t["hours_week"])} ש׳</div></div>''' for t in L["tasks"])
+    m = L.get("missed")
+    if m:
+        opp = f'''<div class="box"><div class="lbl acc">הזדמנויות שמתפספסות</div><div class="big2">{money(m["value_month"])}</div>
+      <div class="note">בחודש. כ-{m["leads_month"]} פניות שהולכות לאיבוד, אם {m["close_of_10"]:g} מכל 10 נסגרות.</div></div>'''
+    else:
+        opp = '''<div class="box"><div class="lbl">הזדמנויות שמתפספסות</div><div class="note">לא חושב. חסרים נתוני פניות ושווי לקוח.</div></div>'''
+    return f'''<section>
+  {head("כמה זה עולה לכם היום", "לאן הולכות השעות")}
+  <div class="loss">
+    <div class="bars"><div class="lbl">שעות בשבוע, לפי משימה</div>{bars}</div>
+    <div class="lsum">
+      <div class="hero"><div class="lbl">עבודה ידנית חוזרת</div><div class="big3">{e(L["hours_week"])} ש׳</div><div class="hl">בכל שבוע, על המשימות שתיארתם</div></div>
+      <div class="box"><div class="lbl acc">עלות הזמן הזה</div><div class="big2">{money(L["money_month"])}</div><div class="note">בחודש, לפי שווי שעת העבודה</div></div>
+      {opp}
+    </div>
+  </div>{{PG}}
 </section>'''
 
 
 def s_matrix(r):
     m = r["matrix"]
     chips = "".join(f'<span class="chip">{n}</span>' for n in m["quick_wins"])
+    qnames = '<div class="qitems">' + "".join(f"<div>{x['no']}. {e(x['today'])}</div>" for x in r["quick_wins"][:4]) + "</div>"
 
     def lst(items):
         if not items:
@@ -78,13 +103,13 @@ def s_matrix(r):
   <div class="mx">
     <div class="yax"><span>השפעה גבוהה</span><span>השפעה נמוכה</span></div>
     <div class="quads">
-      <div class="q on"><div class="qt">ניצחונות מהירים</div><div class="chips">{chips}</div><div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
+      <div class="q on"><div class="qt">ניצחונות מהירים</div>{qnames}<div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
       <div class="q"><div class="qt">פרויקטים גדולים</div>{lst(m["big_project"])}<div class="qd">השפעה גבוהה, מאמץ גבוה. שלבו אותם אחרי הניצחונות.</div></div>
       <div class="q"><div class="qt">משימות משלימות</div>{lst(m["fill_in"])}<div class="qd">השפעה נמוכה, מאמץ נמוך. בצעו כשמתאפשר.</div></div>
       <div class="q"><div class="qt">התעלמו מאלה</div>{lst(m["ignore"])}<div class="qd">השפעה נמוכה, מאמץ גבוה. לא שווה את הזמן כרגע.</div></div>
     </div>
     <div class="xax"><span>מאמץ נמוך</span><span>מאמץ</span><span>מאמץ גבוה</span></div>
-  </div>{page(3)}
+  </div>{{PG}}
 </section>'''
 
 
@@ -93,7 +118,7 @@ def s_quick(r):
                    for x in r["quick_wins"])
     return f'''<section>
   {head("השפעה גבוהה, מאמץ נמוך", "ניצחונות מהירים")}
-  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div>{rows}</div>{page(4)}
+  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div>{rows}</div>{{PG}}
 </section>'''
 
 
@@ -107,7 +132,7 @@ def s_tools(r):
     rows = 1 if len(r["tools"]) <= 3 else 2
     return f'''<section>
   {head("מערך הכלים", "פתרונות מומלצים")}
-  <div class="tg" style="grid-template-rows:repeat({rows},1fr)">{cards}</div>{page(5)}
+  <div class="tg" style="grid-template-rows:repeat({rows},1fr)">{cards}</div>{{PG}}
 </section>'''
 
 
@@ -118,7 +143,7 @@ def s_plan(r):
     n = len(r["plan"])
     return f'''<section class="alt">
   {head(r.get("plan_kicker", "מתחילים השבוע"), {1: "הצעד הראשון", 2: "תוכנית היומיים הראשונים"}.get(n, f"תוכנית {n} הימים הראשונים"))}
-  <div class="days" style="grid-template-columns:repeat({max(n,1)},1fr)">{days}</div>{page(6)}
+  <div class="days" style="grid-template-columns:repeat({max(n,1)},1fr)">{days}</div>{{PG}}
 </section>'''
 
 
@@ -129,8 +154,15 @@ def s_next(r):
         items = '<div class="np"><div class="npt">אין כרגע פרויקטים גדולים. קודם ממצים את הניצחונות המהירים.</div></div>'
     return f'''<section>
   {head("השלב הבא", "מה בא אחרי הניצחונות המהירים")}
-  <div class="nps">{items}</div>{page(7)}
+  <div class="nps">{items}</div>{{PG}}
 </section>'''
+
+
+def recover_line(r):
+    m = r.get("loss", {}).get("missed")
+    if not m or not m["recoverable_month"]:
+        return ""
+    return f'<div class="plus">ועוד כ-{money(m["recoverable_month"])} בחודש (הערכה) מפניות שלא ילכו לאיבוד</div>'
 
 
 def rates_line(m):
@@ -149,7 +181,7 @@ def tool_note(m):
         return f"על פני {n} כלים"
     if paid == 0:
         return f"{n} כלים, כולם בלי עלות נוספת"
-    return f"{paid} בתשלום מתוך {n} כלים"
+    return f"{paid} כלים בתשלום מתוך {n}"
 
 
 def s_impact(r):
@@ -159,10 +191,10 @@ def s_impact(r):
   <div class="imp">
     <div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">{money(m["net_monthly"])}</div>
       <div class="hl">שווי הזמן שנחסך ({money(m["value_monthly"])}) פחות עלות הכלים ({money(m["tool_cost_monthly"])}), לחודש.</div>
-      <div class="hl2">{e(rates_line(m))}</div></div>
-    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">{e(m["hours_week"])} ש׳</div><div class="note">על פני כל הצוות</div></div>
+      <div class="hl2">{e(rates_line(m))}</div>{recover_line(r)}</div>
+    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">{e(m["hours_week"])} ש׳</div><div class="note">מהניצחונות המהירים בלבד</div></div>
     <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">{money(m["tool_cost_monthly"])}</div><div class="note">{tool_note(m)}</div></div>
-  </div>{page(8)}
+  </div>{{PG}}
 </section>'''
 
 
@@ -179,13 +211,13 @@ def s_steps(r):
     <div class="blogo">{LOGO}</div>
     <div class="bname">{e(b["name"])}</div>
     <div class="bc"><a href="https://{e(b["site"])}">{e(b["site"])}</a><a href="mailto:{e(b["email"])}">{e(b["email"])}</a><a href="{e(wa_link())}">{e(b["phone_display"])} · וואטסאפ</a></div>
-  </div>{page(9)}
+  </div>{{PG}}
 </section>'''
 
 
 def render(report):
-    slides = [s_cover, s_summary, s_matrix, s_quick, s_tools, s_plan, s_next, s_impact, s_steps]
-    body = "\n".join(f(report) for f in slides)
+    slides = [s_cover, s_summary, s_loss, s_matrix, s_quick, s_tools, s_plan, s_next, s_impact, s_steps]
+    body = "\n".join(f(report).replace("{PG}", page(i, len(slides))) for i, f in enumerate(slides, 1))
     title = f'אבחון AI ואוטומציה · {report["cover"]["client_name"]}'
     return SHELL.replace("{{TITLE}}", e(title)).replace("{{SLIDES}}", body)
 

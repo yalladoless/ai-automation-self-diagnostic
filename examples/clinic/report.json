@@ -6,6 +6,49 @@
     "business_type": "קליניקה לפיזיותרפיה",
     "focus": "שירות לקוחות"
   },
+  "loss": {
+    "hours_week": "15.5",
+    "money_month": 5900,
+    "tasks": [
+      {
+        "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
+        "hours_week": "4",
+        "share": 1.0,
+        "quick_win": true
+      },
+      {
+        "today": "כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול",
+        "hours_week": "4",
+        "share": 1.0,
+        "quick_win": true
+      },
+      {
+        "today": "גבייה והגשת טפסים לקופות ולביטוחים מנייר",
+        "hours_week": "4",
+        "share": 0.938,
+        "quick_win": false
+      },
+      {
+        "today": "מענה ידני על מחיר, חניה וביטוחים",
+        "hours_week": "2.5",
+        "share": 0.667,
+        "quick_win": true
+      },
+      {
+        "today": "תזכורת ידנית לכל מטופל לפני התור",
+        "hours_week": "1",
+        "share": 0.207,
+        "quick_win": true
+      }
+    ],
+    "missed": {
+      "leads_month": 10,
+      "deals_month": 6.3,
+      "value_month": 7550,
+      "close_of_10": 6.0,
+      "recoverable_month": 2250
+    }
+  },
   "summary": {
     "pain": "המזכירה כל היום בטלפון ובוואטסאפ על תורים, ועונה עשרים פעם ביום על מחיר וחניה.",
     "outcome": "תורים ותזכורות זזים לבד. המזכירה מתפנה לגבייה ולביטוחים, ויש פחות ביטולים של הרגע האחרון.",
@@ -61,21 +104,14 @@
       "does": "קביעת פגישות ותורים בלי הלוך ושוב",
       "cost": "43 ₪ לחודש",
       "setup": "20 דק׳",
-      "saving": "4.5 ש׳ בשבוע"
+      "saving": "4 ש׳ בשבוע"
     },
     {
       "name": "WhatsApp Business",
       "does": "הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ",
       "cost": "כבר אצלכם",
       "setup": "30 דק׳",
-      "saving": "שעה בשבוע"
-    },
-    {
-      "name": "ManyChat",
-      "does": "בוט שעונה ואוסף לידים באינסטגרם, פייסבוק ווואטסאפ",
-      "cost": "54 ₪ לחודש",
-      "setup": "שעתיים",
-      "saving": "שעה בשבוע"
+      "saving": "1.5 ש׳ בשבוע"
     },
     {
       "name": "ChatGPT",
@@ -121,12 +157,12 @@
     }
   ],
   "impact": {
-    "net_monthly": 2609,
+    "net_monthly": 2663,
     "value_monthly": 2850,
     "hours_week": "7.5",
-    "tool_cost_monthly": 241,
-    "tool_count": 4,
-    "paid_tool_count": 3,
+    "tool_cost_monthly": 187,
+    "tool_count": 3,
+    "paid_tool_count": 2,
     "hourly_owner": 150,
     "hourly_employee": 80,
     "rates_used": [
@@ -180,8 +216,7 @@
       "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
       "first_step": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ",
       "tools": [
-        "whatsapp_business",
-        "manychat"
+        "whatsapp_business"
       ],
       "seats": 1,
       "who": "employee",

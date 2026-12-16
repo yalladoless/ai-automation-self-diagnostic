@@ -1,11 +1,11 @@
 ---
 name: ai-automation-self-diagnostic
-description: Runs the YALLADOLESS "AI & automation self diagnostic" for a small business. Use it to interview a client in Hebrew, or to take a filled questionnaire, and produce their personal 9-slide report (quick wins, tools, 4-day plan, monthly ROI) as an HTML deck.
+description: Runs the YALLADOLESS "AI & automation self diagnostic" for a small business. Use it to interview a client in Hebrew, or to take a filled questionnaire, and produce their personal 10-slide report (hours and money lost today, missed leads, quick wins, tools, first-days plan, next projects, monthly ROI) as an HTML deck.
 ---
 
 # AI & automation self diagnostic
 
-The client answers about 25 short questions about their business and 3 to 8 repeating tasks. You match each task to a known pattern and write a few sentences. Python scripts do all the math and build a 9-slide Hebrew report.
+The client answers about 29 short questions about their business and 3 to 8 repeating tasks. You match each task to a known pattern and write a few sentences. Python scripts do all the math and build a 10-slide Hebrew report.
 
 ## Files
 
@@ -25,10 +25,19 @@ The client answers about 25 short questions about their business and 3 to 8 repe
 ## Steps
 
 1. **Get the answers.**
-   - If the client is in the chat, interview them in Hebrew. Ask one section at a time from `questionnaire/questions.json`. Keep it friendly and short. For tasks, ask for at least 3. Approximate numbers are fine.
+   - If the client is in the chat, interview them in Hebrew, in plural ("אתם"). Aim for about 8 messages:
+     1. Business: name, what it does, team, role, tools, comfort with tech and AI.
+     2. Pain: biggest time sink, what to stop tomorrow, 90-day goal, focus area.
+     3. Leads: inquiries in a normal month, how many miss a timely answer, average job value, how many of 10 close.
+     4. Task list: ask only for the names of 3 to 8 repeating tasks. Help them ("מה אתם עושים כל יום שוב ושוב?"). Tasks they want to do but don't yet count too.
+     5. Numbers for all tasks at once: send one short table to fill, with the option words written out (how often a week in total, minutes each time, who, same way every time? כן/חלקית/לא, where the info is, what a mistake costs).
+     6. Budget, hourly values, who decides, when to start.
+     7. A short summary of tasks and numbers. Ask them to confirm.
+   - If they ask why a question matters, say in one sentence which part of the report it feeds (`feeds` in questions.json).
+   - Approximate numbers are fine. For a range, use the middle.
    - If you got a filled form or call notes, map them to the `answers.json` shape (see `examples/*/answers.json`). Use the option ids (`yes`, `partly`, `system`, …), not the Hebrew labels. For missing answers, follow section 5 of `rules/method.md`.
    - Save it as `answers.json`.
-2. **Read `rules/method.md`.** Then write `analysis.json`: client details, the pain and outcome sentences, one pattern per task, and up to 3 next-phase ideas.
+2. **Read `rules/method.md`.** Then write `analysis.json`: client details, the pain and outcome sentences, one pattern per task, and up to 3 next-phase ideas. Name the specific software in every solution, so the client knows what to use.
 3. **Validate.** `python3 scripts/validate.py answers.json analysis.json`. Fix every error and run it again.
 4. **Compute.** `python3 scripts/compute.py answers.json analysis.json report.json`.
 5. **Read the warnings** that compute prints, and handle each one as section 4 of `rules/method.md` says. If you change the analysis, run steps 3 and 4 again. Tell the operator what you assumed and what you changed.

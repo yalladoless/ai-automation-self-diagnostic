@@ -86,5 +86,11 @@
   "readiness": {
     "decision_maker": "yes",
     "start_when": "now"
+  },
+  "opportunity": {
+    "monthly_inquiries": 40,
+    "missed_share": "25_50",
+    "avg_deal_ils": 15000,
+    "close_of_10": 2
   }
 }

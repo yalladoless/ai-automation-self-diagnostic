@@ -141,6 +141,26 @@ def run_rules():
     r13 = compute.compute(a13, n13)
     check("big task warning", any("h/week" in w for w in r13["notes"]["warnings"]), r13["notes"])
 
+    # loss and missed opportunity
+    L = r["loss"]
+    check("loss hours = all tasks", float(L["hours_week"]) == compute.round_half(sum(x["hours_week"] for x in r["tasks_debug"])), L)
+    check("no opportunity data -> no missed value", L["missed"] is None)
+    a14, n14 = base()
+    a14["opportunity"] = {"monthly_inquiries": 100, "missed_share": "25_50", "avg_deal_ils": 1000}
+    r14 = compute.compute(a14, n14)
+    m = r14["loss"]["missed"]
+    check("missed value = 100 x 0.375 x 0.5 x 0.2 x 1000", m and m["value_month"] == 3750, m)
+    check("lead quick win makes 30% recoverable", m and m["recoverable_month"] == 1150, m)
+
+    # a task with 0 time goes to the next phase
+    a15, n15 = base()
+    a15["tasks"].append({"name": "ביקורות", "times_per_week": 0, "minutes_each": 0, "people": 1, "repetitive": "yes",
+                         "data_location": "system", "error_cost": "low"})
+    n15["tasks"].append({"ref": 4, "pattern": "review_requests", "today": "לא מבקשים ביקורות"})
+    r15 = compute.compute(a15, n15)
+    check("zero-time task goes to next phase", any(x["from_task"] == 4 for x in r15["next_phase"]), r15["next_phase"])
+    check("zero-time task not in loss bars", all(t["today"] != "לא מבקשים ביקורות" for t in r15["loss"]["tasks"]))
+
     # limits
     check("max 6 tools", len(r["tools"]) <= 6)
     check("max 4 plan days", len(r["plan"]) <= 4)
@@ -157,7 +177,9 @@ def run_rules():
 
     # render contains brand + WA link
     html = render.render(r)
-    check("render has 9 slides", html.count("<section") == 9)
+    check("render has 10 slides", html.count("<section") == 10)
+    check("page numbers filled", "{PG}" not in html and "10 / 10" in html)
+    check("loss slide present", "לאן הולכות השעות" in html)
     check("render has WhatsApp link", "wa.me/972542210906?text=" in html)
     check("render has contacts", "carmi@yalladoless.com" in html and "yalladoless.com" in html)
     check("no placeholders left", "לדוגמה" not in html and "{{" not in html)

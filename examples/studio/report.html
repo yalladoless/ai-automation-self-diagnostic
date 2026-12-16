@@ -34,6 +34,17 @@ h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:va
 .big{font-family:var(--H);font-weight:800;font-size:200px;line-height:.85}
 .huge{font-family:var(--H);font-weight:800;font-size:180px;line-height:.9;direction:ltr;text-align:right}
 .hl{font-size:30px;font-weight:600;margin-top:18px;line-height:1.35}
+.loss{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;flex:1;margin-top:40px}
+.bars{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.bar{display:grid;grid-template-columns:1fr 110px;grid-template-rows:auto 18px;gap:8px 20px}
+.bt{font-size:26px;color:var(--ink-strong)}.tag{font-family:var(--H);font-size:18px;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;margin-right:10px}
+.btrack{grid-row:2;background:var(--panel-2);height:18px}.bfill{height:100%;background:var(--label)}.bfill.on{background:var(--accent)}
+.bh{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--H);font-weight:800;font-size:34px;color:var(--ink-strong);text-align:left}
+.lsum{display:grid;grid-template-rows:1.2fr 1fr 1fr;gap:20px}
+.lsum .box,.lsum .hero{padding:24px 32px}
+.big3{font-family:var(--H);font-weight:800;font-size:120px;line-height:.9}
+.lsum .big2{font-size:72px}
+.plus{margin-top:22px;font-family:var(--H);font-weight:800;font-size:30px;background:var(--on-accent);color:var(--accent);padding:12px 20px;align-self:flex-start}
 .hl2{font-size:24px;margin-top:10px;color:var(--on-accent-soft)}
 .mx{display:grid;grid-template-columns:56px 1fr;grid-template-rows:1fr 52px;gap:18px;flex:1;margin-top:40px}
 .yax{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
@@ -90,12 +101,12 @@ h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:va
 <metadata></metadata></svg>
 </div>
   <h1>אבחון <span class="acc">AI ואוטומציה</span></h1>
-  <p class="sub">הדוח האישי שלך מהאבחון העצמי · הוכן עבור <strong>סטודיו נועה לעיצוב פנים</strong></p>
+  <p class="sub">הדוח האישי שלכם · הוכן עבור <strong>סטודיו נועה לעיצוב פנים</strong></p>
   <div class="meta">
     <div><div class="lbl">תאריך האבחון</div><div class="val">דצמבר 2026</div></div>
     <div><div class="lbl">סוג העסק</div><div class="val">סטודיו לעיצוב פנים</div></div>
     <div><div class="lbl">מיקוד עיקרי</div><div class="val">מכירות</div></div>
-  </div><div class="pg">01 / 09</div>
+  </div><div class="pg">01 / 10</div>
 </section>
 <section>
   <div><div class="kicker">היכן אנחנו · לאן אנחנו הולכים</div><h2>תקציר מנהלים</h2></div>
@@ -104,24 +115,48 @@ h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:va
     <div class="hero"><div class="big">3</div><div class="hl">שעות שתוכלו לחסוך בכל שבוע</div></div>
     <div class="box"><div class="lbl acc">התוצאה</div><div class="txt">כל ליד נכנס לבד ומקבל מעקב בזמן, כך שנסגרים יותר פרויקטים בלי ערבי עבודה.</div></div>
     <div class="box"><div class="lbl">מיקוד עיקרי</div><div class="mid">מכירות</div></div>
-  </div><div class="pg">02 / 09</div>
+  </div><div class="pg">02 / 10</div>
+</section>
+<section>
+  <div><div class="kicker">כמה זה עולה לכם היום</div><h2>לאן הולכות השעות</h2></div>
+  <div class="loss">
+    <div class="bars"><div class="lbl">שעות בשבוע, לפי משימה</div><div class="bar"><div class="bt">הכנת הצעת מחיר בוורד מאפס</div>
+      <div class="btrack"><div class="bfill" style="width:100%"></div></div>
+      <div class="bh">3 ש׳</div></div><div class="bar"><div class="bt">סיכום ידני אחרי כל פגישת לקוח</div>
+      <div class="btrack"><div class="bfill" style="width:56%"></div></div>
+      <div class="bh">1.5 ש׳</div></div><div class="bar"><div class="bt">תיאום פגישות ייעוץ בוואטסאפ <span class="tag">ניצחון מהיר</span></div>
+      <div class="btrack"><div class="bfill on" style="width:50%"></div></div>
+      <div class="bh">1.5 ש׳</div></div><div class="bar"><div class="bt">העתקת לידים מאינסטגרם ומהאתר לאקסל <span class="tag">ניצחון מהיר</span></div>
+      <div class="btrack"><div class="bfill on" style="width:44%"></div></div>
+      <div class="bh">1.5 ש׳</div></div><div class="bar"><div class="bt">מעקב ידני אחרי הצעות שלא נענו <span class="tag">ניצחון מהיר</span></div>
+      <div class="btrack"><div class="bfill on" style="width:44%"></div></div>
+      <div class="bh">1.5 ש׳</div></div><div class="bar"><div class="bt">העלאה ידנית של פוסטים לאינסטגרם</div>
+      <div class="btrack"><div class="bfill" style="width:42%"></div></div>
+      <div class="bh">1.5 ש׳</div></div></div>
+    <div class="lsum">
+      <div class="hero"><div class="lbl">עבודה ידנית חוזרת</div><div class="big3">10 ש׳</div><div class="hl">בכל שבוע, על המשימות שתיארתם</div></div>
+      <div class="box"><div class="lbl acc">עלות הזמן הזה</div><div class="big2">₪9,300</div><div class="note">בחודש, לפי שווי שעת העבודה</div></div>
+      <div class="box"><div class="lbl acc">הזדמנויות שמתפספסות</div><div class="big2">₪22,500</div>
+      <div class="note">בחודש. כ-8 פניות שהולכות לאיבוד, אם 2 מכל 10 נסגרות.</div></div>
+    </div>
+  </div><div class="pg">03 / 10</div>
 </section>
 <section>
   <div><div class="kicker">היכן נמצא הערך</div><h2>מטריצת השפעה–מאמץ</h2></div>
   <div class="mx">
     <div class="yax"><span>השפעה גבוהה</span><span>השפעה נמוכה</span></div>
     <div class="quads">
-      <div class="q on"><div class="qt">ניצחונות מהירים</div><div class="chips"><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span></div><div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
+      <div class="q on"><div class="qt">ניצחונות מהירים</div><div class="qitems"><div>1. תיאום פגישות ייעוץ בוואטסאפ</div><div>2. העתקת לידים מאינסטגרם ומהאתר לאקסל</div><div>3. מעקב ידני אחרי הצעות שלא נענו</div></div><div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
       <div class="q"><div class="qt">פרויקטים גדולים</div><div class="qitems"><div>· הכנת הצעת מחיר בוורד מאפס</div></div><div class="qd">השפעה גבוהה, מאמץ גבוה. שלבו אותם אחרי הניצחונות.</div></div>
       <div class="q"><div class="qt">משימות משלימות</div><div class="qitems"><div>· סיכום ידני אחרי כל פגישת לקוח</div><div>· העלאה ידנית של פוסטים לאינסטגרם</div></div><div class="qd">השפעה נמוכה, מאמץ נמוך. בצעו כשמתאפשר.</div></div>
       <div class="q"><div class="qt">התעלמו מאלה</div><div class="qitems none">אין משימות כאן</div><div class="qd">השפעה נמוכה, מאמץ גבוה. לא שווה את הזמן כרגע.</div></div>
     </div>
     <div class="xax"><span>מאמץ נמוך</span><span>מאמץ</span><span>מאמץ גבוה</span></div>
-  </div><div class="pg">03 / 09</div>
+  </div><div class="pg">04 / 10</div>
 </section>
 <section>
   <div><div class="kicker">השפעה גבוהה, מאמץ נמוך</div><h2>ניצחונות מהירים</h2></div>
-  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div><div class="qw"><span class="no">01</span><span>תיאום פגישות ייעוץ בוואטסאפ</span><span class="acc arr">←</span><span>קישור אחד שבו הלקוח בוחר שעה פנויה</span><span class="sv">1.5 ש׳ בשבוע</span></div><div class="qw"><span class="no">02</span><span>העתקת לידים מאינסטגרם ומהאתר לאקסל</span><span class="acc arr">←</span><span>כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה</span><span class="sv">שעה בשבוע</span></div><div class="qw"><span class="no">03</span><span>מעקב ידני אחרי הצעות שלא נענו</span><span class="acc arr">←</span><span>תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים</span><span class="sv">0.5 ש׳ בשבוע</span></div></div><div class="pg">04 / 09</div>
+  <div class="qwl"><div class="qwh"><span></span><span>היום</span><span></span><span>במקום זה</span><span>חיסכון</span></div><div class="qw"><span class="no">01</span><span>תיאום פגישות ייעוץ בוואטסאפ</span><span class="acc arr">←</span><span>קישור אחד שבו הלקוח בוחר שעה פנויה</span><span class="sv">1.5 ש׳ בשבוע</span></div><div class="qw"><span class="no">02</span><span>העתקת לידים מאינסטגרם ומהאתר לאקסל</span><span class="acc arr">←</span><span>כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה</span><span class="sv">שעה בשבוע</span></div><div class="qw"><span class="no">03</span><span>מעקב ידני אחרי הצעות שלא נענו</span><span class="acc arr">←</span><span>תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים</span><span class="sv">0.5 ש׳ בשבוע</span></div></div><div class="pg">05 / 10</div>
 </section>
 <section>
   <div><div class="kicker">מערך הכלים</div><h2>פתרונות מומלצים</h2></div>
@@ -137,32 +172,32 @@ h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:va
       <div class="td">גיליון משותף שמתעדכן מאוטומציות</div>
       <div class="kv"><span>עלות</span><span>כבר אצלכם</span></div>
       <div class="kv"><span>הקמה</span><span>30 דק׳</span></div>
-      <div class="kv"><span>חיסכון</span><span class="acc">0.5 ש׳ בשבוע</span></div></div><div class="tc"><div class="tn"><span class="acc">04</span><span>WhatsApp Business</span></div>
+      <div class="kv"><span>חיסכון</span><span class="acc">עד שעה בשבוע</span></div></div><div class="tc"><div class="tn"><span class="acc">04</span><span>WhatsApp Business</span></div>
       <div class="td">הודעות מוכנות, תוויות ומענה אוטומטי בוואטסאפ</div>
       <div class="kv"><span>עלות</span><span>כבר אצלכם</span></div>
       <div class="kv"><span>הקמה</span><span>30 דק׳</span></div>
-      <div class="kv"><span>חיסכון</span><span class="acc">0.5 ש׳ בשבוע</span></div></div></div><div class="pg">05 / 09</div>
+      <div class="kv"><span>חיסכון</span><span class="acc">עד שעה בשבוע</span></div></div></div><div class="pg">06 / 10</div>
 </section>
 <section class="alt">
   <div><div class="kicker">מתחילים השבוע</div><h2>תוכנית 3 הימים הראשונים</h2></div>
   <div class="days" style="grid-template-columns:repeat(3,1fr)"><div class="day"><div class="dn">1</div><div class="dl">יום 1</div>
       <div class="dt">פתחו Calendly, חברו את היומן ושלחו את הקישור במקום לתאם</div><div class="dtool">כלי · <span class="acc">Calendly</span></div></div><div class="day"><div class="dn">2</div><div class="dl">יום 2</div>
       <div class="dt">חברו את טופס הלידים לגיליון אחד עם Zapier</div><div class="dtool">כלי · <span class="acc">Zapier</span></div></div><div class="day"><div class="dn">3</div><div class="dl">יום 3</div>
-      <div class="dt">כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית</div><div class="dtool">כלי · <span class="acc">Zapier</span></div></div></div><div class="pg">06 / 09</div>
+      <div class="dt">כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית</div><div class="dtool">כלי · <span class="acc">Zapier</span></div></div></div><div class="pg">07 / 10</div>
 </section>
 <section>
   <div><div class="kicker">השלב הבא</div><h2>מה בא אחרי הניצחונות המהירים</h2></div>
-  <div class="nps"><div class="np"><div class="npn">01</div><div class="npt">הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות</div><div class="nptool">Google Sheets (כבר אצלכם) + ChatGPT</div></div><div class="np"><div class="npn">02</div><div class="npt">תיק לקוח דיגיטלי עם כל ההחלטות והקבצים</div><div class="nptool">HubSpot + Google Drive</div></div></div><div class="pg">07 / 09</div>
+  <div class="nps"><div class="np"><div class="npn">01</div><div class="npt">הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות</div><div class="nptool">Google Sheets (כבר אצלכם) + ChatGPT</div></div><div class="np"><div class="npn">02</div><div class="npt">תיק לקוח דיגיטלי עם כל ההחלטות והקבצים</div><div class="nptool">HubSpot + Google Drive</div></div></div><div class="pg">08 / 10</div>
 </section>
 <section>
   <div><div class="kicker">השורה התחתונה</div><h2>השפעה כלכלית</h2></div>
   <div class="imp">
     <div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">₪3,099</div>
       <div class="hl">שווי הזמן שנחסך (₪3,250) פחות עלות הכלים (₪151), לחודש.</div>
-      <div class="hl2">לפי ₪250 לשעה שלך.</div></div>
-    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">3 ש׳</div><div class="note">על פני כל הצוות</div></div>
-    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">₪151</div><div class="note">2 בתשלום מתוך 4 כלים</div></div>
-  </div><div class="pg">08 / 09</div>
+      <div class="hl2">לפי ₪250 לשעה שלך.</div><div class="plus">ועוד כ-₪6,750 בחודש (הערכה) מפניות שלא ילכו לאיבוד</div></div>
+    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">3 ש׳</div><div class="note">מהניצחונות המהירים בלבד</div></div>
+    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">₪151</div><div class="note">2 כלים בתשלום מתוך 4</div></div>
+  </div><div class="pg">09 / 10</div>
 </section>
 <section class="alt">
   <div><div class="kicker">יוצאים לדרך</div><h2>הצעדים הבאים שלכם</h2></div>
@@ -179,7 +214,7 @@ h1{font-family:var(--H);font-weight:800;font-size:132px;line-height:.95;color:va
 </div>
     <div class="bname">YALLADOLESS</div>
     <div class="bc"><a href="https://yalladoless.com">yalladoless.com</a><a href="mailto:carmi@yalladoless.com">carmi@yalladoless.com</a><a href="https://wa.me/972542210906?text=%D7%94%D7%99%D7%99%20%D7%9B%D7%A8%D7%9E%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%9E%D7%94%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%A9%D7%9C%D7%9A">054-221-0906 · וואטסאפ</a></div>
-  </div><div class="pg">09 / 09</div>
+  </div><div class="pg">10 / 10</div>
 </section>
 </div></div>
 <div id="nav"><button id="prev">→</button><span id="cnt"></span><button id="next">←</button></div>

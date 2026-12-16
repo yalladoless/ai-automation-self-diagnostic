@@ -46,8 +46,7 @@
       "automation_rate": 0.6,
       "base_effort": 2,
       "tools": [
-        "whatsapp_business",
-        "manychat"
+        "whatsapp_business"
       ],
       "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
       "first_step": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ"
@@ -238,6 +237,43 @@
       ],
       "solution": "תבניות קבועות ו-AI שמשלים לפי כמה נקודות",
       "first_step": "כתבו תבנית סיכום אחת עם הסעיפים שחוזרים בכל פעם"
+    },
+    {
+      "id": "review_requests",
+      "area": "marketing",
+      "label": "בקשת ביקורות מלקוחות מרוצים (גם אם לא עושים את זה היום)",
+      "automation_rate": 0.9,
+      "base_effort": 1,
+      "tools": [
+        "whatsapp_business"
+      ],
+      "solution": "הודעה קבועה עם קישור לכתיבת ביקורת בגוגל יוצאת אחרי כל עבודה",
+      "first_step": "צרו קישור ביקורת בגוגל ושמרו הודעה מוכנה בוואטסאפ ביזנס"
+    },
+    {
+      "id": "field_dispatch",
+      "area": "operations",
+      "label": "שיבוץ אנשי שטח ועדכון לקוחות מתי מגיעים",
+      "automation_rate": 0.5,
+      "base_effort": 3,
+      "tools": [
+        "google_sheets",
+        "zapier"
+      ],
+      "solution": "לוח שיבוץ אחד, והודעת ״בדרך אליך״ יוצאת ללקוח לבד",
+      "first_step": "העבירו את השיבוץ ללוח אחד שכל הטכנאים רואים"
+    },
+    {
+      "id": "missed_calls",
+      "area": "service",
+      "label": "שיחות טלפון שלא נענות או מענה טלפוני חוזר",
+      "automation_rate": 0.4,
+      "base_effort": 2,
+      "tools": [
+        "whatsapp_business"
+      ],
+      "solution": "הודעת וואטסאפ מוכנה לכל שיחה שלא נענתה, עם התשובות הנפוצות. נשלחת בלחיצה אחת",
+      "first_step": "נסחו הודעה אחת לשיחה שלא נענתה ושמרו אותה כתשובה מהירה בוואטסאפ ביזנס"
     },
     {
       "id": "custom",

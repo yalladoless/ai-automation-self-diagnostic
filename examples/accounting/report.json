@@ -6,6 +6,37 @@
     "business_type": "משרד הנהלת חשבונות",
     "focus": "כספים"
   },
+  "loss": {
+    "hours_week": "13",
+    "money_month": 9950,
+    "tasks": [
+      {
+        "today": "הקלדת קבלות של לקוחות מתמונות בוואטסאפ",
+        "hours_week": "5",
+        "share": 1.0,
+        "quick_win": false
+      },
+      {
+        "today": "דוח רווח והפסד חודשי לכל לקוח באקסל",
+        "hours_week": "4.5",
+        "share": 0.9,
+        "quick_win": true
+      },
+      {
+        "today": "מעקב אחרי שינויים בחוקי מס",
+        "hours_week": "2",
+        "share": 0.4,
+        "quick_win": true
+      },
+      {
+        "today": "תזכורות ידניות ללקוחות להעביר מסמכים",
+        "hours_week": "1.5",
+        "share": 0.3,
+        "quick_win": false
+      }
+    ],
+    "missed": null
+  },
   "summary": {
     "pain": "כל סוף חודש רודפים אחרי לקוחות לקבלות, ומקלידים כ-200 קבלות בשבוע מתמונות בוואטסאפ.",
     "outcome": "דוח רווח והפסד נבנה מתבנית קבועה, וקליטת קבלות מתמונה נבדקת כשלב הבא.",
@@ -45,7 +76,7 @@
     {
       "name": "Google Sheets",
       "does": "גיליון משותף שמתעדכן מאוטומציות",
-      "cost": "יש לכם excel",
+      "cost": "כבר אצלכם",
       "setup": "30 דק׳",
       "saving": "שעתיים בשבוע"
     },
@@ -54,7 +85,7 @@
       "does": "כתיבה, ניתוח מסמכים ועבודה עם קבצים ארוכים",
       "cost": "72 ₪ לחודש",
       "setup": "30 דק׳",
-      "saving": "0.5 ש׳ בשבוע"
+      "saving": "עד שעה בשבוע"
     }
   ],
   "plan": [
@@ -119,7 +150,6 @@
     ],
     "warnings": [
       "tools dropped for budget: Zapier; check the pain/outcome text still holds",
-      "task 3 gives most of the value; make sure its pattern and tool really fit",
       "task 1 is the client's own priority but is not a quick win (big_project); check the pattern, and make sure pain/outcome do not promise it",
       "task 2 is the client's own priority but is not a quick win (moved to the next phase for budget); check the pattern, and make sure pain/outcome do not promise it"
     ]
