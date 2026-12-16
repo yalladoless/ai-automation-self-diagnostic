@@ -55,13 +55,31 @@ def s_cover(r):
 </section>'''
 
 
+def small_hours(h):
+    """Under one hour reads better in minutes than as '0.5 hours'."""
+    return f"{round(h * 60)} דק׳"
+
+
+def summary_hero(s):
+    h = s.get("saved_hours", 1)
+    if h == 1:
+        big, label = "1", "שעה שתוכלו לחסוך בכל שבוע"
+    elif h > 1:
+        big, label = s["hours_week"], "שעות שתוכלו לחסוך בכל שבוע"
+    elif h > 0:
+        big, label = small_hours(h), "שתוכלו לחסוך בכל שבוע, כבר בצעד הראשון"
+    else:
+        big, label = s.get("lost_hours", "0"), "שעות של עבודה ידנית בכל שבוע. נבחר יחד מאיפה להתחיל"
+    return f'<div class="hero"><div class="big">{e(big)}</div><div class="hl">{e(label)}</div></div>'
+
+
 def s_summary(r):
     s = r["summary"]
     return f'''<section>
   {head("היכן אנחנו · לאן אנחנו הולכים", "תקציר מנהלים")}
   <div class="sum">
     <div class="box"><div class="lbl acc">הכאב</div><div class="txt">{e(s["pain"])}</div></div>
-    <div class="hero"><div class="big">{e(s["hours_week"])}</div><div class="hl">שעות שתוכלו לחסוך בכל שבוע</div></div>
+    {summary_hero(s)}
     <div class="box"><div class="lbl acc">התוצאה</div><div class="txt">{e(s["outcome"])}</div></div>
     <div class="box"><div class="lbl">מיקוד עיקרי</div><div class="mid">{e(s["focus"])}</div></div>
   </div>{{PG}}
@@ -100,12 +118,14 @@ def s_loss(r):
       <div class="bh">{e(t["hours_week"])} ש׳</div></div>''' for t in L["tasks"])
     m = L.get("missed")
     if m:
-        if m.get("headline") == "deals":
-            big, lead = deals_text(m["deals_month"]), "בחודש, "
+        if m.get("headline") == "deals" and m["leads_month"] >= 1:
+            big = deals_text(m["deals_month"])
+            note = f"בכל חודש, מתוך כ-{num(m['leads_month'])} פניות שהולכות לאיבוד, {close_text(m['close_of_10'])}"
         else:
-            big, lead = money(m["value_month"]), "בחודש. "
+            big = deals_text(m["deals_month"]) if m.get("headline") == "deals" else money(m["value_month"])
+            note = "בחודש. " + leads_text(m) + ", " + close_text(m["close_of_10"])
         opp = f'''<div class="box"><div class="lbl acc">הזדמנויות שמתפספסות</div><div class="big2">{e(big)}</div>
-      <div class="note">{e(lead + leads_text(m) + ", " + close_text(m["close_of_10"]))}.</div></div>'''
+      <div class="note">{e(note)}.</div></div>'''
     else:
         opp = '''<div class="box"><div class="lbl">הזדמנויות שמתפספסות</div><div class="note">לא חושב. חסרים נתוני פניות ושווי לקוח.</div></div>'''
     return f'''<section>
@@ -205,7 +225,16 @@ def recover_line(r):
     m = r.get("loss", {}).get("missed")
     if not m or not m["recoverable_month"]:
         return ""
-    return f'<div class="plus">ועוד כ-{money(m["recoverable_month"])} בחודש (הערכה) מפניות שלא ילכו לאיבוד</div>'
+    goal = " לפי היעד שלכם" if m.get("recover_cap") == "goal" else ""
+    if m.get("headline") == "deals":  # a big ₪ number next to a small net looks like a promise; talk in deals
+        d = m.get("recoverable_deals_month", 0)
+        if d >= 1:
+            amount = f"{deals_text(round(d, 1))} בחודש"
+        else:
+            y = round(d * 12)
+            amount = "עסקה אחת בשנה" if y <= 1 else f"{y} עסקאות בשנה"
+        return f'<div class="plus">ועוד כ-{amount} (הערכה{goal}) מפניות שלא ילכו לאיבוד</div>'
+    return f'<div class="plus">ועוד כ-{money(m["recoverable_month"])} בחודש (הערכה{goal}) מפניות שלא ילכו לאיבוד</div>'
 
 
 def rates_line(m):
@@ -229,16 +258,30 @@ def tool_note(m):
     return f"{'כלי אחד' if paid == 1 else f'{paid} כלים'} בתשלום מתוך {n}"
 
 
+def value_line(m):
+    if m["tool_cost_monthly"]:
+        return f"שווי הזמן שנחסך ({money(m['value_monthly'])}) פחות עלות הכלים ({money(m['tool_cost_monthly'])}), לחודש."
+    return f"שווי הזמן שנחסך בחודש. הכלים בלי עלות נוספת."
+
+
 def s_impact(r):
     m = r["impact"]
+    h = m.get("saved_hours", 1)
+    if m.get("quick_win_count", 1) == 0:
+        hero = '''<div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">—</div>
+      <div class="hl">נחשב אותו יחד אחרי שנבחר את הצעד הראשון בשיחת ההמשך.</div></div>'''
+    else:
+        hero = f'''<div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">{money(m["net_monthly"])}</div>
+      <div class="hl">{e(value_line(m))}</div>
+      <div class="hl2">{e(rates_line(m))}</div>{recover_line(r)}</div>'''
+    hours = f'{e(m["hours_week"])} ש׳' if h >= 1 else (small_hours(h) if h > 0 else "—")
+    cost = money(m["tool_cost_monthly"]) if m["tool_cost_monthly"] else ("חינם" if m["tool_count"] else "—")
     return f'''<section>
   {head("השורה התחתונה", "השפעה כלכלית")}
   <div class="imp">
-    <div class="hero"><div class="lbl">החזר חודשי נטו</div><div class="huge">{money(m["net_monthly"])}</div>
-      <div class="hl">שווי הזמן שנחסך ({money(m["value_monthly"])}) פחות עלות הכלים ({money(m["tool_cost_monthly"])}), לחודש.</div>
-      <div class="hl2">{e(rates_line(m))}</div>{recover_line(r)}</div>
-    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">{e(m["hours_week"])} ש׳</div><div class="note">מהניצחונות המהירים בלבד</div></div>
-    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">{money(m["tool_cost_monthly"])}</div><div class="note">{tool_note(m)}</div></div>
+    {hero}
+    <div class="box"><div class="lbl">זמן שנחסך שבועית</div><div class="big2">{hours}</div><div class="note">מהניצחונות המהירים בלבד</div></div>
+    <div class="box"><div class="lbl">עלות כלים חודשית כוללת</div><div class="big2">{cost}</div><div class="note">{tool_note(m)}</div></div>
   </div>{{PG}}
 </section>'''
 

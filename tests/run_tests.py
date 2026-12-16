@@ -149,7 +149,8 @@ def run_rules():
     a14["opportunity"] = {"monthly_inquiries": 100, "missed_share": "25_50", "avg_deal_ils": 1000}
     r14 = compute.compute(a14, n14)
     m = r14["loss"]["missed"]
-    check("missed value = 100 x 0.375 x 0.5 x 0.2 x 1000", m and m["value_month"] == 3750, m)
+    # 100 x 0.375 x 0.5 = 18.75 leads, shown as 19; the ₪ follows what the slide shows: 19 x 0.2 x 1000
+    check("missed value = shown leads x close x deal", m and m["leads_month"] == 19 and m["value_month"] == 3800, m)
     check("lead quick win makes 30% recoverable", m and m["recoverable_month"] == 1150, m)
 
     # a task with 0 time goes to the next phase
@@ -277,6 +278,82 @@ def run_rules():
     check("no placeholders left", "לדוגמה" not in html and "{{" not in html)
 
 
+def run_review_fixes():
+    """The judge's five must-change items from the Dec 16 fix review."""
+    # 1. a changed tool needs its own text, or the slide promises what the old tool does
+    a, n = base()
+    n["tasks"][1]["tools"] = ["whatsapp_business"]
+    errs = validate.check(a, n)
+    check("changed tools without own text is rejected", any("changes the tools" in x for x in errs), errs)
+    n["tasks"][1].update(solution="תזכורת מוכנה בוואטסאפ, נשלחת בלחיצה", first_step="שמרו הודעת תזכורת כתשובה מהירה",
+                         fix="תזכורת מוכנה בוואטסאפ", automation_rate=0.6)
+    check("changed tools with own text is accepted", validate.check(a, n) == [], validate.check(a, n))
+    r = compute.compute(a, n)
+    row = {x["ref"]: x for x in r["tasks_debug"]}[2]
+    check("automation_rate override lowers the saving", abs(row["saved_week"] - row["hours_week"] * 0.6) < 0.01, row)
+    h = render.render(r)
+    check("no 'goes out by itself' text with the changed tool", "יוצאת לבד" not in h, "")
+    bad = copy.deepcopy(n)
+    bad["tasks"][1]["automation_rate"] = 1.5
+    check("automation_rate above 1 is rejected", any("automation_rate" in x for x in validate.check(a, bad)))
+
+    # 2 + 3. huge missed value: deals everywhere, numbers add up, one "בחודש"
+    av, nv = base()
+    av["opportunity"] = {"monthly_inquiries": 280, "missed_share": "over_50", "avg_deal_ils": 57500, "close_of_10": 1.25}
+    nv["goal_deals_month"] = 0.75
+    rv = compute.compute(av, nv)
+    mv = rv["loss"]["missed"]
+    check("close rate kept as given", mv["close_of_10"] == 1.25, mv)
+    check("deals = shown leads x shown close", mv["deals_month"] == round(mv["leads_month"] * 0.125, 1), mv)
+    hv = render.render(rv)
+    loss_note = hv.split("הזדמנויות שמתפספסות")[1].split("</div></div>")[0]
+    check("loss note names the month once", loss_note.count("חודש") == 1, loss_note)
+    check("impact slide shows extra deals, not ₪", "9 עסקאות בשנה" in hv and "ועוד כ-₪" not in hv, mv)
+
+    # 4. small and empty results read as real results
+    a4, n4 = base()
+    a4["profile"]["monthly_tool_budget_ils"] = 0
+    for t in a4["tasks"]:
+        t["times_per_week"], t["minutes_each"] = 1, 20
+    r4 = compute.compute(a4, n4)
+    h4 = render.render(r4)
+    if 0 < r4["impact"]["saved_hours"] < 1:
+        check("under one hour shows minutes", "30 דק׳" in h4 and ">0.5<" not in h4, r4["impact"])
+        check("small saving does not promise the first automation", "האוטומציה הראשונה" not in h4, r4["next_steps"])
+    a0, n0 = base()
+    a0["profile"]["monthly_tool_budget_ils"] = 0
+    for t in n0["tasks"]:
+        t["tools"] = ["zapier"]
+    h0 = render.render(compute.compute(a0, n0))
+    check("no quick wins: no ₪0 net and no 0 hours", ">₪0<" not in h0 and ">0<" not in h0 and "—" in h0, "")
+    check("no quick wins: next step picks the first step together", "נבחר יחד את הצעד הראשון ונקים אותו" in h0)
+    check("free tools show 'חינם' not ₪0", render.s_impact({"impact": {
+        "net_monthly": 150, "value_monthly": 150, "hours_week": "0.5", "saved_hours": 0.5, "quick_win_count": 1,
+        "tool_cost_monthly": 0, "tool_count": 1, "paid_tool_count": 0, "hourly_owner": 150, "hourly_employee": 80,
+        "rates_used": ["employee"]}}).count("₪0") == 0)
+
+    a5, n5 = base()
+    n5["tasks"][0].update(tools=["whatsapp_business"], solution="הודעה מוכנה בוואטסאפ", first_step="שמרו הודעה מוכנה",
+                          fix="הודעה מוכנה בוואטסאפ")
+    n5["tasks"][1].update(tools=["whatsapp_business"], solution="תזכורת מוכנה בוואטסאפ", first_step="שמרו תזכורת",
+                          fix="תזכורת מוכנה בוואטסאפ")
+    r5 = compute.compute(a5, n5)
+    check("ready WhatsApp messages are not called the first automation",
+          all("האוטומציה הראשונה" not in x["text"] for x in r5["next_steps"]) or any(
+              i != "whatsapp_business" for q in r5["tasks_debug"] if q.get("qw_no") for i in q["tools"]), r5["next_steps"])
+    check("one hour reads as 'שעה'", "שעה שתוכלו לחסוך" in render.summary_hero({"saved_hours": 1, "hours_week": "1"}))
+
+    # 5. a deferred task shows once, with one privacy note
+    ad, nd = base()
+    nd["tasks"][0].update(defer=True, solution="סימון בעיות בחוזים בעזרת AI, רק אחרי בדיקת פרטיות", fix="סימון בעיות בחוזים")
+    nd["next_phase"] = [{"title": "בדיקת חוזים בעזרת AI, אחרי בדיקת פרטיות", "tools": "Claude"}]
+    rd = compute.compute(ad, nd)
+    titles = [x["title"] for x in rd["next_phase"]]
+    check("deferred task shows once in the next phase", sum("חוזים" in t for t in titles) == 1, titles)
+    check("privacy note not doubled", all(t.count("פרטיות") <= 1 for t in titles), titles)
+    check("repeated next-phase idea gives a warning", any("repeats a task" in w for w in rd["notes"]["warnings"]))
+
+
 def run_examples():
     for d in sorted((ROOT / "examples").iterdir()):
         if not (d / "answers.json").exists():
@@ -295,6 +372,7 @@ def run_examples():
 
 if __name__ == "__main__":
     run_rules()
+    run_review_fixes()
     run_examples()
     print(f"\n{'ALL PASSED' if not FAILS else str(len(FAILS)) + ' FAILED'}")
     sys.exit(1 if FAILS else 0)

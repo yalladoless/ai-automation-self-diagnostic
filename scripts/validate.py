@@ -20,7 +20,7 @@ def load(p):
 def check(answers, analysis):
     errs = []
     tools = {t["id"] for t in load(ROOT / "rules/tools.json")["tools"]}
-    pats = {p["id"] for p in load(ROOT / "rules/task-patterns.json")["patterns"]}
+    pats = {p["id"]: p for p in load(ROOT / "rules/task-patterns.json")["patterns"]}
 
     # answers
     p = answers.get("profile", {})
@@ -73,6 +73,15 @@ def check(answers, analysis):
                     errs.append(f"analysis.tasks[{j}] uses pattern custom, so {k} is required")
         elif a.get("solution") and not a.get("fix"):
             errs.append(f"analysis.tasks[{j}] changes the solution, so fix (the matrix label) is required too")
+        if a.get("pattern") in pats and a.get("pattern") != "custom" and a.get("tools") is not None \
+                and sorted(a["tools"]) != sorted(pats[a["pattern"]]["tools"]):
+            for k in ("solution", "first_step", "fix"):
+                if not a.get(k):
+                    errs.append(f"analysis.tasks[{j}] changes the tools, so write {k} for the new tool too; "
+                                "the pattern's text promises what its own tool does")
+        ar = a.get("automation_rate")
+        if ar is not None and (not isinstance(ar, (int, float)) or not 0 < ar <= 1):
+            errs.append(f"analysis.tasks[{j}].automation_rate must be a number above 0 and up to 1")
         for k in ("defer", "leads"):
             if k in a and not isinstance(a[k], bool):
                 errs.append(f"analysis.tasks[{j}].{k} must be true or false")

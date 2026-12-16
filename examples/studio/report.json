@@ -50,10 +50,11 @@
     "missed": {
       "leads_month": 8,
       "leads_year": 90,
-      "deals_month": 1.5,
-      "value_month": 22500,
+      "deals_month": 1.6,
+      "value_month": 24000,
       "close_of_10": 2,
-      "recoverable_month": 6750,
+      "recoverable_month": 7200,
+      "recoverable_deals_month": 0.48,
       "recover_cap": "time_value",
       "headline": "money"
     }
@@ -62,6 +63,8 @@
     "pain": "לידים מאינסטגרם ומהאתר מועתקים ידנית, וחצי מהם לא מקבלים מענה חוזר.",
     "outcome": "כל ליד נכנס לבד ומקבל מעקב בזמן, כך שנסגרים יותר פרויקטים בלי ערבי עבודה.",
     "hours_week": "3",
+    "saved_hours": 3.0,
+    "lost_hours": "10",
     "focus": "מכירות"
   },
   "matrix": {
@@ -179,6 +182,8 @@
     "net_monthly": 3099,
     "value_monthly": 3250,
     "hours_week": "3",
+    "saved_hours": 3.0,
+    "quick_win_count": 3,
     "tool_cost_monthly": 151,
     "tool_count": 4,
     "paid_tool_count": 2,

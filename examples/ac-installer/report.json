@@ -38,10 +38,11 @@
     "missed": {
       "leads_month": 22,
       "leads_year": 270,
-      "deals_month": 9.0,
-      "value_month": 18000,
+      "deals_month": 8.8,
+      "value_month": 17600,
       "close_of_10": 4,
       "recoverable_month": 4500,
+      "recoverable_deals_month": 2.25,
       "recover_cap": "time_value",
       "headline": "money"
     }
@@ -50,6 +51,8 @@
     "pain": "רונית עונה כל היום לטלפונים ולוואטסאפים, בקיץ חצי מהפניות נופלות, והשיבוץ של הטכנאים ידני.",
     "outcome": "פחות פניות נופלות ופחות טלפונים לרונית, חשבוניות יוצאות לבד, והלקוח יודע מתי הטכנאי מגיע.",
     "hours_week": "5",
+    "saved_hours": 5.0,
+    "lost_hours": "16",
     "focus": "שירות לקוחות"
   },
   "matrix": {
@@ -165,6 +168,8 @@
     "net_monthly": 1392,
     "value_monthly": 1500,
     "hours_week": "5",
+    "saved_hours": 5.0,
+    "quick_win_count": 3,
     "tool_cost_monthly": 108,
     "tool_count": 4,
     "paid_tool_count": 1,

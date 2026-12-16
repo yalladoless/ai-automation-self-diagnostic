@@ -41,6 +41,8 @@
     "pain": "כל סוף חודש רודפים אחרי לקוחות לקבלות, ומקלידים כ-200 קבלות בשבוע מתמונות בוואטסאפ.",
     "outcome": "דוח רווח והפסד נבנה מתבנית קבועה, וקליטת קבלות מתמונה נבדקת כשלב הבא.",
     "hours_week": "2.5",
+    "saved_hours": 2.5,
+    "lost_hours": "13",
     "focus": "כספים"
   },
   "matrix": {
@@ -130,6 +132,8 @@
     "net_monthly": 2078,
     "value_monthly": 2150,
     "hours_week": "2.5",
+    "saved_hours": 2.5,
+    "quick_win_count": 2,
     "tool_cost_monthly": 72,
     "tool_count": 2,
     "paid_tool_count": 1,

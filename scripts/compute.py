@@ -9,6 +9,7 @@ Usage: python3 compute.py answers.json analysis.json report.json
 """
 import json
 import math
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -91,6 +92,16 @@ def round_money(x):
     return int(math.floor(x / 50 + 0.5) * 50)
 
 
+def words(s):
+    return set(re.findall(r"[\u0590-\u05FFA-Za-z]{3,}", s))
+
+
+def similar(a, b):
+    """True when most words of a also appear in b (a next-phase idea that repeats a task)."""
+    wa = words(a)
+    return bool(wa) and len(wa & words(b)) / len(wa) >= 0.5
+
+
 def fmt_hours(h):
     return str(int(h)) if h == int(h) else f"{h:.1f}"
 
@@ -127,6 +138,7 @@ LEAD_PATTERNS = {"lead_capture", "lead_followup", "quotes", "missed_calls"}
 RECOVER_CAP_X_VALUE = 3  # without a goal, recoverable money is at most 3x the time value of the quick wins
 MIN_QUICK_WINS = 2
 DEFER_NOTE = " (אחרי בדיקת פרטיות)"
+MANUAL_TOOLS = {"whatsapp_business"}  # ready messages sent by hand: a real step, but not "the first automation"
 
 
 def owned_map(tools, in_use):
@@ -167,7 +179,8 @@ def compute(answers, analysis, today=None):
         task_tools = [i for i in (a.get("tools") or pat["tools"]) if i in tools]
         people = t.get("people") or 1
         hours = t["times_per_week"] * t["minutes_each"] * people / 60
-        saved = hours * pat["automation_rate"] * FIT[t["repetitive"]]
+        rate_auto = a.get("automation_rate", pat["automation_rate"])  # analysis may lower it, e.g. a manual one-tap send
+        saved = hours * rate_auto * FIT[t["repetitive"]]
         who = t.get("who") or ("owner" if p.get("role") == "owner" else "employee")
         rate = owner_rate if who == "owner" else emp_rate  # "several" people: count at the employee rate
         imp = impact_score(saved, t["error_cost"])
@@ -296,18 +309,26 @@ def compute(answers, analysis, today=None):
     when = {"now": "השבוע", "month": "החודש", "quarter": "ברבעון הקרוב"}.get(rd.get("start_when"), "השבוע")
 
     # ---- next phase ----
+    next_phase_dups = []
     def tool_names(ids):
         return " + ".join(tools[i]["name"] + (" (כבר אצלכם)" if i in owned else "") for i in ids) or "פתרון מותאם"
     rates_used = sorted({r["who"] for r in qw})
     deferred = [r for r in rows if r["quadrant"] == "deferred"]
     big = (deferred + sorted([r for r in rows if r["quadrant"] == "big_project" and r not in qw], key=by_saved)
            + moved + [r for r in rows if r["quadrant"] == "new"])
-    nxt = [{"title": (r["solution"] or r["today"]) + (DEFER_NOTE if r["defer"] else ""),
-            "tools": tool_names(r["tools"]), "from_task": r["ref"], "deferred": r["defer"]}
+    def defer_title(r):
+        t = r["solution"] or r["today"]
+        return t if (not r["defer"] or "פרטיות" in t) else t + DEFER_NOTE  # never say "privacy" twice
+    nxt = [{"title": defer_title(r), "tools": tool_names(r["tools"]), "from_task": r["ref"], "deferred": r["defer"]}
            for r in big[:MAX_NEXT_PHASE]]
+    shown_refs = {x["from_task"] for x in nxt}
     for x in analysis.get("next_phase", []):
         if len(nxt) >= MAX_NEXT_PHASE:
             break
+        dup = next((y for y in nxt if similar(x["title"], y["title"])), None)
+        if (x.get("ref") and x["ref"] in shown_refs) or dup:
+            next_phase_dups.append(x["title"])
+            continue
         nxt.append({"title": x["title"], "tools": x.get("tools", ""), "from_task": None})
 
     # ---- next steps ----
@@ -323,10 +344,19 @@ def compute(answers, analysis, today=None):
     if rd.get("decision_maker") == "no":
         steps.append({"title": "שתפו את מי שמחליט", "text": f"העבירו את הדוח למי שמאשר כלים ותקציב, והציגו את ההחזר החודשי. אפשר להתחיל {when}."})
     else:
-        steps.append({"title": "קבעו שיחת המשך חינם", "text": f"נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה {when}."})
+        automates = any(i not in MANUAL_TOOLS for r in qw for i in r["tools"])
+        if not qw:
+            first = "נבחר יחד את הצעד הראשון ונקים אותו"
+        elif saved_total < 1 or not automates:
+            first = "נעבור יחד על ההקמה של הצעד הראשון"
+        else:
+            first = "נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה"
+        steps.append({"title": "קבעו שיחת המשך חינם", "text": f"{first} {when}."})
 
     # ---- warnings for the operator ----
     warnings = []
+    for t in next_phase_dups:
+        warnings.append(f"next_phase item '{t}' repeats a task already in the next phase; it was left out")
     for r in rows:
         if r["hours_week"] >= BIG_TASK_HOURS:
             warnings.append(f"task {r['ref']} takes {r['hours_week']} h/week by itself; confirm the numbers")
@@ -364,14 +394,17 @@ def compute(answers, analysis, today=None):
     if op.get("monthly_inquiries") and op.get("missed_share") in MISSED_MID and op.get("avg_deal_ils"):
         close = (op.get("close_of_10") or DEFAULT_CLOSE_OF_10) / 10
         missed_leads = op["monthly_inquiries"] * MISSED_MID[op["missed_share"]] * LATE_LOST
-        c10 = close * 10
+        c10 = round(close * 10, 2)  # shown as the client gave it, so the slide's numbers add up
+        leads_shown = round(missed_leads, 1) if missed_leads < 1 else round(missed_leads)
+        deals = leads_shown * c10 / 10
         missed = {
-            "leads_month": round(missed_leads, 1) if missed_leads < 1 else round(missed_leads),
+            "leads_month": leads_shown,
             "leads_year": round(missed_leads * 12),
-            "deals_month": round(missed_leads * close, 1),
-            "value_month": round_money(missed_leads * close * op["avg_deal_ils"]),
-            "close_of_10": round(c10) if c10 >= 1 else round(c10, 1),
+            "deals_month": round(deals, 1),
+            "value_month": round_money(deals * op["avg_deal_ils"]),
+            "close_of_10": int(c10) if c10 == int(c10) else c10,
             "recoverable_month": 0,
+            "recoverable_deals_month": 0,
             "recover_cap": None,
             "headline": "money",
         }
@@ -382,6 +415,7 @@ def compute(answers, analysis, today=None):
             else:
                 cap, missed["recover_cap"] = RECOVER_CAP_X_VALUE * value, "time_value"
             missed["recoverable_month"] = round_money(min(missed["value_month"] * RECOVER_SHARE, cap))
+            missed["recoverable_deals_month"] = round(missed["recoverable_month"] / op["avg_deal_ils"], 2)
         if missed["value_month"] > 10 * max(lost_money, 1):
             missed["headline"] = "deals"  # a huge shekel number looks like a promise; show deals instead
             warnings.append("missed-opportunity value is over 10x the time cost; the slide shows deals a month, "
@@ -405,7 +439,8 @@ def compute(answers, analysis, today=None):
                   "business_type": c["business_type_short"], "focus": FOCUS_LABELS[c["focus"]]},
         "loss": loss,
         "summary": {"pain": analysis["pain"], "outcome": analysis["outcome"],
-                    "hours_week": fmt_hours(saved_total), "focus": FOCUS_LABELS[c["focus"]]},
+                    "hours_week": fmt_hours(saved_total), "saved_hours": saved_total,
+                    "lost_hours": fmt_hours(round_half(lost_hours)), "focus": FOCUS_LABELS[c["focus"]]},
         "matrix": {"quick_wins": [{"no": x["qw_no"], "fix": x["fix"]} for x in qw], "big_project": quad_lists["big_project"][:3],
                    "fill_in": quad_lists["fill_in"][:3], "ignore": quad_lists["ignore"][:3]},
         "quick_wins": [{"no": x["qw_no"], "today": x["today"], "solution": x["solution"], "fix": x["fix"],
@@ -419,6 +454,7 @@ def compute(answers, analysis, today=None):
         "plan_kicker": f"מתחילים {when}",
         "next_phase": nxt,
         "impact": {"net_monthly": net, "value_monthly": value, "hours_week": fmt_hours(saved_total),
+                   "saved_hours": saved_total, "quick_win_count": len(qw),
                    "tool_cost_monthly": cost, "tool_count": len(chosen), "paid_tool_count": paid_count,
                    "hourly_owner": owner_rate, "hourly_employee": emp_rate, "rates_used": rates_used},
         "next_steps": steps,

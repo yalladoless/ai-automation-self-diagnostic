@@ -44,10 +44,11 @@
     "missed": {
       "leads_month": 10,
       "leads_year": 126,
-      "deals_month": 6.3,
-      "value_month": 7550,
+      "deals_month": 6.0,
+      "value_month": 7200,
       "close_of_10": 6,
       "recoverable_month": 0,
+      "recoverable_deals_month": 0,
       "recover_cap": null,
       "headline": "money"
     }
@@ -56,6 +57,8 @@
     "pain": "המזכירה כל היום בטלפון ובוואטסאפ על תורים, ועונה עשרים פעם ביום על מחיר וחניה.",
     "outcome": "תורים ותזכורות זזים לבד. המזכירה מתפנה לגבייה ולביטוחים, ויש פחות ביטולים של הרגע האחרון.",
     "hours_week": "7.5",
+    "saved_hours": 7.5,
+    "lost_hours": "15.5",
     "focus": "שירות לקוחות"
   },
   "matrix": {
@@ -180,6 +183,8 @@
     "net_monthly": 2413,
     "value_monthly": 2600,
     "hours_week": "7.5",
+    "saved_hours": 7.5,
+    "quick_win_count": 4,
     "tool_cost_monthly": 187,
     "tool_count": 3,
     "paid_tool_count": 2,
