@@ -8,7 +8,7 @@
   },
   "loss": {
     "hours_week": "10",
-    "money_month": 9300,
+    "money_month": 8650,
     "tasks": [
       {
         "today": "הכנת הצעת מחיר בוורד מאפס",
@@ -49,10 +49,13 @@
     ],
     "missed": {
       "leads_month": 8,
+      "leads_year": 90,
       "deals_month": 1.5,
       "value_month": 22500,
-      "close_of_10": 2.0,
-      "recoverable_month": 6750
+      "close_of_10": 2,
+      "recoverable_month": 6750,
+      "recover_cap": "time_value",
+      "headline": "money"
     }
   },
   "summary": {
@@ -63,16 +66,25 @@
   },
   "matrix": {
     "quick_wins": [
-      1,
-      2,
-      3
+      {
+        "no": 1,
+        "fix": "קישור לקביעת פגישה"
+      },
+      {
+        "no": 2,
+        "fix": "לידים נכנסים לגיליון לבד"
+      },
+      {
+        "no": 3,
+        "fix": "מעקב אוטומטי אחרי לידים"
+      }
     ],
     "big_project": [
-      "הכנת הצעת מחיר בוורד מאפס"
+      "הצעת מחיר מתבנית"
     ],
     "fill_in": [
-      "סיכום ידני אחרי כל פגישת לקוח",
-      "העלאה ידנית של פוסטים לאינסטגרם"
+      "סיכום פגישות אוטומטי",
+      "תזמון פוסטים מרוכז"
     ],
     "ignore": []
   },
@@ -81,6 +93,7 @@
       "no": 1,
       "today": "תיאום פגישות ייעוץ בוואטסאפ",
       "solution": "קישור אחד שבו הלקוח בוחר שעה פנויה",
+      "fix": "קישור לקביעת פגישה",
       "saved_week": 1.5,
       "promoted": false
     },
@@ -88,6 +101,7 @@
       "no": 2,
       "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל",
       "solution": "כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה",
+      "fix": "לידים נכנסים לגיליון לבד",
       "saved_week": 1.0,
       "promoted": false
     },
@@ -95,6 +109,7 @@
       "no": 3,
       "today": "מעקב ידני אחרי הצעות שלא נענו",
       "solution": "תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים",
+      "fix": "מעקב אוטומטי אחרי לידים",
       "saved_week": 0.5,
       "promoted": false
     }
@@ -151,7 +166,8 @@
     {
       "title": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
       "tools": "Google Sheets (כבר אצלכם) + ChatGPT",
-      "from_task": 4
+      "from_task": 4,
+      "deferred": false
     },
     {
       "title": "תיק לקוח דיגיטלי עם כל ההחלטות והקבצים",
@@ -185,6 +201,7 @@
   "notes": {
     "dropped_for_budget": [],
     "moved_to_next_phase": [],
+    "deferred": [],
     "warnings": []
   },
   "tasks_debug": [
@@ -194,6 +211,10 @@
       "pattern": "lead_capture",
       "today": "העתקת לידים מאינסטגרם ומהאתר לאקסל",
       "solution": "כל ליד חדש נכנס לבד לגיליון או ל-CRM, עם התראה",
+      "fix": "לידים נכנסים לגיליון לבד",
+      "area": "sales",
+      "leads": true,
+      "defer": false,
       "first_step": "חברו את טופס הלידים לגיליון אחד עם Zapier",
       "tools": [
         "zapier",
@@ -217,6 +238,10 @@
       "pattern": "lead_followup",
       "today": "מעקב ידני אחרי הצעות שלא נענו",
       "solution": "תזכורת ונוסח מוכן נשלחים לבד אחרי 2 ו-5 ימים",
+      "fix": "מעקב אוטומטי אחרי לידים",
+      "area": "sales",
+      "leads": true,
+      "defer": false,
       "first_step": "כתבו 2 הודעות מעקב קבועות והגדירו תזכורת אוטומטית",
       "tools": [
         "zapier",
@@ -240,6 +265,10 @@
       "pattern": "scheduling",
       "today": "תיאום פגישות ייעוץ בוואטסאפ",
       "solution": "קישור אחד שבו הלקוח בוחר שעה פנויה",
+      "fix": "קישור לקביעת פגישה",
+      "area": "admin",
+      "leads": false,
+      "defer": false,
       "first_step": "פתחו Calendly, חברו את היומן ושלחו את הקישור במקום לתאם",
       "tools": [
         "calendly"
@@ -262,6 +291,10 @@
       "pattern": "quotes",
       "today": "הכנת הצעת מחיר בוורד מאפס",
       "solution": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "fix": "הצעת מחיר מתבנית",
+      "area": "sales",
+      "leads": true,
+      "defer": false,
       "first_step": "בנו תבנית הצעת מחיר אחת עם מחירון קבוע",
       "tools": [
         "google_sheets",
@@ -283,6 +316,10 @@
       "pattern": "meeting_notes",
       "today": "סיכום ידני אחרי כל פגישת לקוח",
       "solution": "תמלול וסיכום אוטומטי של כל פגישה, עם משימות",
+      "fix": "סיכום פגישות אוטומטי",
+      "area": "operations",
+      "leads": false,
+      "defer": false,
       "first_step": "חברו את Fireflies ליומן והקליטו את הפגישה הבאה",
       "tools": [
         "fireflies"
@@ -292,7 +329,7 @@
       "priority": false,
       "hours_week": 1.67,
       "saved_week": 0.8,
-      "hourly": 160.0,
+      "hourly": 70,
       "impact": 2,
       "effort": 2,
       "quadrant": "fill_in"
@@ -303,6 +340,10 @@
       "pattern": "social_posting",
       "today": "העלאה ידנית של פוסטים לאינסטגרם",
       "solution": "תזמון מרוכז של חודש תוכן, עם כיתובים מ-AI",
+      "fix": "תזמון פוסטים מרוכז",
+      "area": "marketing",
+      "leads": false,
+      "defer": false,
       "first_step": "תזמנו שבועיים של פוסטים ב-Buffer בישיבה אחת",
       "tools": [
         "buffer",

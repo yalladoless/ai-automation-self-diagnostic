@@ -161,6 +161,97 @@ def run_rules():
     check("zero-time task goes to next phase", any(x["from_task"] == 4 for x in r15["next_phase"]), r15["next_phase"])
     check("zero-time task not in loss bars", all(t["today"] != "לא מבקשים ביקורות" for t in r15["loss"]["tasks"]))
 
+    # ---- QA fixes, Dec 2026 ----
+    # the matrix shows the fix, not the problem
+    pats = compute.catalog()[1]
+    mx = r["matrix"]
+    labels = [x["fix"] for x in mx["quick_wins"]] + mx["big_project"] + mx["fill_in"] + mx["ignore"]
+    todays = {x["today"] for x in r["tasks_debug"]}
+    check("matrix shows fix labels, not today texts", labels and not (set(labels) & todays), labels)
+    check("matrix quick win uses the pattern fix", mx["quick_wins"][0]["fix"] == pats["lead_capture"]["fix"], mx)
+    check("every pattern but custom has a fix of 30 characters or less",
+          all(p["id"] == "custom" or 0 < len(p.get("fix", "")) <= 30 for p in pats.values()))
+    af, nf = base()
+    nf["tasks"][0]["solution"], nf["tasks"][0]["fix"] = "פתרון אחר", "תיקון אחר"
+    rf = compute.compute(af, nf)
+    check("analysis fix overrides the pattern fix", rf["matrix"]["quick_wins"][0]["fix"] == "תיקון אחר", rf["matrix"])
+    del nf["tasks"][0]["fix"]
+    check("validator wants fix when solution changes", any("fix" in e for e in validate.check(af, nf)))
+    html_m = render.render(r)
+    mx_html = html_m.split("מטריצת השפעה")[1].split("<section")[0]
+    check("matrix slide has no today text", not any(t in mx_html for t in todays), mx_html[:200])
+
+    # low comfort and paper data add one step together, not two
+    check("comfort + paper add one effort step", compute.effort_score(2, 1, "paper_or_head") == 3)
+
+    # budget 0: a big project with free tools is promoted, so the report is not empty
+    rb = r3
+    check("budget 0 still gives a quick win from free tools", any(x["no"] for x in rb["quick_wins"])
+          and 3 in [x["ref"] for x in rb["tasks_debug"] if x.get("qw_no")], rb["quick_wins"])
+    a0, n0 = base()
+    a0["profile"]["monthly_tool_budget_ils"] = 0
+    for t in n0["tasks"]:
+        t["tools"] = ["zapier"]
+    r0 = compute.compute(a0, n0)
+    check("no quick wins gives a warning", any("quick win(s)" in w for w in r0["notes"]["warnings"]), r0["notes"])
+    check("no quick wins: next step does not say start from the first", "הראשון," not in r0["next_steps"][0]["text"], r0["next_steps"][0])
+    h0 = render.render(r0)
+    check("no quick wins renders empty states", "אין עדיין ניצחון מהיר" in h0 and "תוכנית 0" not in h0
+          and "על פני 0" not in h0, "")
+
+    # recoverable money is capped
+    ag, ng = base()
+    ag["opportunity"] = {"monthly_inquiries": 100, "missed_share": "25_50", "avg_deal_ils": 1000}
+    ng["goal_deals_month"] = 0.5
+    rg = compute.compute(ag, ng)
+    check("recoverable capped by the client's goal", rg["loss"]["missed"]["recoverable_month"] == 500, rg["loss"]["missed"])
+    ah, nh = base()
+    ah["opportunity"] = {"monthly_inquiries": 2000, "missed_share": "over_50", "avg_deal_ils": 50000}
+    rh = compute.compute(ah, nh)
+    mh = rh["loss"]["missed"]
+    check("recoverable capped at 3x the time value", mh["recoverable_month"] <= 3 * rh["impact"]["value_monthly"] + 50, mh)
+    check("huge missed value shows deals, not shekels", mh["headline"] == "deals" and "עסקאות" in render.render(rh), mh)
+    check("missed check", validate.check(ag, ng) == [], validate.check(ag, ng))
+
+    # under one lost lead a month is shown per year
+    al, nl = base()
+    al["opportunity"] = {"monthly_inquiries": 13.5, "missed_share": "under_10", "avg_deal_ils": 9000, "close_of_10": 4}
+    rl = compute.compute(al, nl)
+    ml = rl["loss"]["missed"]
+    check("leads under one a month are shown per year", ml["leads_month"] < 1 and "פניות בשנה" in render.render(rl), ml)
+
+    # faq answers alone does not make money recoverable; an explicit leads flag does
+    aq, nq = base()
+    aq["opportunity"] = {"monthly_inquiries": 100, "missed_share": "25_50", "avg_deal_ils": 1000}
+    nq["tasks"][0]["pattern"] = "faq_answers"
+    check("faq answers is not a lead fix", compute.compute(aq, nq)["loss"]["missed"]["recoverable_month"] == 0)
+    nq["tasks"][0]["leads"] = True
+    check("leads flag makes it a lead fix", compute.compute(aq, nq)["loss"]["missed"]["recoverable_month"] > 0)
+
+    # focus should follow the priority tasks
+    af2, nf2 = base()
+    nf2["client"]["focus"] = "marketing"
+    nf2["priority_refs"] = [1]
+    rf2 = compute.compute(af2, nf2)
+    check("focus mismatch warning", any("focus is" in w for w in rf2["notes"]["warnings"]), rf2["notes"])
+
+    # several people count at the employee rate
+    as_, ns_ = base()
+    as_["tasks"][0]["who"] = "several"
+    rs = compute.compute(as_, ns_)
+    check("several people use the employee rate", {x["ref"]: x["hourly"] for x in rs["tasks_debug"]}[1] == 80)
+
+    # a deferred task skips the matrix and goes to the next phase with a note
+    ad, nd = base()
+    nd["tasks"][0]["defer"] = True
+    rd_ = compute.compute(ad, nd)
+    check("deferred task is not a quick win", all(x["today"] != "הזנת לידים" for x in rd_["quick_wins"]), rd_["quick_wins"])
+    check("deferred task leads the next phase with a note",
+          rd_["next_phase"][0]["from_task"] == 1 and "בדיקת פרטיות" in rd_["next_phase"][0]["title"], rd_["next_phase"])
+
+    # tool count wording
+    check("one paid tool wording", render.tool_note({"tool_count": 1, "paid_tool_count": 1}) == "כלי אחד בתשלום")
+
     # limits
     check("max 6 tools", len(r["tools"]) <= 6)
     check("max 4 plan days", len(r["plan"]) <= 4)

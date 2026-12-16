@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn report.json into the 9-slide HTML report.
+"""Turn report.json into the 10-slide HTML report.
 
 Usage: python3 render.py report.json report.html
 Open the HTML in a browser. Arrow keys page through. Print to PDF gives one slide per page.
@@ -26,7 +26,7 @@ def money(n):
     return f"₪{n:,}" if n >= 0 else f"-₪{abs(n):,}"
 
 
-def page(n, total=9):
+def page(n, total=10):
     site = BRAND["site"]
     gift = (f'<a class="gift" href="https://{site}" target="_blank" rel="noopener">'
             f'{BRAND.get("gift_text", "מתנה מאת ")}<b>{site}</b></a>')
@@ -68,6 +68,31 @@ def s_summary(r):
 </section>'''
 
 
+def num(x):
+    return f"{x:g}"
+
+
+def deals_text(d):
+    if d == 1:
+        return "עסקה אחת"
+    return f"{num(d)} עסקאות"
+
+
+def leads_text(m):
+    """How many inquiries get lost, per month, or per year when it is under one a month."""
+    lm = m["leads_month"]
+    if lm >= 1:
+        return "כפנייה אחת בחודש שהולכת לאיבוד" if lm == 1 else f"כ-{num(lm)} פניות בחודש שהולכות לאיבוד"
+    ly = m.get("leads_year", round(lm * 12))
+    if ly < 1:
+        return "פחות מפנייה אחת בשנה שהולכת לאיבוד"
+    return "כפנייה אחת בשנה שהולכת לאיבוד" if ly == 1 else f"כ-{num(ly)} פניות בשנה שהולכות לאיבוד"
+
+
+def close_text(c):
+    return "אם אחת מכל 10 נסגרת" if c == 1 else f"אם {num(c)} מכל 10 נסגרות"
+
+
 def s_loss(r):
     L = r["loss"]
     bars = "".join(f'''<div class="bar"><div class="bt">{e(t["today"])}{' <span class="tag">ניצחון מהיר</span>' if t["quick_win"] else ''}</div>
@@ -75,8 +100,12 @@ def s_loss(r):
       <div class="bh">{e(t["hours_week"])} ש׳</div></div>''' for t in L["tasks"])
     m = L.get("missed")
     if m:
-        opp = f'''<div class="box"><div class="lbl acc">הזדמנויות שמתפספסות</div><div class="big2">{money(m["value_month"])}</div>
-      <div class="note">בחודש. כ-{m["leads_month"]} פניות שהולכות לאיבוד, אם {m["close_of_10"]:g} מכל 10 נסגרות.</div></div>'''
+        if m.get("headline") == "deals":
+            big, lead = deals_text(m["deals_month"]), "בחודש, "
+        else:
+            big, lead = money(m["value_month"]), "בחודש. "
+        opp = f'''<div class="box"><div class="lbl acc">הזדמנויות שמתפספסות</div><div class="big2">{e(big)}</div>
+      <div class="note">{e(lead + leads_text(m) + ", " + close_text(m["close_of_10"]))}.</div></div>'''
     else:
         opp = '''<div class="box"><div class="lbl">הזדמנויות שמתפספסות</div><div class="note">לא חושב. חסרים נתוני פניות ושווי לקוח.</div></div>'''
     return f'''<section>
@@ -94,8 +123,10 @@ def s_loss(r):
 
 def s_matrix(r):
     m = r["matrix"]
-    chips = "".join(f'<span class="chip">{n}</span>' for n in m["quick_wins"])
-    qnames = '<div class="qitems">' + "".join(f"<div>{x['no']}. {e(x['today'])}</div>" for x in r["quick_wins"][:4]) + "</div>"
+    if m["quick_wins"]:
+        qnames = '<div class="qitems">' + "".join(f"<div>{x['no']}. {e(x['fix'])}</div>" for x in m["quick_wins"][:6]) + "</div>"
+    else:
+        qnames = '<div class="qitems none">אין עדיין משימה כאן</div>'
 
     def lst(items):
         if not items:
@@ -106,7 +137,7 @@ def s_matrix(r):
   <div class="mx">
     <div class="yax"><span>השפעה גבוהה</span><span>השפעה נמוכה</span></div>
     <div class="quads">
-      <div class="q on"><div class="qt">ניצחונות מהירים</div>{qnames}<div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
+      <div class="q on{' dense' if len(m['quick_wins']) > 4 else ''}"><div class="qt">ניצחונות מהירים</div>{qnames}<div class="qd">השפעה גבוהה, מאמץ נמוך. כאן הדוח הזה מתמקד.</div></div>
       <div class="q"><div class="qt">פרויקטים גדולים</div>{lst(m["big_project"])}<div class="qd">השפעה גבוהה, מאמץ גבוה. שלבו אותם אחרי הניצחונות.</div></div>
       <div class="q"><div class="qt">משימות משלימות</div>{lst(m["fill_in"])}<div class="qd">השפעה נמוכה, מאמץ נמוך. בצעו כשמתאפשר.</div></div>
       <div class="q"><div class="qt">התעלמו מאלה</div>{lst(m["ignore"])}<div class="qd">השפעה נמוכה, מאמץ גבוה. לא שווה את הזמן כרגע.</div></div>
@@ -117,6 +148,11 @@ def s_matrix(r):
 
 
 def s_quick(r):
+    if not r["quick_wins"]:
+        return f'''<section>
+  {head("השפעה גבוהה, מאמץ נמוך", "ניצחונות מהירים")}
+  <div class="qwl"><div class="qw"><span></span><span>אין עדיין ניצחון מהיר שמתאים לתקציב שבחרתם. המשימות הגדולות מחכות בשלב הבא.</span></div></div>{{PG}}
+</section>'''
     rows = "".join(f'''<div class="qw"><span class="no">{x["no"]:02d}</span><span>{e(x["today"])}</span><span class="acc arr">←</span><span>{e(x["solution"])}</span><span class="sv">{e(fmt_week(x["saved_week"]))}</span></div>'''
                    for x in r["quick_wins"])
     return f'''<section>
@@ -132,6 +168,8 @@ def s_tools(r):
       <div class="kv"><span>הקמה</span><span>{e(t["setup"])}</span></div>
       <div class="kv"><span>חיסכון</span><span class="acc">{e(t["saving"])}</span></div></div>'''
                     for i, t in enumerate(r["tools"], 1))
+    if not cards:
+        cards = '<div class="tc"><div class="td">אין צורך בכלי חדש בשלב הזה.</div></div>'
     rows = 1 if len(r["tools"]) <= 3 else 2
     return f'''<section>
   {head("מערך הכלים", "פתרונות מומלצים")}
@@ -144,8 +182,10 @@ def s_plan(r):
       <div class="dt">{e(d["action"])}</div><div class="dtool">כלי · <span class="acc">{e(d["tool"])}</span></div></div>'''
                    for d in r["plan"])
     n = len(r["plan"])
+    if not n:
+        days = '<div class="day"><div class="dt">נבחר יחד את הצעד הראשון בשיחת ההמשך.</div></div>'
     return f'''<section class="alt">
-  {head(r.get("plan_kicker", "מתחילים השבוע"), {1: "הצעד הראשון", 2: "תוכנית היומיים הראשונים"}.get(n, f"תוכנית {n} הימים הראשונים"))}
+  {head(r.get("plan_kicker", "מתחילים השבוע"), {0: "הצעד הראשון", 1: "הצעד הראשון", 2: "תוכנית היומיים הראשונים"}.get(n, f"תוכנית {n} הימים הראשונים"))}
   <div class="days" style="grid-template-columns:repeat({max(n,1)},1fr)">{days}</div>{{PG}}
 </section>'''
 
@@ -171,7 +211,7 @@ def recover_line(r):
 def rates_line(m):
     used = set(m.get("rates_used", []))
     parts = []
-    if used & {"owner", "several"}:
+    if "owner" in used:
         parts.append(f"₪{m['hourly_owner']:g} לשעה שלך")
     if used & {"employee", "several"}:
         parts.append(f"₪{m['hourly_employee']:g} לשעת עובד")
@@ -180,11 +220,13 @@ def rates_line(m):
 
 def tool_note(m):
     n, paid = m["tool_count"], m["paid_tool_count"]
+    if n == 0:
+        return "אין כלים חדשים בשלב הזה"
     if paid == n:
-        return f"על פני {n} כלים"
+        return "כלי אחד בתשלום" if n == 1 else f"על פני {n} כלים"
     if paid == 0:
-        return f"{n} כלים, כולם בלי עלות נוספת"
-    return f"{paid} כלים בתשלום מתוך {n}"
+        return "כלי אחד, בלי עלות נוספת" if n == 1 else f"{n} כלים, כולם בלי עלות נוספת"
+    return f"{'כלי אחד' if paid == 1 else f'{paid} כלים'} בתשלום מתוך {n}"
 
 
 def s_impact(r):

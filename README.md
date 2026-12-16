@@ -41,7 +41,7 @@ Python 3.9+ only. No packages to install.
 | `rules/` | The method, task patterns and tool catalog |
 | `scripts/` | Validate, compute, render, and rebuild the form |
 | `templates/`, `assets/` | Report design and brand |
-| `examples/` | Three made-up clients, with reports |
+| `examples/` | Four made-up clients, with reports |
 | `tests/` | Rule tests and example builds |
 
 Tool prices in `rules/tools.json` are approximate. The date they were checked is in the file.

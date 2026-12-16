@@ -8,7 +8,7 @@
   },
   "loss": {
     "hours_week": "15.5",
-    "money_month": 5900,
+    "money_month": 5300,
     "tasks": [
       {
         "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
@@ -43,10 +43,13 @@
     ],
     "missed": {
       "leads_month": 10,
+      "leads_year": 126,
       "deals_month": 6.3,
       "value_month": 7550,
-      "close_of_10": 6.0,
-      "recoverable_month": 2250
+      "close_of_10": 6,
+      "recoverable_month": 0,
+      "recover_cap": null,
+      "headline": "money"
     }
   },
   "summary": {
@@ -57,13 +60,25 @@
   },
   "matrix": {
     "quick_wins": [
-      1,
-      2,
-      3,
-      4
+      {
+        "no": 1,
+        "fix": "המטופל קובע תור בקישור"
+      },
+      {
+        "no": 2,
+        "fix": "תשובות מוכנות בוואטסאפ"
+      },
+      {
+        "no": 3,
+        "fix": "תבנית סיכום ו-AI לתרגילים"
+      },
+      {
+        "no": 4,
+        "fix": "תזכורת אוטומטית לפני תור"
+      }
     ],
     "big_project": [
-      "גבייה והגשת טפסים לקופות ולביטוחים מנייר"
+      "רשימת מעקב הגשות לקופות"
     ],
     "fill_in": [],
     "ignore": []
@@ -73,13 +88,15 @@
       "no": 1,
       "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
       "solution": "קישור אחד שבו המטופל בוחר ומזיז תור בעצמו",
+      "fix": "המטופל קובע תור בקישור",
       "saved_week": 3.5,
       "promoted": false
     },
     {
       "no": 2,
       "today": "מענה ידני על מחיר, חניה וביטוחים",
-      "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
+      "solution": "הודעת פתיחה ותשובות מוכנות לשאלות הנפוצות, בלחיצה אחת",
+      "fix": "תשובות מוכנות בוואטסאפ",
       "saved_week": 1.5,
       "promoted": false
     },
@@ -87,6 +104,7 @@
       "no": 3,
       "today": "כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול",
       "solution": "תבנית קבועה ו-AI שמשלים תרגילים, בלי פרטים מזהים של המטופל",
+      "fix": "תבנית סיכום ו-AI לתרגילים",
       "saved_week": 1.5,
       "promoted": false
     },
@@ -94,6 +112,7 @@
       "no": 4,
       "today": "תזכורת ידנית לכל מטופל לפני התור",
       "solution": "תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה",
+      "fix": "תזכורת אוטומטית לפני תור",
       "saved_week": 1.0,
       "promoted": false
     }
@@ -148,7 +167,8 @@
     {
       "title": "רשימת מעקב הגשות אחת ותזכורת לכל טופס שלא הוגש",
       "tools": "Google Sheets (כבר אצלכם)",
-      "from_task": 5
+      "from_task": 5,
+      "deferred": false
     },
     {
       "title": "טופס קליטה דיגיטלי למטופל חדש, אחרי בדיקת פרטיות",
@@ -157,8 +177,8 @@
     }
   ],
   "impact": {
-    "net_monthly": 2663,
-    "value_monthly": 2850,
+    "net_monthly": 2413,
+    "value_monthly": 2600,
     "hours_week": "7.5",
     "tool_cost_monthly": 187,
     "tool_count": 3,
@@ -183,6 +203,7 @@
   "notes": {
     "dropped_for_budget": [],
     "moved_to_next_phase": [],
+    "deferred": [],
     "warnings": []
   },
   "tasks_debug": [
@@ -192,6 +213,10 @@
       "pattern": "scheduling",
       "today": "קביעה והזזה של תורים בטלפון ובוואטסאפ",
       "solution": "קישור אחד שבו המטופל בוחר ומזיז תור בעצמו",
+      "fix": "המטופל קובע תור בקישור",
+      "area": "admin",
+      "leads": false,
+      "defer": false,
       "first_step": "פתחו Calendly, חברו את יומני המטפלים ושלחו קישור במקום לתאם",
       "tools": [
         "calendly"
@@ -213,7 +238,11 @@
       "name": "מענה לשאלות חוזרות (מחיר, חניה, ביטוחים)",
       "pattern": "faq_answers",
       "today": "מענה ידני על מחיר, חניה וביטוחים",
-      "solution": "מענה אוטומטי לשאלות הנפוצות, ואדם רק במקרים מיוחדים",
+      "solution": "הודעת פתיחה ותשובות מוכנות לשאלות הנפוצות, בלחיצה אחת",
+      "fix": "תשובות מוכנות בוואטסאפ",
+      "area": "service",
+      "leads": false,
+      "defer": false,
       "first_step": "רשמו את 10 השאלות הנפוצות והגדירו תשובות מהירות בוואטסאפ",
       "tools": [
         "whatsapp_business"
@@ -236,6 +265,10 @@
       "pattern": "appointment_reminders",
       "today": "תזכורת ידנית לכל מטופל לפני התור",
       "solution": "תזכורת יוצאת לבד יום לפני ושעתיים לפני, עם אישור הגעה",
+      "fix": "תזכורת אוטומטית לפני תור",
+      "area": "service",
+      "leads": false,
+      "defer": false,
       "first_step": "הפעילו תזכורות אוטומטיות במערכת הזימון שלכם",
       "tools": [
         "calendly"
@@ -258,6 +291,10 @@
       "pattern": "service_summaries",
       "today": "כתיבת סיכום ותוכנית תרגילים אחרי כל טיפול",
       "solution": "תבנית קבועה ו-AI שמשלים תרגילים, בלי פרטים מזהים של המטופל",
+      "fix": "תבנית סיכום ו-AI לתרגילים",
+      "area": "service",
+      "leads": false,
+      "defer": false,
       "first_step": "כתבו תבנית סיכום אחת עם הסעיפים ותרגילי הבית שחוזרים",
       "tools": [
         "chatgpt"
@@ -267,7 +304,7 @@
       "priority": false,
       "hours_week": 4.0,
       "saved_week": 1.44,
-      "hourly": 115.0,
+      "hourly": 80,
       "impact": 3,
       "effort": 2,
       "quadrant": "quick_win",
@@ -280,6 +317,10 @@
       "pattern": "custom",
       "today": "גבייה והגשת טפסים לקופות ולביטוחים מנייר",
       "solution": "רשימת מעקב הגשות אחת ותזכורת לכל טופס שלא הוגש",
+      "fix": "רשימת מעקב הגשות לקופות",
+      "area": "any",
+      "leads": false,
+      "defer": false,
       "first_step": "העבירו את כל ההגשות הפתוחות לגיליון אחד עם סטטוס",
       "tools": [
         "google_sheets"
