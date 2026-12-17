@@ -37,7 +37,7 @@ The client answers about 29 short questions about their business and 3 to 8 repe
    - Approximate numbers are fine. For a range, use the middle.
    - If you got a filled form or call notes, map them to the `answers.json` shape (see `examples/*/answers.json`). Use the option ids (`yes`, `partly`, `system`, …), not the Hebrew labels. For missing answers, follow section 5 of `rules/method.md`.
    - Save it as `answers.json`.
-2. **Read `rules/method.md`.** Then write `analysis.json`: client details, the pain and outcome sentences, one pattern per task, and up to 3 next-phase ideas. Name the specific software in every solution, so the client knows what to use.
+2. **Read `rules/method.md`.** Then write `analysis.json`: client details, the pain and outcome sentences, one pattern per task, and up to 3 next-phase ideas. Name the specific software in every solution, so the client knows what to use. When you write your own `solution`, also write a short `fix` (max 30 characters): the matrix shows the fix, not the problem.
 3. **Validate.** `python3 scripts/validate.py answers.json analysis.json`. Fix every error and run it again.
 4. **Compute.** `python3 scripts/compute.py answers.json analysis.json report.json`.
 5. **Read the warnings** that compute prints, and handle each one as section 4 of `rules/method.md` says. If you change the analysis, run steps 3 and 4 again. Tell the operator what you assumed and what you changed.

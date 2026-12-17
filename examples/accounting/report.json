@@ -8,7 +8,7 @@
   },
   "loss": {
     "hours_week": "13",
-    "money_month": 9950,
+    "money_month": 8650,
     "tasks": [
       {
         "today": "הקלדת קבלות של לקוחות מתמונות בוואטסאפ",
@@ -41,19 +41,25 @@
     "pain": "כל סוף חודש רודפים אחרי לקוחות לקבלות, ומקלידים כ-200 קבלות בשבוע מתמונות בוואטסאפ.",
     "outcome": "דוח רווח והפסד נבנה מתבנית קבועה, וקליטת קבלות מתמונה נבדקת כשלב הבא.",
     "hours_week": "2.5",
+    "saved_hours": 2.5,
+    "lost_hours": "13",
     "focus": "כספים"
   },
   "matrix": {
     "quick_wins": [
-      1,
-      2
+      {
+        "no": 1,
+        "fix": "דוח רווח והפסד מתבנית"
+      },
+      {
+        "no": 2,
+        "fix": "סיכום מסמכים עם AI"
+      }
     ],
     "big_project": [
-      "הקלדת קבלות של לקוחות מתמונות בוואטסאפ"
+      "קליטת קבלות מתמונה"
     ],
-    "fill_in": [
-      "מעקב אחרי שינויים בחוקי מס"
-    ],
+    "fill_in": [],
     "ignore": []
   },
   "quick_wins": [
@@ -61,6 +67,7 @@
       "no": 1,
       "today": "דוח רווח והפסד חודשי לכל לקוח באקסל",
       "solution": "דוח רווח והפסד מתבנית קבועה שמתמלאת מהנתונים",
+      "fix": "דוח רווח והפסד מתבנית",
       "saved_week": 2.0,
       "promoted": false
     },
@@ -68,6 +75,7 @@
       "no": 2,
       "today": "מעקב אחרי שינויים בחוקי מס",
       "solution": "AI שקורא, מסכם ומוציא את הנקודות החשובות",
+      "fix": "סיכום מסמכים עם AI",
       "saved_week": 0.5,
       "promoted": true
     }
@@ -105,12 +113,14 @@
     {
       "title": "קליטת קבלות מתמונה (OCR) בתוכנת הנהלת החשבונות שלכם",
       "tools": "פתרון מותאם",
-      "from_task": 1
+      "from_task": 1,
+      "deferred": false
     },
     {
       "title": "קישור קבוע להעלאת מסמכים, ותזכורת שיוצאת לבד למי שלא העלה",
       "tools": "Tally + Zapier",
-      "from_task": 2
+      "from_task": 2,
+      "deferred": false
     },
     {
       "title": "תהליך סגירת חודש קבוע עם רשימת בדיקה לכל לקוח",
@@ -122,6 +132,8 @@
     "net_monthly": 2078,
     "value_monthly": 2150,
     "hours_week": "2.5",
+    "saved_hours": 2.5,
+    "quick_win_count": 2,
     "tool_cost_monthly": 72,
     "tool_count": 2,
     "paid_tool_count": 1,
@@ -148,8 +160,10 @@
     "moved_to_next_phase": [
       "תזכורות ידניות ללקוחות להעביר מסמכים"
     ],
+    "deferred": [],
     "warnings": [
       "tools dropped for budget: Zapier; check the pain/outcome text still holds",
+      "focus is 'finance' but the priority tasks are in ['operations']; check that the focus describes the client's main pain",
       "task 1 is the client's own priority but is not a quick win (big_project); check the pattern, and make sure pain/outcome do not promise it",
       "task 2 is the client's own priority but is not a quick win (moved to the next phase for budget); check the pattern, and make sure pain/outcome do not promise it"
     ]
@@ -161,6 +175,10 @@
       "pattern": "custom",
       "today": "הקלדת קבלות של לקוחות מתמונות בוואטסאפ",
       "solution": "קליטת קבלות מתמונה (OCR) בתוכנת הנהלת החשבונות שלכם",
+      "fix": "קליטת קבלות מתמונה",
+      "area": "any",
+      "leads": false,
+      "defer": false,
       "first_step": "בדקו אם לתוכנה שלכם יש קליטה מתמונה, ונסו על לקוח אחד",
       "tools": [],
       "seats": 2,
@@ -168,7 +186,7 @@
       "priority": true,
       "hours_week": 5.0,
       "saved_week": 2.0,
-      "hourly": 140.0,
+      "hourly": 80,
       "impact": 5,
       "effort": 3,
       "quadrant": "big_project"
@@ -179,6 +197,10 @@
       "pattern": "document_collection",
       "today": "תזכורות ידניות ללקוחות להעביר מסמכים",
       "solution": "קישור קבוע להעלאת מסמכים, ותזכורת שיוצאת לבד למי שלא העלה",
+      "fix": "קישור להעלאת מסמכים",
+      "area": "operations",
+      "leads": false,
+      "defer": false,
       "first_step": "פתחו טופס העלאה אחד ב-Tally ושלחו אותו ללקוחות במקום לבקש בוואטסאפ",
       "tools": [
         "tally",
@@ -200,6 +222,10 @@
       "pattern": "reporting",
       "today": "דוח רווח והפסד חודשי לכל לקוח באקסל",
       "solution": "דוח רווח והפסד מתבנית קבועה שמתמלאת מהנתונים",
+      "fix": "דוח רווח והפסד מתבנית",
+      "area": "operations",
+      "leads": false,
+      "defer": false,
       "first_step": "בנו תבנית דוח אחת באקסל שמושכת נתונים מגיליון הקלט",
       "tools": [
         "google_sheets"
@@ -222,6 +248,10 @@
       "pattern": "document_review",
       "today": "מעקב אחרי שינויים בחוקי מס",
       "solution": "AI שקורא, מסכם ומוציא את הנקודות החשובות",
+      "fix": "סיכום מסמכים עם AI",
+      "area": "admin",
+      "leads": false,
+      "defer": false,
       "first_step": "העלו מסמך ארוך אחד ל-Claude ובקשו סיכום בעמוד",
       "tools": [
         "claude"

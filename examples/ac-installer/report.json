@@ -37,26 +37,41 @@
     ],
     "missed": {
       "leads_month": 22,
-      "deals_month": 9.0,
-      "value_month": 18000,
-      "close_of_10": 4.0,
-      "recoverable_month": 5400
+      "leads_year": 270,
+      "deals_month": 8.8,
+      "value_month": 17600,
+      "close_of_10": 4,
+      "recoverable_month": 4500,
+      "recoverable_deals_month": 2.25,
+      "recover_cap": "time_value",
+      "headline": "money"
     }
   },
   "summary": {
     "pain": "רונית עונה כל היום לטלפונים ולוואטסאפים, בקיץ חצי מהפניות נופלות, והשיבוץ של הטכנאים ידני.",
     "outcome": "פחות פניות נופלות ופחות טלפונים לרונית, חשבוניות יוצאות לבד, והלקוח יודע מתי הטכנאי מגיע.",
     "hours_week": "5",
+    "saved_hours": 5.0,
+    "lost_hours": "16",
     "focus": "שירות לקוחות"
   },
   "matrix": {
     "quick_wins": [
-      1,
-      2,
-      3
+      {
+        "no": 1,
+        "fix": "וואטסאפ לשיחה שלא נענתה"
+      },
+      {
+        "no": 2,
+        "fix": "חשבוניות ותזכורות אוטומטיות"
+      },
+      {
+        "no": 3,
+        "fix": "לוח שיבוץ והודעת ״בדרך״"
+      }
     ],
     "big_project": [
-      "אבי מכין כל הצעת מחיר להתקנה מהראש"
+      "הצעת מחיר מתבנית"
     ],
     "fill_in": [],
     "ignore": []
@@ -66,6 +81,7 @@
       "no": 1,
       "today": "רונית עונה ידנית על מחיר וזמינות בטלפון ובוואטסאפ",
       "solution": "הודעת וואטסאפ מוכנה לכל שיחה שלא נענתה, עם התשובות הנפוצות. נשלחת בלחיצה אחת",
+      "fix": "וואטסאפ לשיחה שלא נענתה",
       "saved_week": 2.5,
       "promoted": false
     },
@@ -73,6 +89,7 @@
       "no": 2,
       "today": "חשבונית ידנית בחשבונית ירוקה אחרי כל עבודה",
       "solution": "חשבוניות ותזכורות תשלום יוצאות לבד",
+      "fix": "חשבוניות ותזכורות אוטומטיות",
       "saved_week": 1.5,
       "promoted": false
     },
@@ -80,6 +97,7 @@
       "no": 3,
       "today": "שיבוץ ידני ביומן והודעה לכל לקוח מתי מגיעים",
       "solution": "לוח שיבוץ אחד, והודעת ״בדרך אליך״ יוצאת ללקוח לבד",
+      "fix": "לוח שיבוץ והודעת ״בדרך״",
       "saved_week": 1.0,
       "promoted": false
     }
@@ -136,18 +154,22 @@
     {
       "title": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
       "tools": "Google Sheets + ChatGPT",
-      "from_task": 3
+      "from_task": 3,
+      "deferred": false
     },
     {
       "title": "הודעה קבועה עם קישור לכתיבת ביקורת בגוגל יוצאת אחרי כל עבודה",
       "tools": "WhatsApp Business (כבר אצלכם)",
-      "from_task": 5
+      "from_task": 5,
+      "deferred": false
     }
   ],
   "impact": {
     "net_monthly": 1392,
     "value_monthly": 1500,
     "hours_week": "5",
+    "saved_hours": 5.0,
+    "quick_win_count": 3,
     "tool_cost_monthly": 108,
     "tool_count": 4,
     "paid_tool_count": 1,
@@ -170,6 +192,7 @@
   "notes": {
     "dropped_for_budget": [],
     "moved_to_next_phase": [],
+    "deferred": [],
     "warnings": []
   },
   "tasks_debug": [
@@ -179,6 +202,10 @@
       "pattern": "missed_calls",
       "today": "רונית עונה ידנית על מחיר וזמינות בטלפון ובוואטסאפ",
       "solution": "הודעת וואטסאפ מוכנה לכל שיחה שלא נענתה, עם התשובות הנפוצות. נשלחת בלחיצה אחת",
+      "fix": "וואטסאפ לשיחה שלא נענתה",
+      "area": "service",
+      "leads": true,
+      "defer": false,
       "first_step": "נסחו הודעה אחת לשיחה שלא נענתה ושמרו אותה כתשובה מהירה בוואטסאפ ביזנס",
       "tools": [
         "whatsapp_business"
@@ -201,6 +228,10 @@
       "pattern": "field_dispatch",
       "today": "שיבוץ ידני ביומן והודעה לכל לקוח מתי מגיעים",
       "solution": "לוח שיבוץ אחד, והודעת ״בדרך אליך״ יוצאת ללקוח לבד",
+      "fix": "לוח שיבוץ והודעת ״בדרך״",
+      "area": "operations",
+      "leads": false,
+      "defer": false,
       "first_step": "העבירו את השיבוץ ללוח אחד שכל הטכנאים רואים",
       "tools": [
         "google_sheets",
@@ -224,6 +255,10 @@
       "pattern": "quotes",
       "today": "אבי מכין כל הצעת מחיר להתקנה מהראש",
       "solution": "הצעת מחיר מתבנית קבועה שמתמלאת מכמה שדות",
+      "fix": "הצעת מחיר מתבנית",
+      "area": "sales",
+      "leads": true,
+      "defer": false,
       "first_step": "בנו תבנית הצעת מחיר אחת עם מחירון קבוע",
       "tools": [
         "google_sheets",
@@ -245,6 +280,10 @@
       "pattern": "invoicing",
       "today": "חשבונית ידנית בחשבונית ירוקה אחרי כל עבודה",
       "solution": "חשבוניות ותזכורות תשלום יוצאות לבד",
+      "fix": "חשבוניות ותזכורות אוטומטיות",
+      "area": "finance",
+      "leads": false,
+      "defer": false,
       "first_step": "הגדירו ב-Morning תבנית חשבונית ותזכורת תשלום אוטומטית",
       "tools": [
         "morning"
@@ -267,6 +306,10 @@
       "pattern": "review_requests",
       "today": "לא מבקשים ביקורות בגוגל",
       "solution": "הודעה קבועה עם קישור לכתיבת ביקורת בגוגל יוצאת אחרי כל עבודה",
+      "fix": "בקשת ביקורת אוטומטית",
+      "area": "marketing",
+      "leads": false,
+      "defer": false,
       "first_step": "צרו קישור ביקורת בגוגל ושמרו הודעה מוכנה בוואטסאפ ביזנס",
       "tools": [
         "whatsapp_business"

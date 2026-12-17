@@ -9,6 +9,7 @@ Usage: python3 compute.py answers.json analysis.json report.json
 """
 import json
 import math
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -66,12 +67,14 @@ def impact_score(saved, error_cost):
 
 def effort_score(base, tech_comfort, data_location):
     e = base
+    extra = 0
     if tech_comfort <= 2:
-        e += 1
-    elif tech_comfort >= 4:
-        e -= 1
+        extra += 1
     if data_location == "paper_or_head":
-        e += 1
+        extra += 1
+    e += min(extra, 1)  # low comfort and paper data together add one step, not two
+    if tech_comfort >= 4:
+        e -= 1
     return max(1, min(5, e))
 
 
@@ -87,6 +90,16 @@ def round_half(x):
 
 def round_money(x):
     return int(math.floor(x / 50 + 0.5) * 50)
+
+
+def words(s):
+    return set(re.findall(r"[\u0590-\u05FFA-Za-z]{3,}", s))
+
+
+def similar(a, b):
+    """True when most words of a also appear in b (a next-phase idea that repeats a task)."""
+    wa = words(a)
+    return bool(wa) and len(wa & words(b)) / len(wa) >= 0.5
 
 
 def fmt_hours(h):
@@ -121,7 +134,11 @@ MISSED_MID = {"under_10": 0.05, "10_25": 0.175, "25_50": 0.375, "over_50": 0.6}
 DEFAULT_CLOSE_OF_10 = 2
 LATE_LOST = 0.5  # a lead answered late is not always lost
 RECOVER_SHARE = 0.3  # share of missed deals the lead-related quick wins can win back
-LEAD_PATTERNS = {"lead_capture", "lead_followup", "faq_answers", "scheduling", "quotes", "missed_calls"}
+LEAD_PATTERNS = {"lead_capture", "lead_followup", "quotes", "missed_calls"}
+RECOVER_CAP_X_VALUE = 3  # without a goal, recoverable money is at most 3x the time value of the quick wins
+MIN_QUICK_WINS = 2
+DEFER_NOTE = " (אחרי בדיקת פרטיות)"
+MANUAL_TOOLS = {"whatsapp_business"}  # ready messages sent by hand: a real step, but not "the first automation"
 
 
 def owned_map(tools, in_use):
@@ -162,9 +179,10 @@ def compute(answers, analysis, today=None):
         task_tools = [i for i in (a.get("tools") or pat["tools"]) if i in tools]
         people = t.get("people") or 1
         hours = t["times_per_week"] * t["minutes_each"] * people / 60
-        saved = hours * pat["automation_rate"] * FIT[t["repetitive"]]
+        rate_auto = a.get("automation_rate", pat["automation_rate"])  # analysis may lower it, e.g. a manual one-tap send
+        saved = hours * rate_auto * FIT[t["repetitive"]]
         who = t.get("who") or ("owner" if p.get("role") == "owner" else "employee")
-        rate = {"owner": owner_rate, "employee": emp_rate}.get(who, (owner_rate + emp_rate) / 2)
+        rate = owner_rate if who == "owner" else emp_rate  # "several" people: count at the employee rate
         imp = impact_score(saved, t["error_cost"])
         eff = effort_score(pat["base_effort"], comfort, t["data_location"])
         if task_tools and all(i in owned for i in task_tools):
@@ -179,13 +197,17 @@ def compute(answers, analysis, today=None):
             "ref": a["ref"], "name": t["name"], "pattern": pat["id"],
             "today": a.get("today") or t["name"],
             "solution": a.get("solution") or pat["solution"],
+            "fix": a.get("fix") or pat.get("fix") or (a.get("solution") or pat["solution"]),
+            "area": pat.get("area"),
+            "leads": a["leads"] if "leads" in a else pat["id"] in LEAD_PATTERNS,
+            "defer": bool(a.get("defer")),
             "first_step": a.get("first_step") or pat["first_step"],
             "tools": task_tools,
             "seats": team_seats if who == "several" else 1,
             "who": who, "priority": a["ref"] in priority,
             "hours_week": round(hours, 2), "saved_week": round(saved, 2),
             "hourly": rate, "impact": imp, "effort": eff,
-            "quadrant": "new" if hours == 0 else quadrant(imp, eff),
+            "quadrant": "deferred" if a.get("defer") else ("new" if hours == 0 else quadrant(imp, eff)),
         })
 
     by_saved = lambda r: (-r["saved_week"], r["effort"], r["ref"])
@@ -230,17 +252,21 @@ def compute(answers, analysis, today=None):
     moved = [r for r in qw if any(i not in kept_ids for i in r["tools"])]
     qw = [r for r in qw if r not in moved]
     # tools only used by moved tasks go too
-    # still fewer than 2? promote fill-ins that need no new paid tool
-    if len(qw) < 2:
+    # still fewer than 2? promote tasks whose new tools fit what is left of the budget:
+    # fill-ins first, then any other task with effort 4 or less, the biggest saving first
+    if len(qw) < MIN_QUICK_WINS:
         room = budget - sum(t["cost_ils"] for t in chosen)
 
         def new_cost(r):
-            return sum(tools[i]["ils_month"] for i in r["tools"] if i not in kept_ids and i not in owned)
-        cands = sorted([r for r in rows if r["quadrant"] == "fill_in" and r not in qw and r not in moved],
-                       key=by_saved)
+            seats = r["seats"]
+            return sum(tools[i]["ils_month"] * (seats if tools[i].get("per_seat") else 1)
+                       for i in r["tools"] if i not in kept_ids and i not in owned)
+        pool = [r for r in rows if r not in qw and r not in moved and r["quadrant"] in ("fill_in", "big_project", "ignore")]
+        cands = (sorted([r for r in pool if r["quadrant"] == "fill_in"], key=by_saved)
+                 + sorted([r for r in pool if r["quadrant"] != "fill_in" and r["effort"] <= 4], key=by_saved))
         extra = []
         for r in cands:
-            if len(qw) + len(extra) >= 2:
+            if len(qw) + len(extra) >= MIN_QUICK_WINS:
                 break
             if new_cost(r) <= room:
                 room -= new_cost(r)
@@ -251,9 +277,12 @@ def compute(answers, analysis, today=None):
             for i in r["tools"]:
                 if i not in tool_rows:
                     tl = tools[i]
-                    cost_i = 0 if i in owned else tl["ils_month"]
+                    unit = 0 if i in owned else tl["ils_month"]
+                    seats = r["seats"] if tl.get("per_seat") else 1
+                    cost_i = unit * seats
                     tool_rows[i] = {"id": i, "name": tl["name"], "does": tl["does"], "owned": i in owned,
-                                    "owned_word": owned_words.get(i), "unit": cost_i, "per_seat": False, "seats": 1,
+                                    "owned_word": owned_words.get(i), "unit": unit,
+                                    "per_seat": tl.get("per_seat", False), "seats": seats,
                                     "setup_minutes": tl["setup_minutes"], "saved_week": 0.0, "cost_ils": cost_i}
                     chosen.append(tool_rows[i])
                 tool_rows[i]["saved_week"] += max(0.5, round_half(r["saved_week"])) / len(r["tools"])
@@ -280,28 +309,54 @@ def compute(answers, analysis, today=None):
     when = {"now": "השבוע", "month": "החודש", "quarter": "ברבעון הקרוב"}.get(rd.get("start_when"), "השבוע")
 
     # ---- next phase ----
+    next_phase_dups = []
     def tool_names(ids):
         return " + ".join(tools[i]["name"] + (" (כבר אצלכם)" if i in owned else "") for i in ids) or "פתרון מותאם"
     rates_used = sorted({r["who"] for r in qw})
-    big = (sorted([r for r in rows if r["quadrant"] == "big_project"], key=by_saved) + moved
-           + [r for r in rows if r["quadrant"] == "new"])
-    nxt = [{"title": r["solution"] or r["today"], "tools": tool_names(r["tools"]), "from_task": r["ref"]}
+    deferred = [r for r in rows if r["quadrant"] == "deferred"]
+    big = (deferred + sorted([r for r in rows if r["quadrant"] == "big_project" and r not in qw], key=by_saved)
+           + moved + [r for r in rows if r["quadrant"] == "new"])
+    def defer_title(r):
+        t = r["solution"] or r["today"]
+        return t if (not r["defer"] or "פרטיות" in t) else t + DEFER_NOTE  # never say "privacy" twice
+    nxt = [{"title": defer_title(r), "tools": tool_names(r["tools"]), "from_task": r["ref"], "deferred": r["defer"]}
            for r in big[:MAX_NEXT_PHASE]]
+    shown_refs = {x["from_task"] for x in nxt}
     for x in analysis.get("next_phase", []):
         if len(nxt) >= MAX_NEXT_PHASE:
             break
+        dup = next((y for y in nxt if similar(x["title"], y["title"])), None)
+        if (x.get("ref") and x["ref"] in shown_refs) or dup:
+            next_phase_dups.append(x["title"])
+            continue
         nxt.append({"title": x["title"], "tools": x.get("tools", ""), "from_task": None})
 
     # ---- next steps ----
-    pick = "בחרו 2–3 ניצחונות מהירים להתחיל בהם." if len(qw) > 3 else "התחילו מהניצחון המהיר הראשון, ועברו לניצחון הבא כשהוא עובד."
+    if not qw:
+        pick = "לפי התקציב שבחרתם אין עדיין צעד מוכן. בשיחת ההמשך נבחר יחד את הצעד הראשון."
+    elif len(qw) == 1:
+        pick = "התחילו מהניצחון המהיר, ועברו לשלב הבא כשהוא עובד."
+    elif len(qw) <= 3:
+        pick = "התחילו מהניצחון המהיר הראשון, ועברו לניצחון הבא כשהוא עובד."
+    else:
+        pick = "בחרו 2–3 ניצחונות מהירים להתחיל בהם."
     steps = [{"title": "עברו על הדוח הזה", "text": pick}]
     if rd.get("decision_maker") == "no":
         steps.append({"title": "שתפו את מי שמחליט", "text": f"העבירו את הדוח למי שמאשר כלים ותקציב, והציגו את ההחזר החודשי. אפשר להתחיל {when}."})
     else:
-        steps.append({"title": "קבעו שיחת המשך חינם", "text": f"נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה {when}."})
+        automates = any(i not in MANUAL_TOOLS for r in qw for i in r["tools"])
+        if not qw:
+            first = "נבחר יחד את הצעד הראשון ונקים אותו"
+        elif saved_total < 1 or not automates:
+            first = "נעבור יחד על ההקמה של הצעד הראשון"
+        else:
+            first = "נעבור יחד על ההקמה ונעלה את האוטומציה הראשונה"
+        steps.append({"title": "קבעו שיחת המשך חינם", "text": f"{first} {when}."})
 
     # ---- warnings for the operator ----
     warnings = []
+    for t in next_phase_dups:
+        warnings.append(f"next_phase item '{t}' repeats a task already in the next phase; it was left out")
     for r in rows:
         if r["hours_week"] >= BIG_TASK_HOURS:
             warnings.append(f"task {r['ref']} takes {r['hours_week']} h/week by itself; confirm the numbers")
@@ -315,6 +370,13 @@ def compute(answers, analysis, today=None):
     if len(vals) >= 3 and max(vals) / sum(vals) > 0.6:
         top = qw[vals.index(max(vals))]
         warnings.append(f"task {top['ref']} gives most of the value; make sure its pattern and tool really fit")
+    if len(qw) < MIN_QUICK_WINS:
+        warnings.append(f"only {len(qw)} quick win(s) after the budget; look for a free tool or raise the budget with the client")
+    pareas = [r["area"] for r in rows if r["priority"] and r["area"] in FOCUS_LABELS]
+    focus = analysis["client"]["focus"]
+    if pareas and focus not in pareas:
+        warnings.append(f"focus is '{focus}' but the priority tasks are in {sorted(set(pareas))}; "
+                        "check that the focus describes the client's main pain")
     for r in rows:
         if r["priority"] and r not in qw:
             where = "moved to the next phase for budget" if r in moved else r["quadrant"]
@@ -332,17 +394,32 @@ def compute(answers, analysis, today=None):
     if op.get("monthly_inquiries") and op.get("missed_share") in MISSED_MID and op.get("avg_deal_ils"):
         close = (op.get("close_of_10") or DEFAULT_CLOSE_OF_10) / 10
         missed_leads = op["monthly_inquiries"] * MISSED_MID[op["missed_share"]] * LATE_LOST
+        c10 = round(close * 10, 2)  # shown as the client gave it, so the slide's numbers add up
+        leads_shown = round(missed_leads, 1) if missed_leads < 1 else round(missed_leads)
+        deals = leads_shown * c10 / 10
         missed = {
-            "leads_month": round(missed_leads),
-            "deals_month": round(missed_leads * close, 1),
-            "value_month": round_money(missed_leads * close * op["avg_deal_ils"]),
-            "close_of_10": close * 10,
+            "leads_month": leads_shown,
+            "leads_year": round(missed_leads * 12),
+            "deals_month": round(deals, 1),
+            "value_month": round_money(deals * op["avg_deal_ils"]),
+            "close_of_10": int(c10) if c10 == int(c10) else c10,
             "recoverable_month": 0,
+            "recoverable_deals_month": 0,
+            "recover_cap": None,
+            "headline": "money",
         }
-        if any(r["pattern"] in LEAD_PATTERNS for r in qw):
-            missed["recoverable_month"] = round_money(missed["value_month"] * RECOVER_SHARE)
+        if any(r["leads"] for r in qw):
+            goal = analysis.get("goal_deals_month")
+            if goal:
+                cap, missed["recover_cap"] = goal * op["avg_deal_ils"], "goal"
+            else:
+                cap, missed["recover_cap"] = RECOVER_CAP_X_VALUE * value, "time_value"
+            missed["recoverable_month"] = round_money(min(missed["value_month"] * RECOVER_SHARE, cap))
+            missed["recoverable_deals_month"] = round(missed["recoverable_month"] / op["avg_deal_ils"], 2)
         if missed["value_month"] > 10 * max(lost_money, 1):
-            warnings.append("missed-opportunity value is over 10x the time cost; confirm inquiries and deal value")
+            missed["headline"] = "deals"  # a huge shekel number looks like a promise; show deals instead
+            warnings.append("missed-opportunity value is over 10x the time cost; the slide shows deals a month, "
+                            "confirm inquiries and deal value")
     loss = {
         "hours_week": fmt_hours(round_half(lost_hours)),
         "money_month": lost_money,
@@ -354,7 +431,7 @@ def compute(answers, analysis, today=None):
 
     today = today or date.today()
     c = analysis["client"]
-    quad_lists = {q: [x["today"] for x in sorted([x for x in rows if x["quadrant"] == q], key=by_saved)]
+    quad_lists = {q: [x["fix"] for x in sorted([x for x in rows if x["quadrant"] == q and x not in qw], key=by_saved)]
                   for q in ("big_project", "fill_in", "ignore")}
     return {
         "cover": {"client_name": c.get("business_name") or c["name"], "contact_name": c["name"],
@@ -362,10 +439,11 @@ def compute(answers, analysis, today=None):
                   "business_type": c["business_type_short"], "focus": FOCUS_LABELS[c["focus"]]},
         "loss": loss,
         "summary": {"pain": analysis["pain"], "outcome": analysis["outcome"],
-                    "hours_week": fmt_hours(saved_total), "focus": FOCUS_LABELS[c["focus"]]},
-        "matrix": {"quick_wins": [x["qw_no"] for x in qw], "big_project": quad_lists["big_project"][:3],
+                    "hours_week": fmt_hours(saved_total), "saved_hours": saved_total,
+                    "lost_hours": fmt_hours(round_half(lost_hours)), "focus": FOCUS_LABELS[c["focus"]]},
+        "matrix": {"quick_wins": [{"no": x["qw_no"], "fix": x["fix"]} for x in qw], "big_project": quad_lists["big_project"][:3],
                    "fill_in": quad_lists["fill_in"][:3], "ignore": quad_lists["ignore"][:3]},
-        "quick_wins": [{"no": x["qw_no"], "today": x["today"], "solution": x["solution"],
+        "quick_wins": [{"no": x["qw_no"], "today": x["today"], "solution": x["solution"], "fix": x["fix"],
                         "saved_week": x["saved_round"], "promoted": x in promoted} for x in qw],
         "tools": [{"name": t["name"], "does": t["does"],
                    "cost": ("כבר אצלכם" if t["owned"] else None) or ("חינם" if t["cost_ils"] == 0 else
@@ -376,10 +454,12 @@ def compute(answers, analysis, today=None):
         "plan_kicker": f"מתחילים {when}",
         "next_phase": nxt,
         "impact": {"net_monthly": net, "value_monthly": value, "hours_week": fmt_hours(saved_total),
+                   "saved_hours": saved_total, "quick_win_count": len(qw),
                    "tool_cost_monthly": cost, "tool_count": len(chosen), "paid_tool_count": paid_count,
                    "hourly_owner": owner_rate, "hourly_employee": emp_rate, "rates_used": rates_used},
         "next_steps": steps,
         "notes": {"dropped_for_budget": dropped, "moved_to_next_phase": [x["today"] for x in moved],
+                  "deferred": [x["today"] for x in rows if x["defer"]],
                   "warnings": warnings},
         "tasks_debug": rows,
     }

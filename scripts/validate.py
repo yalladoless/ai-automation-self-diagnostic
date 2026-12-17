@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOCUS = {"marketing", "sales", "service", "operations", "finance", "admin"}
-LIMITS = {"pain": 140, "outcome": 140, "today": 60, "solution": 70, "first_step": 80, "business_type_short": 40}
+LIMITS = {"pain": 140, "outcome": 140, "today": 60, "solution": 70, "first_step": 80, "business_type_short": 40, "fix": 30}
 
 
 def load(p):
@@ -20,7 +20,7 @@ def load(p):
 def check(answers, analysis):
     errs = []
     tools = {t["id"] for t in load(ROOT / "rules/tools.json")["tools"]}
-    pats = {p["id"] for p in load(ROOT / "rules/task-patterns.json")["patterns"]}
+    pats = {p["id"]: p for p in load(ROOT / "rules/task-patterns.json")["patterns"]}
 
     # answers
     p = answers.get("profile", {})
@@ -68,9 +68,23 @@ def check(answers, analysis):
         if a.get("pattern") not in pats:
             errs.append(f"analysis.tasks[{j}].pattern '{a.get('pattern')}' is not in rules/task-patterns.json")
         if a.get("pattern") == "custom":
-            for k in ("solution", "first_step"):
+            for k in ("solution", "first_step", "fix"):
                 if not a.get(k):
                     errs.append(f"analysis.tasks[{j}] uses pattern custom, so {k} is required")
+        elif a.get("solution") and not a.get("fix"):
+            errs.append(f"analysis.tasks[{j}] changes the solution, so fix (the matrix label) is required too")
+        if a.get("pattern") in pats and a.get("pattern") != "custom" and a.get("tools") is not None \
+                and sorted(a["tools"]) != sorted(pats[a["pattern"]]["tools"]):
+            for k in ("solution", "first_step", "fix"):
+                if not a.get(k):
+                    errs.append(f"analysis.tasks[{j}] changes the tools, so write {k} for the new tool too; "
+                                "the pattern's text promises what its own tool does")
+        ar = a.get("automation_rate")
+        if ar is not None and (not isinstance(ar, (int, float)) or not 0 < ar <= 1):
+            errs.append(f"analysis.tasks[{j}].automation_rate must be a number above 0 and up to 1")
+        for k in ("defer", "leads"):
+            if k in a and not isinstance(a[k], bool):
+                errs.append(f"analysis.tasks[{j}].{k} must be true or false")
         for tid in a.get("tools", []) or []:
             if tid not in tools:
                 errs.append(f"analysis.tasks[{j}].tools has unknown tool '{tid}'")
@@ -98,6 +112,9 @@ def check(answers, analysis):
     for i, t in enumerate(tasks, 1):
         if t.get("who") not in (None, "owner", "employee", "several"):
             errs.append(f"answers.tasks[{i}].who must be owner, employee or several")
+    g = analysis.get("goal_deals_month")
+    if g is not None and (not isinstance(g, (int, float)) or g <= 0):
+        errs.append("analysis.goal_deals_month must be a number above 0 (deals a month the client wants to add)")
     if len(analysis.get("next_phase", [])) > 3:
         errs.append("analysis.next_phase has more than 3 items")
 
@@ -110,7 +127,7 @@ def check(answers, analysis):
     length("analysis.outcome", analysis.get("outcome", ""))
     length("analysis.client.business_type_short", c.get("business_type_short", ""))
     for j, a in enumerate(analysis.get("tasks", []), 1):
-        for k in ("today", "solution", "first_step"):
+        for k in ("today", "solution", "first_step", "fix"):
             length(f"analysis.tasks[{j}].{k}", a.get(k, ""))
     return errs
 
